@@ -8,9 +8,9 @@
 - [Google Docs ต้นฉบับ](https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.0) · [Folder รวม](https://drive.google.com/drive/folders/163OXy54HtDs5bvyPAYlgBXvZGdGQmqW6)
 
 ## สถานะ
-Logical Design V2 พร้อมส่งต่อ UX/UI แบบมีเงื่อนไข; ยังไม่มีแอปหรือเว็บ Overview ที่เปิดใช้งานได้ และ SQL เดิมยังไม่ตรงแบบล่าสุด ดู [ข้อจำกัดและผลตรวจ](docs/verification/Final_UX_Handoff_Readiness_Report.md)
+Logical Design V2 พร้อมส่งต่อ UX/UI แบบมีเงื่อนไข SQL เดิมยังไม่ตรงแบบล่าสุด ดู [ข้อจำกัดและผลตรวจ](docs/verification/Final_UX_Handoff_Readiness_Report.md)
 
-- [prototype/](prototype/): Demo App (ยังไม่เริ่ม)
-- [overview/](overview/): Project Overview Web (ยังไม่เริ่ม)
+- [Clickable App Prototype V2](prototype/): ได้รับอนุมัติสำหรับการสาธิตด้วยข้อมูลจำลอง ดูวิธีเปิดและสถานการณ์ทดลอง
+- [Project Overview Web](overview/): ได้รับอนุมัติสำหรับส่งต่อทีม รวมคู่มือและคลังเอกสาร ดูวิธีเปิด Preview ภายในทีม
 
 [แหล่งข้อมูลและเวอร์ชัน](docs/SOURCE_OF_TRUTH.md)
