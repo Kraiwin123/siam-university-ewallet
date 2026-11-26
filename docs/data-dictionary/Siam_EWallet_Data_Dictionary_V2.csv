@@ -1,0 +1,402 @@
+﻿System,Entity,Attribute,PostgreSQL Type,Key,Nullable,Default / Formula,Description,Constraint / Note
+01 User & Access Management,users,user_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ บัญชีและสมาชิกมหาวิทยาลัย,—
+01 User & Access Management,users,email,VARCHAR(254),UQ lower(email),NO,—,อีเมลสำหรับเข้าสู่ระบบ,เปรียบเทียบ lower(email); ไม่เก็บช่องว่างขอบ; SR-02/20: trim; nonempty; case-insensitive unique.
+01 User & Access Management,users,password_hash,TEXT,—,NO,—,ค่าแฮชรหัสผ่าน ไม่ใช่รหัสผ่านจริง,ข้อมูลจำลอง/ลับ จำกัดสิทธิ์อ่าน
+01 User & Access Management,users,full_name,VARCHAR(255),—,NO,—,ชื่อและนามสกุล,SR-20: trim; nonempty.
+01 User & Access Management,users,phone_number,VARCHAR(32),—,YES,—,หมายเลขโทรศัพท์ติดต่อ (เก็บเป็นข้อความ),—
+01 User & Access Management,users,account_status,VARCHAR(32),—,NO,pending_verification,สถานะการใช้งานบัญชี,"CHECK IN (pending_verification, active, suspended)"
+01 User & Access Management,users,member_type,VARCHAR(32),—,YES,—,ประเภทสมาชิกมหาวิทยาลัย,"CHECK IN (student, lecturer, staff); SR-02/20: required when verified."
+01 User & Access Management,users,member_identifier,VARCHAR(255),—,YES,—,รหัสนักศึกษาหรือบุคลากร เก็บเลขศูนย์นำหน้า,SR-02/20: required when verified; nonempty text; preserve leading zeros.
+01 User & Access Management,users,member_verification_status,VARCHAR(32),—,NO,not_verified,ผลยืนยันสมาชิกจากข้อมูลจำลอง,"CHECK IN (not_verified, verified, rejected)"
+01 User & Access Management,users,member_verified_at,TIMESTAMPTZ,—,YES,—,เวลายืนยันสมาชิกสำเร็จ,SR-02/20: required when verified.
+01 User & Access Management,users,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+01 User & Access Management,users,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+01 User & Access Management,roles,role_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ บทบาทระดับระบบ,—
+01 User & Access Management,roles,role_name,VARCHAR(64),UQ,NO,—,ชื่อบทบาทที่กำหนดล่วงหน้า,SR-20: nonempty after trim.
+01 User & Access Management,roles,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+01 User & Access Management,user_roles,user_id,BIGINT,PK / FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+01 User & Access Management,user_roles,role_id,BIGINT,PK / FK,NO,—,รหัส บทบาทระดับระบบ,อ้าง roles.role_id
+01 User & Access Management,permissions,permission_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ รายการสิทธิ์,—
+01 User & Access Management,permissions,permission_code,VARCHAR(255),UQ,NO,—,รหัสสิทธิ์ที่ Backend รองรับ,SR-20: nonempty after trim.
+01 User & Access Management,permissions,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+01 User & Access Management,role_permissions,role_id,BIGINT,PK / FK,NO,—,รหัส บทบาทระดับระบบ,อ้าง roles.role_id
+01 User & Access Management,role_permissions,permission_id,BIGINT,PK / FK,NO,—,รหัส รายการสิทธิ์,อ้าง permissions.permission_id
+01 User & Access Management,merchants,merchant_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ร้านค้าที่อนุมัติแล้ว,—
+01 User & Access Management,merchants,application_id,BIGINT,FK / UQ,NO,—,รหัส คำขอร้านค้า,อ้าง merchant_applications.application_id
+01 User & Access Management,merchants,merchant_name,VARCHAR(255),—,NO,—,ชื่อร้านค้า,SR-20: nonempty after trim.
+01 User & Access Management,merchants,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+01 User & Access Management,merchants,contact_information,TEXT,—,YES,—,ข้อมูลติดต่อร้านค้า,—
+01 User & Access Management,merchants,merchant_status,VARCHAR(32),—,NO,active,สถานะการให้บริการร้าน,"CHECK IN (active, suspended)"
+01 User & Access Management,merchants,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+01 User & Access Management,merchants,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+01 User & Access Management,merchant_staff,merchant_staff_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ประวัติการสังกัดร้าน,—
+01 User & Access Management,merchant_staff,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+01 User & Access Management,merchant_staff,user_id,BIGINT,FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+01 User & Access Management,merchant_staff,staff_role,VARCHAR(32),—,NO,—,บทบาทภายในร้านเท่านั้น,"CHECK IN (owner, staff)"
+01 User & Access Management,merchant_staff,staff_status,VARCHAR(32),—,NO,active,สถานะสิทธิ์การสังกัดร้าน,"CHECK IN (active, inactive)"
+01 User & Access Management,merchant_staff,joined_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาเริ่มเป็นสมาชิกหรือพนักงาน,—
+01 User & Access Management,merchant_staff,left_at,TIMESTAMPTZ,—,YES,—,เวลาสิ้นสุดการเป็นสมาชิกหรือพนักงาน,—
+01 User & Access Management,merchant_staff_permissions,merchant_staff_id,BIGINT,PK / FK,NO,—,รหัส ประวัติการสังกัดร้าน,อ้าง merchant_staff.merchant_staff_id
+01 User & Access Management,merchant_staff_permissions,permission_id,BIGINT,PK / FK,NO,—,รหัส รายการสิทธิ์,อ้าง permissions.permission_id
+01 User & Access Management,merchant_staff_permissions,granted_by_user_id,BIGINT,FK,NO,—,ผู้มอบสิทธิ์,อ้าง users.user_id
+01 User & Access Management,merchant_staff_permissions,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+01 User & Access Management,merchant_applications,application_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ คำขอร้านค้า,—
+01 User & Access Management,merchant_applications,applicant_user_id,BIGINT,FK,NO,—,ผู้ยื่นคำขอร้านค้า,อ้าง users.user_id
+01 User & Access Management,merchant_applications,reviewed_by_user_id,BIGINT,FK,YES,—,ผู้พิจารณาคำขอ,อ้าง users.user_id; SR-03/05/20: required for approved/rejected.
+01 User & Access Management,merchant_applications,merchant_name,VARCHAR(255),—,NO,—,ชื่อร้านค้า,SR-20: nonempty after trim.
+01 User & Access Management,merchant_applications,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+01 User & Access Management,merchant_applications,contact_information,TEXT,—,YES,—,ข้อมูลติดต่อร้านค้า,—
+01 User & Access Management,merchant_applications,application_status,VARCHAR(32),—,NO,pending,ผลพิจารณาคำขอร้านค้า,"CHECK IN (pending, approved, rejected)"
+01 User & Access Management,merchant_applications,review_note,TEXT,—,YES,—,เหตุผลหรือหมายเหตุการพิจารณา,—
+01 User & Access Management,merchant_applications,submitted_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลายื่นคำขอ,—
+01 User & Access Management,merchant_applications,reviewed_at,TIMESTAMPTZ,—,YES,—,เวลาพิจารณาเสร็จ,SR-03/20: required for approved/rejected.
+01 User & Access Management,wallets,wallet_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ Wallet ส่วนบุคคล,—
+01 User & Access Management,wallets,user_id,BIGINT,FK / UQ,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+01 User & Access Management,wallets,balance,"NUMERIC(14,2)",—,NO,0.00,ยอด Wallet ปัจจุบัน,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+01 User & Access Management,wallets,currency_code,CHAR(3),—,NO,THB,สกุลเงินของ Wallet,CHECK IN (THB); SR-10/21: fixed THB; documented constant dependency.
+01 User & Access Management,wallets,wallet_status,VARCHAR(32),—,NO,active,สถานะการใช้งาน Wallet,"CHECK IN (active, suspended); SR-06 A: synchronize with account_status in one transaction; no independent suspension."
+01 User & Access Management,wallets,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+01 User & Access Management,wallets,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+02 E-Wallet & Payment,banks,bank_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ธนาคารอ้างอิง,—
+02 E-Wallet & Payment,banks,bank_code,VARCHAR(64),UQ,NO,—,รหัสธนาคารอ้างอิง,SR-20: nonempty after trim.
+02 E-Wallet & Payment,banks,bank_name,TEXT,—,NO,—,ชื่อธนาคาร,SR-20: nonempty after trim.
+02 E-Wallet & Payment,banks,is_active,BOOLEAN,—,NO,TRUE,เปิดใช้งานหรือไม่,—
+02 E-Wallet & Payment,linked_cards,card_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ บัตรจำลอง,—
+02 E-Wallet & Payment,linked_cards,user_id,BIGINT,FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+02 E-Wallet & Payment,linked_cards,bank_id,BIGINT,FK,NO,—,รหัส ธนาคารอ้างอิง,อ้าง banks.bank_id
+02 E-Wallet & Payment,linked_cards,card_token,VARCHAR(255),—,NO,—,รหัสอ้างอิงบัตรจำลอง ไม่เก็บ PAN หรือ CVV,"ข้อมูลจำลอง/ลับ จำกัดสิทธิ์อ่าน; SR-20: conditional uniqueness (user_id, bank_id, card_token) where card_status=active; secret; not last_four_digits."
+02 E-Wallet & Payment,linked_cards,card_type,VARCHAR(32),—,NO,—,ประเภทบัตร,"CHECK IN (credit, debit)"
+02 E-Wallet & Payment,linked_cards,last_four_digits,CHAR(4),—,NO,—,เลขท้ายบัตร 4 หลัก,^[0-9]{4}$
+02 E-Wallet & Payment,linked_cards,is_default,BOOLEAN,—,NO,FALSE,บัตรเริ่มต้น,P5-05: active default at most one per user; multiple active cards allowed.
+02 E-Wallet & Payment,linked_cards,card_status,VARCHAR(32),—,NO,active,สถานะการผูกบัตร,"CHECK IN (active, inactive)"
+02 E-Wallet & Payment,linked_cards,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,merchant_bank_accounts,bank_account_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ บัญชีรับเงินจำลอง,—
+02 E-Wallet & Payment,merchant_bank_accounts,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+02 E-Wallet & Payment,merchant_bank_accounts,bank_id,BIGINT,FK,NO,—,รหัส ธนาคารอ้างอิง,อ้าง banks.bank_id
+02 E-Wallet & Payment,merchant_bank_accounts,account_reference,VARCHAR(255),—,NO,—,รหัสอ้างอิงบัญชีรับเงินจำลอง,ข้อมูลจำลอง/ลับ จำกัดสิทธิ์อ่าน
+02 E-Wallet & Payment,merchant_bank_accounts,masked_account_number,VARCHAR(64),—,NO,—,เลขบัญชีแบบปิดบัง,ข้อมูลจำลอง/ลับ จำกัดสิทธิ์อ่าน
+02 E-Wallet & Payment,merchant_bank_accounts,account_holder_name,VARCHAR(255),—,NO,—,ชื่อเจ้าของบัญชีรับเงิน,—
+02 E-Wallet & Payment,merchant_bank_accounts,account_status,VARCHAR(32),—,NO,—,สถานะบัญชีรับเงินที่ผ่านการตรวจสอบจำลอง,"CHECK IN (active, inactive)"
+02 E-Wallet & Payment,merchant_bank_accounts,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,merchant_qr_codes,qr_code_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ QR รับชำระ,—
+02 E-Wallet & Payment,merchant_qr_codes,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+02 E-Wallet & Payment,merchant_qr_codes,sale_id,BIGINT,FK,YES,—,รหัส หัวรายการขาย,อ้าง sales.sale_id
+02 E-Wallet & Payment,merchant_qr_codes,qr_type,VARCHAR(32),—,NO,—,ประเภท QR รับชำระ,"CHECK IN (static, dynamic)"
+02 E-Wallet & Payment,merchant_qr_codes,qr_token,VARCHAR(255),UQ,NO,—,รหัสอ้างอิง QR ที่ไม่ซ้ำ,—
+02 E-Wallet & Payment,merchant_qr_codes,amount,"NUMERIC(14,2)",—,YES,—,ยอดที่ร้านกำหนดสำหรับ Dynamic QR,> 0 สำหรับ dynamic; static NULL; SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,merchant_qr_codes,qr_status,VARCHAR(32),—,NO,active,สถานะการใช้ QR; หมดอายุคำนวณจากเวลา,"CHECK IN (active, consumed, cancelled)"
+02 E-Wallet & Payment,merchant_qr_codes,expires_at,TIMESTAMPTZ,—,YES,—,เวลาหมดอายุ QR,—
+02 E-Wallet & Payment,merchant_qr_codes,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,top_ups,top_up_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ การเติมเงิน,—
+02 E-Wallet & Payment,top_ups,wallet_id,BIGINT,FK,NO,—,รหัส Wallet ส่วนบุคคล,อ้าง wallets.wallet_id
+02 E-Wallet & Payment,top_ups,card_id,BIGINT,FK,YES,—,รหัส บัตรจำลอง,อ้าง linked_cards.card_id
+02 E-Wallet & Payment,top_ups,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,top_ups,top_up_method,VARCHAR(32),—,NO,—,ช่องทางเติมเงินจำลอง,"CHECK IN (card, qr, bank_transfer)"
+02 E-Wallet & Payment,top_ups,top_up_status,VARCHAR(32),—,NO,pending,ผลรายการเติมเงิน,"CHECK IN (pending, succeeded, failed)"
+02 E-Wallet & Payment,top_ups,provider_reference,VARCHAR(255),—,YES,—,รหัสอ้างอิงผลจากระบบจำลอง,—
+02 E-Wallet & Payment,top_ups,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+02 E-Wallet & Payment,top_ups,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,top_ups,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,—
+02 E-Wallet & Payment,payments,payment_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ การชำระเงิน,—
+02 E-Wallet & Payment,payments,wallet_id,BIGINT,FK,NO,—,รหัส Wallet ส่วนบุคคล,อ้าง wallets.wallet_id
+02 E-Wallet & Payment,payments,qr_code_id,BIGINT,FK,NO,—,รหัส QR รับชำระ,อ้าง merchant_qr_codes.qr_code_id
+02 E-Wallet & Payment,payments,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,payments,payment_status,VARCHAR(32),—,NO,pending,ผลและขั้นตอน Payment,"CHECK IN (pending, paid, completed, failed, reversed)"
+02 E-Wallet & Payment,payments,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+02 E-Wallet & Payment,payments,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,payments,paid_at,TIMESTAMPTZ,—,YES,—,เวลาหักยอด Wallet สำเร็จ,SR-07/10/20: required for paid/completed/reversed.
+02 E-Wallet & Payment,payments,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,SR-07/10/20: required for completed; successful settlement confirmation time used for refund window.
+02 E-Wallet & Payment,settlements,settlement_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ การโอนให้ร้าน,—
+02 E-Wallet & Payment,settlements,payment_id,BIGINT,FK / UQ,NO,—,รหัส การชำระเงิน,อ้าง payments.payment_id
+02 E-Wallet & Payment,settlements,bank_account_id,BIGINT,FK,NO,—,รหัส บัญชีรับเงินจำลอง,อ้าง merchant_bank_accounts.bank_account_id; P5-02: select current active account under lock at debit/settlement creation; immutable after creation.
+02 E-Wallet & Payment,settlements,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,settlements,settlement_status,VARCHAR(32),—,NO,pending,ผลโอนเงินให้ร้าน,"CHECK IN (pending, succeeded, failed)"
+02 E-Wallet & Payment,settlements,provider_reference,VARCHAR(255),—,YES,—,รหัสอ้างอิงผลจากระบบจำลอง,—
+02 E-Wallet & Payment,settlements,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+02 E-Wallet & Payment,settlements,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,settlements,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,—
+02 E-Wallet & Payment,refund_requests,refund_request_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ คำขอคืนเงินเดิม,—
+02 E-Wallet & Payment,refund_requests,payment_id,BIGINT,FK,NO,—,รหัส การชำระเงิน,อ้าง payments.payment_id
+02 E-Wallet & Payment,refund_requests,reviewed_by_user_id,BIGINT,FK,YES,—,ผู้พิจารณาคำขอ,อ้าง users.user_id
+02 E-Wallet & Payment,refund_requests,requested_amount,"NUMERIC(14,2)",—,NO,—,ยอดรวมที่ลูกค้าขอคืน,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,refund_requests,amount_only_refund,"NUMERIC(14,2)",—,NO,0.00,ยอดที่ขอคืนโดยไม่ระบุจำนวนสินค้า,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,refund_requests,reason,TEXT,—,NO,—,เหตุผลของรายการ,SR-20: nonempty after trim.
+02 E-Wallet & Payment,refund_requests,evidence_reference,TEXT,—,YES,—,รหัสไฟล์หลักฐานหนึ่งไฟล์ ตรวจสิทธิ์ก่อนอ่าน,—
+02 E-Wallet & Payment,refund_requests,request_status,VARCHAR(32),—,NO,—,ผลการพิจารณาคำขอเดิม ไม่ทับด้วยคำตัดสิน Admin,"CHECK IN (pending, approved, rejected, pending_exception)"
+02 E-Wallet & Payment,refund_requests,review_note,TEXT,—,YES,—,เหตุผลหรือหมายเหตุการพิจารณา,—
+02 E-Wallet & Payment,refund_requests,requested_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาที่ระบบรับคำขอคืนเงินที่ถูกต้อง,SR-08/10: server acceptance time of valid request.
+02 E-Wallet & Payment,refund_requests,reviewed_at,TIMESTAMPTZ,—,YES,—,เวลาพิจารณาเสร็จ,—
+02 E-Wallet & Payment,refund_approvals,refund_approval_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ คำอนุมัติคืนเงิน,—
+02 E-Wallet & Payment,refund_approvals,refund_request_id,BIGINT,FK / UQ,NO,—,รหัส คำขอคืนเงินเดิม,อ้าง refund_requests.refund_request_id
+02 E-Wallet & Payment,refund_approvals,approved_by_user_id,BIGINT,FK,NO,—,ผู้อนุมัติคืนเงิน,อ้าง users.user_id
+02 E-Wallet & Payment,refund_approvals,refund_dispute_id,BIGINT,FK / UQ,YES,—,รหัส ข้อพิพาทคืนเงิน,อ้าง refund_disputes.refund_dispute_id
+02 E-Wallet & Payment,refund_approvals,approval_source,VARCHAR(32),—,NO,—,แหล่งคำอนุมัติ ร้านค้าหรือ Admin,"CHECK IN (merchant, admin)"
+02 E-Wallet & Payment,refund_approvals,approved_amount,"NUMERIC(14,2)",—,NO,—,ยอดรวมที่อนุมัติจริง,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,refund_approvals,approved_amount_only,"NUMERIC(14,2)",—,NO,0.00,ยอดคืนเฉพาะเงินที่อนุมัติ,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,refund_approvals,approval_note,TEXT,—,NO,—,เหตุผลประกอบการอนุมัติ,—
+02 E-Wallet & Payment,refund_approvals,approved_at,TIMESTAMPTZ,—,NO,—,เวลาที่อนุมัติ,—
+02 E-Wallet & Payment,refunds,refund_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ผลการคืนเงินหลัก,—
+02 E-Wallet & Payment,refunds,refund_approval_id,BIGINT,FK / UQ,NO,—,รหัส คำอนุมัติคืนเงิน,อ้าง refund_approvals.refund_approval_id
+02 E-Wallet & Payment,refunds,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,refunds,refund_status,VARCHAR(32),—,NO,pending,ผลของ Refund หลัก,"CHECK IN (pending, failed, succeeded, terminated)"
+02 E-Wallet & Payment,refunds,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+02 E-Wallet & Payment,refunds,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,refunds,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,SR-08/10: succeeded confirmation time; not a promise of success.
+02 E-Wallet & Payment,refunds,terminated_at,TIMESTAMPTZ,—,YES,—,เวลายุติ Refund ถาวร,SR-08/20: required when terminated.
+02 E-Wallet & Payment,refunds,termination_reason,TEXT,—,YES,—,เหตุผลยุติการดำเนินการ,SR-08/20: nonempty when terminated.
+02 E-Wallet & Payment,refund_attempts,refund_attempt_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ความพยายามคืนเงิน,—
+02 E-Wallet & Payment,refund_attempts,refund_id,BIGINT,FK,NO,—,รหัส ผลการคืนเงินหลัก,อ้าง refunds.refund_id
+02 E-Wallet & Payment,refund_attempts,attempt_status,VARCHAR(32),—,NO,pending,ผลความพยายามคืนเงินครั้งนี้,"CHECK IN (pending, succeeded, failed)"
+02 E-Wallet & Payment,refund_attempts,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+02 E-Wallet & Payment,refund_attempts,provider_reference,VARCHAR(255),—,YES,—,รหัสอ้างอิงผลจากระบบจำลอง,—
+02 E-Wallet & Payment,refund_attempts,failure_reason,TEXT,—,YES,—,เหตุผลล้มเหลวที่ยืนยันได้,—
+02 E-Wallet & Payment,refund_attempts,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+02 E-Wallet & Payment,refund_attempts,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,—
+02 E-Wallet & Payment,wallet_transactions,wallet_transaction_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ บัญชีเคลื่อนไหว Wallet,—
+02 E-Wallet & Payment,wallet_transactions,wallet_id,BIGINT,FK,NO,—,รหัส Wallet ส่วนบุคคล,อ้าง wallets.wallet_id
+02 E-Wallet & Payment,wallet_transactions,top_up_id,BIGINT,FK / UQ,YES,—,รหัส การเติมเงิน,อ้าง top_ups.top_up_id
+02 E-Wallet & Payment,wallet_transactions,payment_id,BIGINT,FK,YES,—,รหัส การชำระเงิน,อ้าง payments.payment_id
+02 E-Wallet & Payment,wallet_transactions,refund_id,BIGINT,FK / UQ,YES,—,รหัส ผลการคืนเงินหลัก,อ้าง refunds.refund_id
+02 E-Wallet & Payment,wallet_transactions,repayment_id,BIGINT,FK / UQ,YES,—,รหัส ความพยายามชำระคืน,อ้าง group_repayments.repayment_id
+02 E-Wallet & Payment,wallet_transactions,wallet_sequence_no,BIGINT,—,NO,—,ลำดับ Ledger ภายใน Wallet,> 0; กำหนดภายใต้ lock
+02 E-Wallet & Payment,wallet_transactions,transaction_type,VARCHAR(32),—,NO,—,ประเภทการเคลื่อนไหวของยอด,"CHECK IN (top_up, payment, reversal, refund, group_repayment)"
+02 E-Wallet & Payment,wallet_transactions,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,wallet_transactions,balance_before,"NUMERIC(14,2)",—,NO,—,ยอดก่อนรายการนี้ (Snapshot),≥ 0; SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,wallet_transactions,balance_after,"NUMERIC(14,2)",D,NO,คำนวณ,ยอดหลังรายการนี้ (Derived),≥ 0; balance_before + CASE WHEN transaction_type = 'payment' THEN -amount ELSE amount END; SR-10: finite; range; user input max 2 decimal places.
+02 E-Wallet & Payment,wallet_transactions,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+03 Siam Today,news_posts,news_post_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ข่าวสาร,—
+03 Siam Today,news_posts,created_by_user_id,BIGINT,FK,NO,—,ผู้สร้างข้อมูล,อ้าง users.user_id
+03 Siam Today,news_posts,title,VARCHAR(255),—,NO,—,หัวข้อข่าว โปรโมชัน หรือแจ้งเตือน,SR-20: nonempty after trim.
+03 Siam Today,news_posts,content,TEXT,—,NO,—,เนื้อหาข่าวสาร,SR-20: nonempty after trim.
+03 Siam Today,news_posts,image_url,TEXT,—,YES,—,URL หรือรหัสอ้างอิงภาพ,—
+03 Siam Today,news_posts,publication_status,VARCHAR(32),—,NO,draft,สถานะการเผยแพร่,"CHECK IN (draft, published, unpublished, suspended, pending_review, rejected)"
+03 Siam Today,news_posts,revision_no,INTEGER,—,NO,1,เลขฉบับข้อมูลที่ใช้ตรวจความตรงกัน,> 0; เพิ่มเมื่อข้อมูลที่ยืนยันเปลี่ยน
+03 Siam Today,news_posts,published_at,TIMESTAMPTZ,—,YES,—,เวลาเผยแพร่ครั้งล่าสุด,SR-20: latest publication time.
+03 Siam Today,news_posts,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+03 Siam Today,news_posts,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+03 Siam Today,promotions,promotion_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ โปรโมชัน,—
+03 Siam Today,promotions,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+03 Siam Today,promotions,created_by_user_id,BIGINT,FK,NO,—,ผู้สร้างข้อมูล,อ้าง users.user_id
+03 Siam Today,promotions,title,VARCHAR(255),—,NO,—,หัวข้อข่าว โปรโมชัน หรือแจ้งเตือน,SR-20: nonempty after trim.
+03 Siam Today,promotions,description,TEXT,—,NO,—,รายละเอียดเพิ่มเติม,—
+03 Siam Today,promotions,promotion_type,VARCHAR(32),—,NO,—,ประเภทโปรโมชันเพื่อประชาสัมพันธ์,"CHECK IN (percentage_discount, fixed_discount, buy_x_get_y, other)"
+03 Siam Today,promotions,custom_type_name,VARCHAR(255),—,YES,—,ชื่อประเภทเมื่อเลือก other,SR-11/20: nonempty when promotion_type=other.
+03 Siam Today,promotions,terms_and_conditions,TEXT,—,NO,—,เงื่อนไขโปรโมชัน ไม่ใช้คำนวณราคา,SR-20: nonempty after trim.
+03 Siam Today,promotions,image_url,TEXT,—,YES,—,URL หรือรหัสอ้างอิงภาพ,—
+03 Siam Today,promotions,starts_at,TIMESTAMPTZ,—,NO,—,เวลาเริ่มโปรโมชัน,—
+03 Siam Today,promotions,ends_at,TIMESTAMPTZ,—,NO,—,เวลาสิ้นสุดโปรโมชัน,"SR-11: ends_at > starts_at; visible in [starts_at, ends_at)."
+03 Siam Today,promotions,publication_status,VARCHAR(32),—,NO,draft,สถานะการเผยแพร่,"CHECK IN (draft, published, unpublished, suspended, pending_review, rejected)"
+03 Siam Today,promotions,revision_no,INTEGER,—,NO,1,เลขฉบับข้อมูลที่ใช้ตรวจความตรงกัน,> 0; เพิ่มเมื่อข้อมูลที่ยืนยันเปลี่ยน
+03 Siam Today,promotions,published_at,TIMESTAMPTZ,—,YES,—,เวลาเผยแพร่ครั้งล่าสุด,SR-20: latest publication time.
+03 Siam Today,promotions,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+03 Siam Today,promotions,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+03 Siam Today,merchant_categories,category_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ หมวดหมู่,—
+03 Siam Today,merchant_categories,category_name,VARCHAR(255),UQ,NO,—,ชื่อหมวดหมู่ร้านค้า,SR-20: nonempty after trim.
+03 Siam Today,merchant_categories,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+03 Siam Today,merchant_categories,is_active,BOOLEAN,—,NO,TRUE,เปิดใช้งานหรือไม่,—
+03 Siam Today,merchant_categories,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+03 Siam Today,merchant_categories,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+03 Siam Today,merchant_category_assignments,merchant_id,BIGINT,PK / FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+03 Siam Today,merchant_category_assignments,category_id,BIGINT,PK / FK,NO,—,รหัส หมวดหมู่,อ้าง merchant_categories.category_id
+03 Siam Today,merchant_category_assignments,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+03 Siam Today,content_moderation_events,moderation_event_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ประวัติพิจารณาเนื้อหา,—
+03 Siam Today,content_moderation_events,news_post_id,BIGINT,FK,YES,—,รหัส ข่าวสาร,อ้าง news_posts.news_post_id
+03 Siam Today,content_moderation_events,promotion_id,BIGINT,FK,YES,—,รหัส โปรโมชัน,อ้าง promotions.promotion_id
+03 Siam Today,content_moderation_events,performed_by_user_id,BIGINT,FK,NO,—,ผู้ดำเนินการจริง,อ้าง users.user_id
+03 Siam Today,content_moderation_events,action_type,VARCHAR(64),—,NO,—,ประเภทกิจกรรมที่บันทึก,"CHECK IN (suspend, submit_review, approve, reject, publish, unpublish)"
+03 Siam Today,content_moderation_events,revision_no,INTEGER,—,NO,—,ฉบับเนื้อหาที่เหตุการณ์พิจารณา,> 0
+03 Siam Today,content_moderation_events,reason,TEXT,—,YES,—,เหตุผลของรายการ,—
+03 Siam Today,content_moderation_events,previous_status,VARCHAR(32),—,NO,—,สถานะก่อนเปลี่ยน,"CHECK IN (draft, published, unpublished, suspended, pending_review, rejected)"
+03 Siam Today,content_moderation_events,new_status,VARCHAR(32),—,NO,—,สถานะหลังเปลี่ยน,"CHECK IN (draft, published, unpublished, suspended, pending_review, rejected)"
+03 Siam Today,content_moderation_events,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+04 Queue Management,queue_settings,merchant_id,BIGINT,PK / FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+04 Queue Management,queue_settings,updated_by_user_id,BIGINT,FK,NO,—,ผู้แก้ไขการตั้งค่า,อ้าง users.user_id
+04 Queue Management,queue_settings,service_capacity,INTEGER,—,NO,1,จำนวนคิว called + serving ที่อนุญาตพร้อมกัน,1–3
+04 Queue Management,queue_settings,is_enabled,BOOLEAN,—,NO,FALSE,เปิดใช้ระบบคิวของร้านหรือไม่,—
+04 Queue Management,queue_settings,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+04 Queue Management,queue_settings,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+04 Queue Management,daily_queues,daily_queue_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ชุดคิวรายวัน,—
+04 Queue Management,daily_queues,merchant_id,BIGINT,FK,NO,—,รหัส ตั้งค่าคิว,อ้าง queue_settings.merchant_id
+04 Queue Management,daily_queues,queue_date,DATE,—,NO,—,วันที่ให้บริการตาม Asia/Bangkok,—
+04 Queue Management,daily_queues,last_queue_number,INTEGER,—,NO,0,เลขคิวล่าสุดในวันนั้น,≥ 0
+04 Queue Management,daily_queues,service_capacity,INTEGER,—,NO,—,จำนวนคิว called + serving ที่อนุญาตพร้อมกัน,1–3
+04 Queue Management,daily_queues,daily_queue_status,VARCHAR(32),—,NO,open,สถานะเปิดรับคิวรายวัน,"CHECK IN (open, closed)"
+04 Queue Management,daily_queues,opened_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาเปิดรับคิวครั้งแรกของชุดรายวัน,SR-12/20: first opening of the daily queue.
+04 Queue Management,daily_queues,closed_at,TIMESTAMPTZ,—,YES,—,เวลาปิดรับคิวครั้งล่าสุด (คงไว้เมื่อเปิดซ้ำ),SR-12/20: latest closing; may remain non-null when reopened; required if closed; >= opened_at.
+04 Queue Management,daily_queues,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+04 Queue Management,queue_tickets,queue_ticket_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ หมายเลขคิวสมาชิก,—
+04 Queue Management,queue_tickets,daily_queue_id,BIGINT,FK,NO,—,รหัส ชุดคิวรายวัน,อ้าง daily_queues.daily_queue_id
+04 Queue Management,queue_tickets,user_id,BIGINT,FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+04 Queue Management,queue_tickets,queue_number,INTEGER,—,NO,—,เลขลำดับคิวในชุดรายวัน,> 0
+04 Queue Management,queue_tickets,service_request,TEXT,—,YES,—,ข้อความเมนูหรือบริการที่ต้องการ ไม่ใช่ Order,—
+04 Queue Management,queue_tickets,queue_status,VARCHAR(32),—,NO,waiting,สถานะของ Queue Ticket,"CHECK IN (waiting, called, serving, completed, cancelled, no_show)"
+04 Queue Management,queue_tickets,requested_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลายื่นคำขอหรือรับคิว,—
+04 Queue Management,queue_tickets,called_at,TIMESTAMPTZ,—,YES,—,เวลาเรียกคิว,—
+04 Queue Management,queue_tickets,service_started_at,TIMESTAMPTZ,—,YES,—,เวลาเริ่มให้บริการ,—
+04 Queue Management,queue_tickets,completed_at,TIMESTAMPTZ,—,YES,—,เวลาให้บริการสำเร็จ,SR-12/18/20: successful service completion; cancelled/no_show event time from queue_status_history.
+04 Queue Management,queue_tickets,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+04 Queue Management,queue_status_history,queue_status_history_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ประวัติสถานะคิว,—
+04 Queue Management,queue_status_history,queue_ticket_id,BIGINT,FK,NO,—,รหัส หมายเลขคิวสมาชิก,อ้าง queue_tickets.queue_ticket_id
+04 Queue Management,queue_status_history,performed_by_user_id,BIGINT,FK,NO,—,ผู้ดำเนินการจริง,อ้าง users.user_id
+04 Queue Management,queue_status_history,previous_status,VARCHAR(32),—,YES,—,สถานะก่อนเปลี่ยน,"CHECK IN (waiting, called, serving, completed, cancelled, no_show)"
+04 Queue Management,queue_status_history,new_status,VARCHAR(32),—,NO,—,สถานะหลังเปลี่ยน,"CHECK IN (waiting, called, serving, completed, cancelled, no_show)"
+04 Queue Management,queue_status_history,reason,TEXT,—,YES,—,เหตุผลของรายการ,—
+04 Queue Management,queue_status_history,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,expense_groups,group_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ กลุ่มค่าใช้จ่าย,—
+05 Group Expense Management,expense_groups,owner_user_id,BIGINT,FK,NO,—,เจ้าของกลุ่ม,อ้าง users.user_id; P5-04: active group requires active owner membership; closed retains historical owner.
+05 Group Expense Management,expense_groups,group_name,VARCHAR(255),—,NO,—,ชื่อกลุ่มค่าใช้จ่าย,SR-20: nonempty after trim.
+05 Group Expense Management,expense_groups,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+05 Group Expense Management,expense_groups,group_status,VARCHAR(32),—,NO,active,สถานะกลุ่ม,"CHECK IN (active, closed)"
+05 Group Expense Management,expense_groups,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,expense_groups,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+05 Group Expense Management,group_members,group_member_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ประวัติสมาชิกกลุ่ม,—
+05 Group Expense Management,group_members,group_id,BIGINT,FK,NO,—,รหัส กลุ่มค่าใช้จ่าย,อ้าง expense_groups.group_id
+05 Group Expense Management,group_members,user_id,BIGINT,FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+05 Group Expense Management,group_members,membership_status,VARCHAR(32),—,NO,active,สถานะสมาชิกกลุ่ม,"CHECK IN (active, left)"
+05 Group Expense Management,group_members,joined_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาเริ่มเป็นสมาชิกหรือพนักงาน,—
+05 Group Expense Management,group_members,left_at,TIMESTAMPTZ,—,YES,—,เวลาสิ้นสุดการเป็นสมาชิกหรือพนักงาน,—
+05 Group Expense Management,group_invitations,invitation_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ คำเชิญเข้ากลุ่ม,—
+05 Group Expense Management,group_invitations,group_id,BIGINT,FK,NO,—,รหัส กลุ่มค่าใช้จ่าย,อ้าง expense_groups.group_id
+05 Group Expense Management,group_invitations,invited_by_user_id,BIGINT,FK,NO,—,ผู้เชิญ,อ้าง users.user_id
+05 Group Expense Management,group_invitations,invited_user_id,BIGINT,FK,NO,—,ผู้ได้รับเชิญ,อ้าง users.user_id
+05 Group Expense Management,group_invitations,invitation_status,VARCHAR(32),—,NO,pending,สถานะคำเชิญ,"CHECK IN (pending, accepted, rejected, cancelled)"
+05 Group Expense Management,group_invitations,invited_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาส่งคำเชิญ,—
+05 Group Expense Management,group_invitations,responded_at,TIMESTAMPTZ,—,YES,—,เวลาตอบรับ ปฏิเสธ หรือยกเลิก,—
+05 Group Expense Management,group_ownership_transfers,transfer_id,BIGINT,PK,NO,IDENTITY,รหัสคำขอโอนเจ้าของกลุ่ม,—
+05 Group Expense Management,group_ownership_transfers,group_id,BIGINT,FK,NO,—,กลุ่มที่เสนอการโอน,อ้าง expense_groups.group_id; SR-13: one pending per group; same group as both memberships
+05 Group Expense Management,group_ownership_transfers,proposed_by_member_id,BIGINT,FK,NO,—,สมาชิกผู้เสนอ (Owner ปัจจุบันเมื่อเสนอ),อ้าง group_members.group_member_id; SR-13: active and distinct user; same group
+05 Group Expense Management,group_ownership_transfers,proposed_to_member_id,BIGINT,FK,NO,—,สมาชิกผู้รับข้อเสนอ,อ้าง group_members.group_member_id; SR-13: active and distinct user; same group; own consent
+05 Group Expense Management,group_ownership_transfers,transfer_status,VARCHAR(32),—,NO,pending,สถานะคำขอโอน,"CHECK IN (pending, accepted, rejected, cancelled); SR-13: terminal immutable"
+05 Group Expense Management,group_ownership_transfers,proposed_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาเสนอคำขอ,SR-13: server time
+05 Group Expense Management,group_ownership_transfers,resolved_at,TIMESTAMPTZ,—,YES,—,เวลาตอบรับ ปฏิเสธ หรือยกเลิก,SR-13: NULL while pending; required when terminal; >= proposed_at
+05 Group Expense Management,group_expenses,expense_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ หัวค่าใช้จ่าย,—
+05 Group Expense Management,group_expenses,group_id,BIGINT,FK,NO,—,รหัส กลุ่มค่าใช้จ่าย,อ้าง expense_groups.group_id
+05 Group Expense Management,group_expenses,payer_member_id,BIGINT,FK,NO,—,สมาชิกผู้สำรองจ่าย,อ้าง group_members.group_member_id
+05 Group Expense Management,group_expenses,merchant_id,BIGINT,FK,YES,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+05 Group Expense Management,group_expenses,purchase_source_name,VARCHAR(255),—,YES,—,ชื่อแหล่งซื้อภายนอกหรือรายละเอียดที่ระบุ,SR-14/20: required nonempty if merchant_id IS NULL.
+05 Group Expense Management,group_expenses,expense_title,VARCHAR(255),—,NO,—,ชื่อรายการค่าใช้จ่าย,SR-20: nonempty after trim.
+05 Group Expense Management,group_expenses,description,TEXT,—,YES,—,รายละเอียดเพิ่มเติม,—
+05 Group Expense Management,group_expenses,total_amount,"NUMERIC(14,2)",—,NO,—,ยอดสุทธิหรือยอดค่าใช้จ่ายรวม,> 0; SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,group_expenses,split_method,VARCHAR(32),—,NO,—,วิธีแบ่งค่าใช้จ่าย,"CHECK IN (equal_split, item_based_split)"
+05 Group Expense Management,group_expenses,evidence_reference,TEXT,—,YES,—,รหัสไฟล์หลักฐานหนึ่งไฟล์ ตรวจสิทธิ์ก่อนอ่าน,—
+05 Group Expense Management,group_expenses,expense_status,VARCHAR(32),—,NO,draft,สถานะค่าใช้จ่าย,"CHECK IN (draft, confirmed, locked, completed, cancelled)"
+05 Group Expense Management,group_expenses,revision_no,INTEGER,—,NO,1,เลขฉบับข้อมูลที่ใช้ตรวจความตรงกัน,> 0; เพิ่มเมื่อข้อมูลที่ยืนยันเปลี่ยน
+05 Group Expense Management,group_expenses,expense_date,DATE,—,NO,—,วันที่ซื้อหรือเกิดค่าใช้จ่าย,—
+05 Group Expense Management,group_expenses,confirmed_at,TIMESTAMPTZ,—,YES,—,เวลายืนยันยอดและส่วนแบ่ง,—
+05 Group Expense Management,group_expenses,locked_at,TIMESTAMPTZ,—,YES,—,เวลาเริ่มล็อกค่าใช้จ่าย,"SR-14/20: retained after first repayment attempt, including failed."
+05 Group Expense Management,group_expenses,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,group_expenses,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+05 Group Expense Management,expense_items,expense_item_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ รายการสินค้าในค่าใช้จ่าย,—
+05 Group Expense Management,expense_items,expense_id,BIGINT,FK,NO,—,รหัส หัวค่าใช้จ่าย,อ้าง group_expenses.expense_id
+05 Group Expense Management,expense_items,item_name,VARCHAR(255),—,NO,—,ชื่อสินค้าหรือรายการค่าใช้จ่าย,SR-20: nonempty after trim.
+05 Group Expense Management,expense_items,quantity,INTEGER,—,NO,—,จำนวนหน่วย,> 0
+05 Group Expense Management,expense_items,unit_price,"NUMERIC(14,2)",—,NO,—,ราคาต่อหน่วย,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,expense_items,item_total,"NUMERIC(14,2)",D,NO,คำนวณ,ยอดรายการจากจำนวนคูณราคาต่อหน่วย,≥ 0; quantity * unit_price; SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,expense_items,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,expense_shares,expense_share_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ส่วนแบ่งหนี้และ Waiver,—
+05 Group Expense Management,expense_shares,expense_id,BIGINT,FK,NO,—,รหัส หัวค่าใช้จ่าย,อ้าง group_expenses.expense_id
+05 Group Expense Management,expense_shares,group_member_id,BIGINT,FK,NO,—,รหัส ประวัติสมาชิกกลุ่ม,อ้าง group_members.group_member_id
+05 Group Expense Management,expense_shares,waiver_dispute_id,BIGINT,FK,YES,—,ข้อพิพาทที่ใช้อ้างอิงการยกเว้นหนี้,อ้าง expense_disputes.dispute_id; SR-15: same expense; required for current waiver proposal and waived share.
+05 Group Expense Management,expense_shares,waiver_approved_by_user_id,BIGINT,FK,YES,—,Admin ผู้อนุมัติยกเว้นหนี้,อ้าง users.user_id; SR-15/20: required when waived.
+05 Group Expense Management,expense_shares,allocated_amount,"NUMERIC(14,2)",—,NO,—,ยอดที่จัดสรรให้ส่วนแบ่งหรือรายการสินค้า,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,expense_shares,share_status,VARCHAR(32),—,NO,—,สถานะภาระหนี้ของส่วนแบ่ง,"CHECK IN (unpaid, pending, paid, self_covered, no_payment_required, waived)"
+05 Group Expense Management,expense_shares,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,expense_shares,paid_at,TIMESTAMPTZ,—,YES,—,เวลาชำระส่วนแบ่งสำเร็จ,SR-14/20: required when paid.
+05 Group Expense Management,expense_shares,payer_consented_at,TIMESTAMPTZ,—,YES,—,เวลาผู้สำรองจ่ายยินยอมยกเว้นหนี้,SR-15: both consents required before approval; clear effective consent on reset.
+05 Group Expense Management,expense_shares,debtor_consented_at,TIMESTAMPTZ,—,YES,—,เวลาลูกหนี้ยินยอมยกเว้นหนี้,SR-15: both consents required before approval; clear effective consent on reset.
+05 Group Expense Management,expense_shares,waived_at,TIMESTAMPTZ,—,YES,—,เวลาอนุมัติยกเว้นหนี้,SR-15/20: required when waived.
+05 Group Expense Management,expense_shares,waiver_evidence_reference,TEXT,—,YES,—,รหัสหลักฐานการยินยอม,SR-15/20: evidence required as approved; one reference; authorize access.
+05 Group Expense Management,expense_shares,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+05 Group Expense Management,expense_item_allocations,expense_item_id,BIGINT,PK / FK,NO,—,รหัส รายการสินค้าในค่าใช้จ่าย,อ้าง expense_items.expense_item_id
+05 Group Expense Management,expense_item_allocations,expense_share_id,BIGINT,PK / FK,NO,—,รหัส ส่วนแบ่งหนี้และ Waiver,อ้าง expense_shares.expense_share_id
+05 Group Expense Management,expense_item_allocations,allocated_amount,"NUMERIC(14,2)",—,NO,—,ยอดที่จัดสรรให้ส่วนแบ่งหรือรายการสินค้า,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,group_repayments,repayment_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ความพยายามชำระคืน,—
+05 Group Expense Management,group_repayments,expense_share_id,BIGINT,FK,NO,—,รหัส ส่วนแบ่งหนี้และ Waiver,อ้าง expense_shares.expense_share_id
+05 Group Expense Management,group_repayments,card_id,BIGINT,FK,NO,—,รหัส บัตรจำลอง,อ้าง linked_cards.card_id
+05 Group Expense Management,group_repayments,recipient_wallet_id,BIGINT,FK,NO,—,Wallet ผู้สำรองจ่ายที่รับเงิน,อ้าง wallets.wallet_id
+05 Group Expense Management,group_repayments,amount,"NUMERIC(14,2)",—,NO,—,ยอดของรายการ,> 0 (เมื่อมีค่า); SR-10: finite; range; user input max 2 decimal places.
+05 Group Expense Management,group_repayments,repayment_status,VARCHAR(32),—,NO,pending,ผลความพยายามชำระคืน,"CHECK IN (pending, succeeded, failed)"
+05 Group Expense Management,group_repayments,provider_reference,VARCHAR(255),—,YES,—,รหัสอ้างอิงผลจากระบบจำลอง,—
+05 Group Expense Management,group_repayments,idempotency_key,VARCHAR(255),UQ,NO,—,รหัสป้องกันประมวลผลคำขอซ้ำ,—
+05 Group Expense Management,group_repayments,failure_reason,TEXT,—,YES,—,เหตุผลล้มเหลวที่ยืนยันได้,—
+05 Group Expense Management,group_repayments,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,group_repayments,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,—
+05 Group Expense Management,expense_disputes,dispute_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ข้อพิพาทกลุ่ม,—
+05 Group Expense Management,expense_disputes,expense_id,BIGINT,FK,NO,—,รหัส หัวค่าใช้จ่าย,อ้าง group_expenses.expense_id
+05 Group Expense Management,expense_disputes,reported_by_member_id,BIGINT,FK,NO,—,สมาชิกผู้แจ้งข้อพิพาท,อ้าง group_members.group_member_id
+05 Group Expense Management,expense_disputes,resolved_by_user_id,BIGINT,FK,YES,—,ผู้ตัดสินข้อพิพาท,อ้าง users.user_id
+05 Group Expense Management,expense_disputes,reason,TEXT,—,NO,—,เหตุผลของรายการ,SR-20: nonempty after trim.
+05 Group Expense Management,expense_disputes,evidence_reference,TEXT,—,YES,—,รหัสไฟล์หลักฐานหนึ่งไฟล์ ตรวจสิทธิ์ก่อนอ่าน,—
+05 Group Expense Management,expense_disputes,dispute_status,VARCHAR(32),—,NO,open,สถานะข้อพิพาท,"CHECK IN (open, resolved, rejected)"
+05 Group Expense Management,expense_disputes,resolution_note,TEXT,—,YES,—,ข้อยุติและเหตุผล,—
+05 Group Expense Management,expense_disputes,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+05 Group Expense Management,expense_disputes,resolved_at,TIMESTAMPTZ,—,YES,—,เวลาตัดสินหรือปิดข้อพิพาท,—
+06 Merchant Dashboard,merchant_products,product_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ รายการสินค้า,—
+06 Merchant Dashboard,merchant_products,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+06 Merchant Dashboard,merchant_products,product_name,VARCHAR(255),—,NO,—,ชื่อสินค้าปัจจุบัน,SR-20: nonempty after trim.
+06 Merchant Dashboard,merchant_products,unit_price,"NUMERIC(14,2)",—,NO,—,ราคาต่อหน่วย,> 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,merchant_products,is_available,BOOLEAN,—,NO,TRUE,เปิดให้เลือกขายหรือไม่,—
+06 Merchant Dashboard,merchant_products,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+06 Merchant Dashboard,merchant_products,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+06 Merchant Dashboard,sales,sale_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ หัวรายการขาย,—
+06 Merchant Dashboard,sales,merchant_id,BIGINT,FK,NO,—,รหัส ร้านค้าที่อนุมัติแล้ว,อ้าง merchants.merchant_id
+06 Merchant Dashboard,sales,created_by_user_id,BIGINT,FK,NO,—,ผู้สร้างข้อมูล,อ้าง users.user_id
+06 Merchant Dashboard,sales,payment_id,BIGINT,FK / UQ,YES,—,รหัส การชำระเงิน,อ้าง payments.payment_id
+06 Merchant Dashboard,sales,subtotal_amount,"NUMERIC(14,2)",—,NO,0.00,ยอดก่อนส่วนลด,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sales,discount_amount,"NUMERIC(14,2)",—,NO,0.00,ยอดส่วนลดที่จัดสรร,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sales,total_amount,"NUMERIC(14,2)",D,NO,คำนวณ,ยอดสุทธิหรือยอดค่าใช้จ่ายรวม,≥ 0; subtotal_amount - discount_amount; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sales,sale_status,VARCHAR(32),—,NO,draft,สถานะ Order,"CHECK IN (draft, awaiting_payment, completed, cancelled)"
+06 Merchant Dashboard,sales,revision_no,INTEGER,—,NO,1,เลขฉบับข้อมูลที่ใช้ตรวจความตรงกัน,> 0; เพิ่มเมื่อข้อมูลที่ยืนยันเปลี่ยน
+06 Merchant Dashboard,sales,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+06 Merchant Dashboard,sales,completed_at,TIMESTAMPTZ,—,YES,—,เวลาที่รายการถึงผลตาม lifecycle ที่กำหนด,SR-07/18: time sale recorded as completed; reports use payments.completed_at for original sale date.
+06 Merchant Dashboard,sales,updated_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาแก้ไขล่าสุด (อัปเดตโดย Backend),Backend อัปเดตเมื่อแก้ไข; DEFAULT ไม่อัปเดตเอง; SR-20: default does not auto-update.
+06 Merchant Dashboard,sale_items,sale_item_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ รายละเอียดขาย,—
+06 Merchant Dashboard,sale_items,sale_id,BIGINT,FK,NO,—,รหัส หัวรายการขาย,อ้าง sales.sale_id
+06 Merchant Dashboard,sale_items,product_id,BIGINT,FK,NO,—,รหัส รายการสินค้า,อ้าง merchant_products.product_id
+06 Merchant Dashboard,sale_items,product_name_snapshot,VARCHAR(255),—,NO,—,ชื่อสินค้าขณะขาย (Snapshot),SR-20: nonempty after trim.
+06 Merchant Dashboard,sale_items,unit_price,"NUMERIC(14,2)",—,NO,—,ราคาต่อหน่วย,> 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sale_items,quantity,INTEGER,—,NO,—,จำนวนหน่วย,> 0
+06 Merchant Dashboard,sale_items,subtotal_amount,"NUMERIC(14,2)",D,NO,คำนวณ,ยอดก่อนส่วนลด,≥ 0; quantity * unit_price; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sale_items,discount_amount,"NUMERIC(14,2)",—,NO,0.00,ยอดส่วนลดที่จัดสรร,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,sale_items,total_amount,"NUMERIC(14,2)",D,NO,คำนวณ,ยอดสุทธิหรือยอดค่าใช้จ่ายรวม,≥ 0; quantity * unit_price - discount_amount; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,refund_request_items,refund_request_item_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ สินค้าที่ขอคืน,—
+06 Merchant Dashboard,refund_request_items,refund_request_id,BIGINT,FK,NO,—,รหัส คำขอคืนเงินเดิม,อ้าง refund_requests.refund_request_id
+06 Merchant Dashboard,refund_request_items,sale_item_id,BIGINT,FK,NO,—,รหัส รายละเอียดขาย,อ้าง sale_items.sale_item_id
+06 Merchant Dashboard,refund_request_items,return_quantity,INTEGER,—,NO,—,จำนวนสินค้าที่ขอคืน,> 0
+06 Merchant Dashboard,refund_request_items,refund_amount,"NUMERIC(14,2)",—,NO,—,ยอดคืนที่ร้องขอของรายการสินค้า,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,refund_request_items,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+06 Merchant Dashboard,refund_approval_items,refund_approval_item_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ สินค้าที่อนุมัติคืน,—
+06 Merchant Dashboard,refund_approval_items,refund_approval_id,BIGINT,FK,NO,—,รหัส คำอนุมัติคืนเงิน,อ้าง refund_approvals.refund_approval_id
+06 Merchant Dashboard,refund_approval_items,refund_request_item_id,BIGINT,FK / UQ,NO,—,รหัส สินค้าที่ขอคืน,อ้าง refund_request_items.refund_request_item_id
+06 Merchant Dashboard,refund_approval_items,approved_return_quantity,INTEGER,—,NO,—,จำนวนสินค้าที่ได้รับอนุมัติให้คืน,> 0
+06 Merchant Dashboard,refund_approval_items,approved_refund_amount,"NUMERIC(14,2)",—,NO,—,ยอดคืนสินค้าที่อนุมัติจริง,≥ 0; SR-10: finite; range; user input max 2 decimal places.
+06 Merchant Dashboard,refund_approval_items,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+07 Administration,audit_logs,audit_log_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ประวัติใช้อำนาจและความยินยอม,—
+07 Administration,audit_logs,performed_by_user_id,BIGINT,FK,NO,—,ผู้ดำเนินการจริง,อ้าง users.user_id; SR-19: identified real user only; automatic callbacks in source/technical logs; no fake user.
+07 Administration,audit_logs,action_type,VARCHAR(64),—,NO,—,ประเภทกิจกรรมที่บันทึก,SR-19: approved event catalog.
+07 Administration,audit_logs,target_entity,VARCHAR(64),—,NO,—,ชนิดเป้าหมายการตรวจสอบจาก allowlist,SR-19: allowlist; not FK.
+07 Administration,audit_logs,target_id,VARCHAR(255),—,NO,—,ตัวระบุเป้าหมายหรือขอบเขตกิจกรรม ไม่ใช่ FK,SR-19: target identifier or scope; not FK.
+07 Administration,audit_logs,old_values,JSONB,—,YES,—,Snapshot ก่อนเปลี่ยน เฉพาะฟิลด์ที่อนุญาต,object snapshot; allowlist; SR-19: allowlisted snapshot; never secrets.
+07 Administration,audit_logs,new_values,JSONB,—,YES,—,Snapshot หลังเปลี่ยน เฉพาะฟิลด์ที่อนุญาต,object snapshot; allowlist; SR-19: allowlisted snapshot; never secrets.
+07 Administration,audit_logs,reason,TEXT,—,YES,—,เหตุผลของรายการ,—
+07 Administration,audit_logs,action_result,VARCHAR(32),—,NO,—,ผลการดำเนินการ,"CHECK IN (succeeded, failed, denied); SR-19: succeeded atomic with business update; failed/denied separately after rollback."
+07 Administration,audit_logs,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+07 Administration,refund_disputes,refund_dispute_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ ข้อพิพาทคืนเงิน,—
+07 Administration,refund_disputes,refund_request_id,BIGINT,FK,NO,—,รหัส คำขอคืนเงินเดิม,อ้าง refund_requests.refund_request_id
+07 Administration,refund_disputes,submitted_by_user_id,BIGINT,FK,NO,—,ผู้ยื่นข้อพิพาท,อ้าง users.user_id
+07 Administration,refund_disputes,resolved_by_user_id,BIGINT,FK,YES,—,ผู้ตัดสินข้อพิพาท,อ้าง users.user_id
+07 Administration,refund_disputes,dispute_type,VARCHAR(32),—,NO,—,ประเภทข้อพิพาทคืนเงิน,"CHECK IN (merchant_rejection, late_refund_request)"
+07 Administration,refund_disputes,reason,TEXT,—,NO,—,เหตุผลของรายการ,SR-20: nonempty after trim.
+07 Administration,refund_disputes,evidence_reference,TEXT,—,YES,—,รหัสไฟล์หลักฐานหนึ่งไฟล์ ตรวจสิทธิ์ก่อนอ่าน,—
+07 Administration,refund_disputes,dispute_status,VARCHAR(32),—,NO,open,สถานะข้อพิพาท,"CHECK IN (open, under_review, approved, rejected)"
+07 Administration,refund_disputes,resolution_note,TEXT,—,YES,—,ข้อยุติและเหตุผล,—
+07 Administration,refund_disputes,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+07 Administration,refund_disputes,resolved_at,TIMESTAMPTZ,—,YES,—,เวลาตัดสินหรือปิดข้อพิพาท,—
+08 Shared Service,notifications,notification_id,BIGINT,PK,NO,IDENTITY,ตัวระบุ แจ้งเตือนในแอป,—
+08 Shared Service,notifications,user_id,BIGINT,FK,NO,—,รหัส บัญชีและสมาชิกมหาวิทยาลัย,อ้าง users.user_id
+08 Shared Service,notifications,notification_type,VARCHAR(64),—,NO,—,รหัสประเภทการแจ้งเตือนจากระบบ,SR-17: approved event catalog.
+08 Shared Service,notifications,title,VARCHAR(255),—,NO,—,หัวข้อข่าว โปรโมชัน หรือแจ้งเตือน,SR-20: nonempty after trim.
+08 Shared Service,notifications,message,TEXT,—,NO,—,ข้อความแจ้งเตือน,SR-20: nonempty after trim.
+08 Shared Service,notifications,event_key,VARCHAR(255),—,NO,—,คีย์เหตุการณ์สำหรับป้องกันการแจ้งซ้ำ,"SR-17: UNIQUE(user_id,event_key); controlled event type, source ID and occurrence/revision; not authorization.; SR-20: nonempty after trim."
+08 Shared Service,notifications,created_at,TIMESTAMPTZ,—,NO,CURRENT_TIMESTAMP,เวลาสร้างแถวหรือเหตุการณ์,—
+08 Shared Service,notifications,read_at,TIMESTAMPTZ,—,YES,—,เวลาเปิดอ่านครั้งแรก,"SR-17: NULL unread; first read timestamp, immutable after first read."
