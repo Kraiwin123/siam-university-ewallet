@@ -1,10 +1,12 @@
 # AGENTS.md
 
-## Scope
-Siam University E-Wallet is a coursework prototype with simulated transactions. Read docs/requirements/00-overview.md and all relevant system specs before work. The canonical Google Docs is https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.0 . SR-01–21 and P5-01–05 take precedence over historical baseline statements. Never silently invent or change approved requirements; document conflicts and seek approval. Archive is not current requirements.
+## References
+- Start with `docs/requirements/00-overview.md` (scope, SR-01–21 and P5-01–05 in sections 14–18). Read only relevant system specs, shared rules and cross-system dependencies for the task; use `docs/erd/` and `docs/data-dictionary/` when needed.
+- `docs/SOURCE_OF_TRUTH.md` identifies the canonical Google Docs and snapshot revision. Latest approved rules override historical baselines; `archive/` is historical. If sources conflict or required information is missing, flag it; never invent or silently change requirements.
 
-## Rules
-- Only perform expressly approved work. This import does not authorize building either app or web overview.
-- prototype/ and overview/ are reserved for future work; demo only with mock data, no production auth, payments, DB, APIs or actual personal data. UI style is undecided; do not lock branding or navigation based on a temporary demo.
-- Logical V2: 233 FR, 281 BR, 49 entities, 401 attributes, 92 FK, 9 ERD, 6 roles, 40 permissions. Old physical SQL 48 tables is not aligned; no SQL changes until approved. Runtime, rubric and individual closure of 163 findings unverified.
-- Keep repository private; do not publish internal docs or deployments without approval. No secrets or tokens in Git; no node_modules. Use scoped commits and verify work; distinguish mock from tested behavior.
+## Working rules
+- Work only within the user's authorized scope. Keep changes small; avoid unnecessary features, dependencies, duplicate documentation and speculative work.
+- `prototype/` is for the clickable demo; `overview/` is for the team handoff website. Demo uses mock data only, no real payments, personal data, production authentication, backend or database unless separately approved. Temporary demo styling is not final UX/UI.
+- Do not change approved requirements, ERD, Data Dictionary or SQL without explicit approval. Legacy physical SQL is not aligned with Logical V2; see `docs/verification/Final_UX_Handoff_Readiness_Report.md` for unresolved findings and testing limits.
+- Keep the repository private. Do not publish internal documents or deploy without approval. Never commit secrets, credentials or generated dependencies.
+- Verify changed behavior and relevant build/tests before reporting success; state what was not tested. Update only documentation affected by the change, including actual run instructions when available.
