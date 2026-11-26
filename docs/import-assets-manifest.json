@@ -1,0 +1,311 @@
+{
+  "source_folder": "https://drive.google.com/drive/folders/163OXy54HtDs5bvyPAYlgBXvZGdGQmqW6",
+  "verified_commit": "982e99e50e162f2ad26a9b932e9e43c992a18fa4",
+  "verification": "raw transfer; Git tree path, byte count and recorded blob SHA verified; no duplicate paths",
+  "files": [
+    {
+      "path": "archive/Siam_EWallet_Phase5_Review_Bundle.zip",
+      "source": "https://drive.google.com/file/d/1rU_bdFkwpG-XReL1nPtyPpn-nKLxFWIN/view",
+      "bytes": 195329,
+      "github_bytes": 195329,
+      "sha": "0391be247a05513b97bca8ebe3934487bc6aa41c",
+      "match": true
+    },
+    {
+      "path": "archive/Siam_EWallet_UX_Handoff_Package_Phase5.zip",
+      "source": "https://drive.google.com/file/d/1b4IM_sA6gKc8MFvqpHWj6QyApQETE_cn/view",
+      "bytes": 195753,
+      "github_bytes": 195753,
+      "sha": "9b328efe0ae19ef87971f040503b39cc26d74d46",
+      "match": true
+    },
+    {
+      "path": "docs/data-dictionary/Relationship_Register_V2.csv",
+      "source": "https://drive.google.com/file/d/1g7EaA6-B2jz_jMNNQNJoMd2yX3ahF1WR/view",
+      "bytes": 5735,
+      "github_bytes": 5735,
+      "sha": "e12d6d50b6651ecda267dac145328bdd4b827fe8",
+      "match": true
+    },
+    {
+      "path": "docs/data-dictionary/Siam_EWallet_Data_Dictionary_V2.csv",
+      "source": "https://drive.google.com/file/d/1fPMLBIuAap6orGkWVjTmqLJ8g_Ov9KU0/view",
+      "bytes": 72432,
+      "github_bytes": 72432,
+      "sha": "b4af14838457b6e2c0dc154c6db32bafb4aa9f3d",
+      "match": true
+    },
+    {
+      "path": "docs/data-dictionary/Siam_EWallet_Data_Dictionary_V2.html",
+      "source": "https://drive.google.com/file/d/1NCvdqYl_xOrN2oWx59ZbXqL06aYhWTIz/view",
+      "bytes": 97338,
+      "github_bytes": 97338,
+      "sha": "171803c3cd858116bc7023262e4974f4cd20cbc5",
+      "match": true
+    },
+    {
+      "path": "docs/erd/00_Integrated.svg",
+      "source": "https://drive.google.com/file/d/15nkhyz5YCINa3wHrFS8EoGmeMT2fC2XK/view",
+      "bytes": 161842,
+      "github_bytes": 161842,
+      "sha": "63b776e43368d3b678f6b01250cd143dff3dc5e8",
+      "match": true
+    },
+    {
+      "path": "docs/erd/01_User_Access_Management.svg",
+      "source": "https://drive.google.com/file/d/1nyUVK5sqIxhSlAFe2lW8WWjDs2AL7pqN/view",
+      "bytes": 103247,
+      "github_bytes": 103247,
+      "sha": "e40c43b676fcf5889a97d3de65a6182ee97f2d47",
+      "match": true
+    },
+    {
+      "path": "docs/erd/02_E_Wallet_Payment.svg",
+      "source": "https://drive.google.com/file/d/1fGnZaX8DEqWMTR7dTTwKXbyX8vuRUnxu/view",
+      "bytes": 73658,
+      "github_bytes": 73658,
+      "sha": "30933a059511f9f826c93f2934e065c296e4f608",
+      "match": true
+    },
+    {
+      "path": "docs/erd/03_Siam_Today.svg",
+      "source": "https://drive.google.com/file/d/1XXOkKMJRR5TAgar4qsu_UslSgnq1SEzO/view",
+      "bytes": 24291,
+      "github_bytes": 24291,
+      "sha": "e0b539f4f178121c58a1127efda41c138a8311e7",
+      "match": true
+    },
+    {
+      "path": "docs/erd/04_Queue_Management.svg",
+      "source": "https://drive.google.com/file/d/11Xtn_O3gHablNa62XY6Z_HDqAsKfxnI6/view",
+      "bytes": 19649,
+      "github_bytes": 19649,
+      "sha": "80901561457e13e42f9a531557e0f6a3c168c00b",
+      "match": true
+    },
+    {
+      "path": "docs/erd/05_Group_Expense_Management.svg",
+      "source": "https://drive.google.com/file/d/1h1rqpvg3P_63fDRseKKau6skUXzNaqhZ/view",
+      "bytes": 61432,
+      "github_bytes": 61432,
+      "sha": "bf52d253a54cbd2f657f80af8c5800ca637264dd",
+      "match": true
+    },
+    {
+      "path": "docs/erd/06_Merchant_Dashboard.svg",
+      "source": "https://drive.google.com/file/d/1hGfyF0eFvp4yMKUuZfzy916axAunivqg/view",
+      "bytes": 31215,
+      "github_bytes": 31215,
+      "sha": "d121bfce057d2be8d1201f58f5247e78de1158d9",
+      "match": true
+    },
+    {
+      "path": "docs/erd/07_Administration.svg",
+      "source": "https://drive.google.com/file/d/1U5d4PhQKtnHAZr4ye3ZxL66rrI2kSWlM/view",
+      "bytes": 15168,
+      "github_bytes": 15168,
+      "sha": "cfb77ac13776d77e65ae63dc9daf85981bb64255",
+      "match": true
+    },
+    {
+      "path": "docs/erd/08_Shared_Service.svg",
+      "source": "https://drive.google.com/file/d/1oDlFWDPB8gY6DZGQ8dWx4_OhgXypo7eH/view",
+      "bytes": 4817,
+      "github_bytes": 4817,
+      "sha": "186cd06271f57ab3433e7ca40ced2d4695059a89",
+      "match": true
+    },
+    {
+      "path": "docs/erd/Siam_EWallet_Logical_ERD_V2.html",
+      "source": "https://drive.google.com/file/d/1514ZD1KENBeJQQiay1XiqF7GEgNWjCHu/view",
+      "bytes": 497924,
+      "github_bytes": 497924,
+      "sha": "27da7594e584f7e0621b2cc2a8340cecb233802b",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/00_Integrated.dot",
+      "source": "https://drive.google.com/file/d/140CiCcu9CaWUZNiViA_jJDg9QWUpKYkJ/view",
+      "bytes": 44924,
+      "github_bytes": 44924,
+      "sha": "e08e74e8a72450879c114d40317c117e0fbcba7f",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/01_User_Access_Management.dot",
+      "source": "https://drive.google.com/file/d/16SLpV2ZDjjq3xt4EmKxqZk0ljKYdkekZ/view",
+      "bytes": 35523,
+      "github_bytes": 35523,
+      "sha": "c2b466026ff409e86ca48fdd318ef3a28a41ff74",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/02_E_Wallet_Payment.dot",
+      "source": "https://drive.google.com/file/d/1goXsxO6IF9ro1hYYhLIGWXAcVQavuF_a/view",
+      "bytes": 27736,
+      "github_bytes": 27736,
+      "sha": "d29324b54696f8e5c447ad46ba44e601ce50d0cd",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/03_Siam_Today.dot",
+      "source": "https://drive.google.com/file/d/1F5xE_GnhmXVN5gy0T5wkAc1hToJAixZc/view",
+      "bytes": 9984,
+      "github_bytes": 9984,
+      "sha": "7fa542b32c28ddb55042b81e88278307730cdee7",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/04_Queue_Management.dot",
+      "source": "https://drive.google.com/file/d/1mnmgFFZoN09ak3HxLnqxKXRJUur48K9j/view",
+      "bytes": 7887,
+      "github_bytes": 7887,
+      "sha": "1825ddeb9019605beda05ea559d2b7543a809d43",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/05_Group_Expense_Management.dot",
+      "source": "https://drive.google.com/file/d/1jLiieDWxq7-rkZ4IRRcyUZrV7RaUcvMI/view",
+      "bytes": 22709,
+      "github_bytes": 22709,
+      "sha": "c81d07cd5972bc60c3533a1771bbc1a1f0a967fe",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/06_Merchant_Dashboard.dot",
+      "source": "https://drive.google.com/file/d/1BXz1ey5DRLx3m6Eou8g9tBtiEzBx5VQx/view",
+      "bytes": 12504,
+      "github_bytes": 12504,
+      "sha": "2017ce745b7e07c11af449b26bfcd3fd104fbcc3",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/07_Administration.dot",
+      "source": "https://drive.google.com/file/d/1td-xdp6r8U7SUoiSTAP0uUleJIT_Ya1I/view",
+      "bytes": 6421,
+      "github_bytes": 6421,
+      "sha": "26a496e41cbedc8012155af14f8ce26413dea5d7",
+      "match": true
+    },
+    {
+      "path": "docs/erd/source/08_Shared_Service.dot",
+      "source": "https://drive.google.com/file/d/1PDKPYgZzAefcMHwXyj9przQbUD8dl95Z/view",
+      "bytes": 2137,
+      "github_bytes": 2137,
+      "sha": "2629f92c4cd1d4c7f3355390eca92eec72f8f6dc",
+      "match": true
+    },
+    {
+      "path": "docs/handoff/00_READ_ME_FIRST.md",
+      "source": "https://drive.google.com/file/d/1e-VPK7WGzEuYX6SaByN2vaSgR1uZ4zXI/view",
+      "bytes": 2735,
+      "github_bytes": 2735,
+      "sha": "46462f9fff195b6b57b8578da52875e327aaa424",
+      "match": true
+    },
+    {
+      "path": "docs/handoff/00_START_HERE.txt",
+      "source": "https://drive.google.com/file/d/11hr5mtqdsSBTaJLHYCGakTsgCiBUhUxc/view",
+      "bytes": 2867,
+      "github_bytes": 2867,
+      "sha": "1f23ecdd4483e308dd090bcfe9e7d93a03552551",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_01.png",
+      "source": "https://drive.google.com/file/d/1FcvJXJTwzMBejUidwj1alGeYMySR2ZL2/view",
+      "bytes": 91084,
+      "github_bytes": 91084,
+      "sha": "f6364e9d0a0233663b1af8621ffeb0b000bc58e0",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_02.png",
+      "source": "https://drive.google.com/file/d/1KTFZ8LdGhAc85iLICzQbcSmjDRVeVCf9/view",
+      "bytes": 105005,
+      "github_bytes": 105005,
+      "sha": "5047b9f4a134692acbd15d86f6d3df7ed63edf91",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_03.png",
+      "source": "https://drive.google.com/file/d/1R_B06z206LiggcBMSj2K4EItFNTkbyPL/view",
+      "bytes": 92377,
+      "github_bytes": 92377,
+      "sha": "80cec1b7fb4dec5d3aca92f4b1e3285c6d0a0722",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_04.png",
+      "source": "https://drive.google.com/file/d/13mEl9EAtjC1DvPEC2X7czWhK-r6tOCpG/view",
+      "bytes": 90930,
+      "github_bytes": 90930,
+      "sha": "8b401908681bbbeefb13a66fe75960a0527ff5b6",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_05.png",
+      "source": "https://drive.google.com/file/d/188TTgAVm7bcqe2uMw5rPL1p-4N0Pals_/view",
+      "bytes": 103769,
+      "github_bytes": 103769,
+      "sha": "f0a697ecece4295928ec0f5ec58807891b9dfb03",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_06.png",
+      "source": "https://drive.google.com/file/d/1tZOVuox3Ka4SCs0vpEpvsP0KeXbaln2i/view",
+      "bytes": 102549,
+      "github_bytes": 102549,
+      "sha": "356e45ab43cedba5c3f4642ce5455891318189be",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_07.png",
+      "source": "https://drive.google.com/file/d/1WHaiZlA4rlPKb-YBTgy12wRqJ8W6C8Tm/view",
+      "bytes": 109062,
+      "github_bytes": 109062,
+      "sha": "3ea1f8290b611b44414d1dd32895afc3fb7ce2ac",
+      "match": true
+    },
+    {
+      "path": "docs/presentation/script/EWallet_Script_08.png",
+      "source": "https://drive.google.com/file/d/1xfxeW70pAEUwUxiiGBHBVMRaqL9Uohlw/view",
+      "bytes": 129317,
+      "github_bytes": 129317,
+      "sha": "bf4d278b0f90bbe6e3da80b40b738bdbc08ad537",
+      "match": true
+    },
+    {
+      "path": "docs/verification/Final_UX_Handoff_Readiness_Report.md",
+      "source": "https://drive.google.com/file/d/1P3Uo_-ibASUkf6EY-mRvMItmTfLy014b/view",
+      "bytes": 7696,
+      "github_bytes": 7696,
+      "sha": "8ea6cab97eb6cd3edfefb986f9d0b6f9a50e1296",
+      "match": true
+    },
+    {
+      "path": "docs/verification/PHASE5_VALIDATION.txt",
+      "source": "https://drive.google.com/file/d/1BLc17CaXWf60JeOVT68EI-zw9tS7mMCe/view",
+      "bytes": 810,
+      "github_bytes": 810,
+      "sha": "0defb7333457d075a7de82b4161aa7ec0b06627f",
+      "match": true
+    },
+    {
+      "path": "docs/verification/README.txt",
+      "source": "https://drive.google.com/file/d/1FHpI-ex1GkDw3LdHPBcZZ5HyygCcSb1t/view",
+      "bytes": 1022,
+      "github_bytes": 1022,
+      "sha": "fca02c25c204b1f40a0fb4fade0bb19645970c78",
+      "match": true
+    },
+    {
+      "path": "docs/verification/VALIDATION.txt",
+      "source": "https://drive.google.com/file/d/17NWZuF400lNpDDTx2_YbeKSRT6N8cUMS/view",
+      "bytes": 594,
+      "github_bytes": 594,
+      "sha": "eab011aab9f26a7212bfcb74bf3956ed08fa2d70",
+      "match": true
+    }
+  ]
+}

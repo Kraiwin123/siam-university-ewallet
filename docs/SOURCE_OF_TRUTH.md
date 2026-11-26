@@ -18,4 +18,4 @@ Current design revision: AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt2
 | `docs/reports/02-current-system-analysis.md` | [Google Docs](https://docs.google.com/document/d/1I9wzET3SBDnSQL1J2tQAvrhV34rAMz4ZwyoItfOlk_Q/edit) | 80 |
 | `docs/presentation/Note.md` | [Google Docs](https://docs.google.com/document/d/1RlVP2UFagTm-mQ1mO68XXyqF3VLNp5Zr56bcbUCvJrM/edit) | 35 |
 
-The separate file-transfer stage will import ERD, dictionary, supporting material and archive if accessible. See import manifest for exact text snapshot counts.
+The separate file-transfer stage is complete. All 38 stored files in the selected Drive folder tree (28 handoff assets, 8 presentation PNGs and 2 original ZIPs) were transferred as raw bytes and verified against the committed Git tree for path, byte count and recorded blob SHA. See [asset import manifest](import-assets-manifest.json) and [text import manifest](import-text-manifest.json). The Markdown snapshots of native Google Docs preserve extracted text, not native layout or embedded report figures; the original links remain authoritative. No automatic synchronization. Do not use archive ZIPs as the current specification.
