@@ -1,0 +1,14 @@
+Phase 5 readback and package validation
+Google Docs revision at readback: AHj4eMTBAVfUmTZAWRP7IFNpZp0Y8YXZ5jVaj5P3BhQA7e5lpRXmhxG8okGgF4X9-nO4B87pqEzZ7X2MTndMX_9Sgs5kK9inmZnPTqeVmg
+FR 233 / BR 281 / SR 21. DD rows 401, entities 49, NOT NULL 312, nullable 89, canonical FNV-1a b8448d84 (matches Docs). FK targets 92 present. 3 DD note changes. All 18 SVG/DOT unchanged from Phase 4.
+SVG counts (name, nodes, edges):
+('00_Integrated', 49, 92)
+('01_User_Access_Management', 37, 45)
+('02_E_Wallet_Payment', 20, 29)
+('03_Siam_Today', 7, 8)
+('04_Queue_Management', 6, 7)
+('05_Group_Expense_Management', 15, 26)
+('06_Merchant_Dashboard', 11, 11)
+('07_Administration', 5, 5)
+('08_Shared_Service', 2, 1)
+No SQL/seed/tests modified. No runtime or UX implementation performed. Original Findings IDs not fully accessible.

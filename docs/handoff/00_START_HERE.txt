@@ -1,0 +1,16 @@
+SIAM UNIVERSITY E-WALLET | UX Handoff – Final Design V2
+26 พฤศจิกายน 2569
+
+เริ่มอ่านที่นี่ (สำหรับโฟลเดอร์ที่แตกไฟล์แล้ว)
+1. เปิด Google Docs ฉบับหลัก: https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.0
+   อ่าน Scope, FR/BR และ Business Process ของระบบที่รับผิดชอบ รวมถึง Shared Rules SR-01–21 และ Section 18
+2. 01 ERD: เปิด Siam_EWallet_Logical_ERD_V2.html ในเบราว์เซอร์ หรือ SVG ของระบบที่รับผิดชอบ (รวม 9 ภาพ)
+3. 02 Data Dictionary and Relationships: HTML สำหรับอ่านรายละเอียด, CSV สำหรับค้นหา/วิเคราะห์ และ Relationship_Register_V2.csv สำหรับตรวจ FK
+4. 03 Verification and Reports: Final_UX_Handoff_Readiness_Report.md และหลักฐานตรวจสอบ; README.txt และ 00_READ_ME_FIRST.md เป็นไฟล์จาก ZIP เดิม จึงอาจระบุเส้นทาง ERD/ ตามโครงสร้าง ZIP เดิม
+5. 04 ERD Source (DOT): ต้นฉบับ Graphviz สำหรับผู้ดูแลแบบจำลอง ไม่จำเป็นต้องเปิดเพื่อออกแบบ UX/UI
+
+ผลตรวจคร่าว ๆ รอบสุดท้าย: ZIP 27 ไฟล์ CRC ผ่าน; แตกไฟล์ครบ 27 รายการ; 233 FR, 281 BR, 21 SR; 49 Entities, 401 Attributes, 92 FK, 9 ERDs. FK ในทะเบียนอ้าง PK ที่มีอยู่และชนิดข้อมูลตรงกัน; ERD รวมตรงกับทะเบียน 92 ความสัมพันธ์. Data Dictionary ตรง checksum b8448d84 ของ Google Docs. ยังไม่รับรองความอ่านง่ายทุกเส้น.
+
+สถานะ: Conditional Pass สำหรับส่งต่อ UX/UI โดยใช้ mock data เท่านั้น ยังไม่ได้ตรวจปิด Findings เดิมครบราย ID, ยืนยัน rubric หรือทดสอบ PostgreSQL/Backend. ไม่แก้ SQL, ไม่เปลี่ยนข้อกำหนด หรือออกแบบ UX/UI ในรอบจัดระเบียบนี้
+
+โฟลเดอร์นี้เป็นชุดใช้งานล่าสุด; ZIP ต้นฉบับและ Review Bundle อยู่ใน Folder รวมเดิมและคงไว้เป็นประวัติ.

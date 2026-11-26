@@ -1,0 +1,10 @@
+('00 Integrated', 49, 49, 92, 92)
+('01 User & Access Management', 10, 37, 13, 45)
+('02 E-Wallet & Payment', 12, 20, 24, 29)
+('03 Siam Today', 5, 7, 8, 8)
+('04 Queue Management', 4, 6, 7, 7)
+('05 Group Expense Management', 10, 15, 25, 26)
+('06 Merchant Dashboard', 5, 11, 10, 11)
+('07 Administration', 2, 5, 4, 5)
+('08 Shared Service', 1, 2, 1, 1)
+Structural checks: 49 unique entities, 401 unique entity/attribute pairs, 92 FK, 312 NOT NULL, 89 nullable. All FK parent PKs found. All nine SVG node/edge counts and endpoint-pair multisets verified. Visual legibility not exhaustively inspected.
