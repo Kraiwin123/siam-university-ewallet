@@ -1,0 +1,101 @@
+[
+  {
+    "path": "docs/requirements/00-overview.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.0",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 1066,
+    "characters": 146859,
+    "fr": 0,
+    "br": 0
+  },
+  {
+    "path": "docs/requirements/01-user-access-management.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.dafo39jgfwfe",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 102,
+    "characters": 13076,
+    "fr": 16,
+    "br": 15
+  },
+  {
+    "path": "docs/requirements/02-ewallet-payment.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.62dqt49uh7i8",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 228,
+    "characters": 26896,
+    "fr": 38,
+    "br": 50
+  },
+  {
+    "path": "docs/requirements/03-siam-today.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.c529upc09lvw",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 153,
+    "characters": 15488,
+    "fr": 32,
+    "br": 28
+  },
+  {
+    "path": "docs/requirements/04-queue-management.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.82phirvbnm24",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 181,
+    "characters": 19335,
+    "fr": 30,
+    "br": 43
+  },
+  {
+    "path": "docs/requirements/05-group-expense-management.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.l4i2nbkpz748",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 252,
+    "characters": 31989,
+    "fr": 43,
+    "br": 53
+  },
+  {
+    "path": "docs/requirements/06-merchant-dashboard.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.qauoowcbzzex",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 205,
+    "characters": 26728,
+    "fr": 34,
+    "br": 44
+  },
+  {
+    "path": "docs/requirements/07-administration.md",
+    "source": "https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.1s7051ountbm",
+    "revision": "AHj4eMRffSu7-v2YjufAjbYyGV-YzDNj-QjNJmHVBK21vmHUVhG0dt212k9NZHFantTzEfxEC3DsHhvY1jjt0lZKEiS86jPefym-i_v1kQ",
+    "paragraphs": 214,
+    "characters": 29575,
+    "fr": 40,
+    "br": 48
+  },
+  {
+    "path": "docs/reports/01-introduction.md",
+    "source": "https://docs.google.com/document/d/18deIjIurAe30OHlaqz6j88M7vTGR9DSeNx-tLnUcGqY/edit",
+    "revision": "AHj4eMTcZrXmyX32kwg4gMyHPINrVjVphIwSRQ0G0BeHTGeBk9yMrGsKsG0BzYynOLLZpo-SwjUG4bkz4HAArbsUqtb66ZBU1m6g1nETuQ",
+    "paragraphs": 162,
+    "characters": 7354,
+    "fr": 0,
+    "br": 0
+  },
+  {
+    "path": "docs/reports/02-current-system-analysis.md",
+    "source": "https://docs.google.com/document/d/1I9wzET3SBDnSQL1J2tQAvrhV34rAMz4ZwyoItfOlk_Q/edit",
+    "revision": "AHj4eMT8WGEc7OIW_1WWo5iCFWenVZvbRcl7ReQF33RxpxB-xK53fXFYqMKjBb_H6_GxYT1gDLBo_N5qLxkeT04Irpg6FlNvDjPk6VP2UQ",
+    "paragraphs": 80,
+    "characters": 5349,
+    "fr": 0,
+    "br": 0
+  },
+  {
+    "path": "docs/presentation/Note.md",
+    "source": "https://docs.google.com/document/d/1RlVP2UFagTm-mQ1mO68XXyqF3VLNp5Zr56bcbUCvJrM/edit",
+    "revision": "AHj4eMQ4SSu-B0Q9shFbKTLi_F1d6ZiFTIgVnnis0yXahq1Raw7vFcy4i-U3jIJXuIrBTLp4F8qxTgzF6is4991YJJUK2VlwYjRAGZj_Xw",
+    "paragraphs": 35,
+    "characters": 1231,
+    "fr": 0,
+    "br": 0
+  }
+]
