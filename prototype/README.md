@@ -2,7 +2,13 @@
 
 ต้นแบบภาษาไทยสำหรับทดลองการทำงานข้าม 7 ระบบ เปิดในเบราว์เซอร์ได้ทั้งมือถือและคอมพิวเตอร์
 
-## เปิดใช้งาน
+## เปิดเดโมออนไลน์
+
+[เปิด App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) · [Project Overview Website](https://siam-ewallet.pages.dev/)
+
+เปิดในเบราว์เซอร์ได้โดยไม่ต้องติดตั้งหรือ Login ตามผลทดสอบของหัวหน้าทีม 27 พฤศจิกายน 2569 ใช้ข้อมูลจำลองเท่านั้น หากต้องการทำงานต่อ ให้ดู [README](../README.md) และ [Planning](../PLANNING.md) ก่อน
+
+## เปิดใช้งานในเครื่อง
 
 ใช้ Node.js 22.12+ ในสาย 22 หรือ Node.js 24 ขึ้นไป รันจาก root ของ repository
 

@@ -2,7 +2,14 @@
 
 คู่มือทีมและคลังเอกสารสำหรับอ่านคู่กับ Clickable App Prototype V2
 
-## เปิด Preview
+## เปิดเว็บไซต์ที่เผยแพร่แล้ว
+
+- [Project Overview Website](https://siam-ewallet.pages.dev/)
+- [App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html)
+
+ทั้งสอง URL เปิดผ่าน Cloudflare Pages โดยไม่ต้อง Login ตามผลทดสอบของหัวหน้าทีม 27 พฤศจิกายน 2569 สำหรับสมาชิกให้เริ่มจาก [README](../README.md) และ [Planning](../PLANNING.md) หากต้องการอ่านงานที่ได้รับมอบหมาย
+
+## เปิด Preview ในเครื่อง
 
 จาก repository root ใช้ Node.js 22.12+ ในสาย 22 หรือ Node.js 24 ขึ้นไป และ Python 3
 
@@ -21,4 +28,6 @@ npm --prefix overview run preview
 - `assets/screens/` เก็บภาพจาก Prototype V2 ที่ commit `191629d` โดยใช้บัญชีจำลอง
 - `dist/` เป็นผล build แบบ static ที่ย้ายไปวางใต้ subpath ได้ รวมเดโม ฟอนต์ Kanit และไฟล์อ้างอิงที่ใช้ในคู่มือ
 
-ยังไม่มี URL เผยแพร่สำหรับ Overview หรือ Demo ให้จำกัดการเข้าถึงไฟล์ build เพราะรวมเอกสารภายในทีม ลิงก์ Google Docs, Drive และ GitHub ใช้สิทธิ์ของผู้เปิด
+Production เปิดสาธารณะแล้ว ส่วน Google Docs, Drive และ GitHub ใช้สิทธิ์ของผู้เปิดแยกกัน ไฟล์ static build รวมเอกสารอ้างอิงบางส่วน จึงต้องตรวจเนื้อหาและสิทธิ์การเผยแพร่ก่อน deploy รอบถัดไป ห้ามเผยแพร่ข้อมูลจริงหรือข้อมูลลับ และห้าม deploy โดยไม่ได้รับอนุมัติ
+
+ลิงก์เว็บไซต์จริงด้านบนเป็นสถานะการเผยแพร่ ไม่ใช่การเปลี่ยนค่า config ของ local preview ในรอบนี้
