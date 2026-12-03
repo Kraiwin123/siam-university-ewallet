@@ -7,17 +7,26 @@
 | เปิด | ใช้ทำอะไร |
 | --- | --- |
 | [Project Overview Website](https://siam-ewallet.pages.dev/) | อ่านภาพรวม 7 ระบบ บทบาท ขั้นตอนใช้งาน ฐานข้อมูล และคลังเอกสาร |
-| [App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) | ทดลองกระบวนการด้วยบัญชีจำลอง กดป้าย Demo เพื่อสลับบัญชีหรือ Reset Demo |
+| [Interactive UI Prototype (ล่าสุด)](https://siam-ewallet-ui.kraiwin2000.workers.dev) | ทดลอง UI ภาษาไทย 37 หน้าจอด้วยข้อมูลจำลอง ครอบคลุม 7 ระบบ; [คู่มือและบัญชีทดลอง](ui-showcase/README.md) |
+| [App Prototype V2 (เดิม)](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) | ทดลองกระบวนการด้วยบัญชีจำลอง กดป้าย Demo เพื่อสลับบัญชีหรือ Reset Demo |
 | [PLANNING.md](PLANNING.md) | ดู Checklist, งานถัดไป, ผู้รับผิดชอบ, กำหนดส่ง และเกณฑ์ตรวจรับ |
 | [AGENTS.md](AGENTS.md) | คำสั่งและข้อจำกัดสำหรับ AI Agent ที่ช่วยทำงานใน Repository |
 
-เว็บไซต์ทั้งสองเปิดผ่าน Cloudflare Pages โดยไม่ต้อง Login ตามผลทดสอบของหัวหน้าทีม ส่วน GitHub และ Google Docs/Drive ใช้สิทธิ์เข้าถึงแยกกัน
+เว็บไซต์ Overview และ Prototype V2 เปิดผ่าน Cloudflare Pages; Interactive UI Prototype ล่าสุดเปิดผ่าน Cloudflare Workers ตามผลทดลองใช้งานที่หัวหน้าทีมรายงาน ส่วน GitHub และ Google Docs/Drive ใช้สิทธิ์เข้าถึงแยกกัน
 
-1. อ่าน Overview และทดลอง Prototype เพื่อเข้าใจระบบในระดับภาพรวม
+1. อ่าน Overview และทดลอง Interactive UI Prototype ล่าสุดเพื่อเข้าใจระบบในระดับภาพรวม
 2. เปิด Planning ตรวจงานที่ได้รับมอบหมาย ยืนยันสิ่งที่ต้องส่ง ผู้ตรวจรับ และกำหนดส่ง
 3. อ่านเฉพาะ Functional Design ของระบบที่เกี่ยวข้อง พร้อม Shared Rules SR-01–21 และ P5-01–05 ใน [Overview ข้อกำหนด Sections 14–18](docs/requirements/00-overview.md) และระบบที่เชื่อมโยงกับงาน
 4. ใช้สารบัญด้านล่างเพื่อหา ERD, Dictionary, รายงาน หรือ Source Code ตามหน้าที่
 5. ทำงานและส่งหลักฐานตาม [วิธีทำงานและตรวจรับ](PLANNING.md#4-วิธีทำงานและเกณฑ์ตรวจรับ) หากข้อกำหนดไม่ชัดเจนให้สอบถามหัวหน้าทีมก่อนเปลี่ยนแบบ
+
+## ทดลอง Interactive UI Prototype ล่าสุด
+
+- [เปิดเว็บต้นแบบ](https://siam-ewallet-ui.kraiwin2000.workers.dev) (Cloudflare Workers)
+- [Source Code และวิธีรัน](ui-showcase/README.md): Node.js 24 LTS, `npm ci`, `npm run dev`; `npm run build` สำหรับสร้าง `dist/`
+- บัญชีจำลอง: `a@siam.demo` (สมาชิก), `owner@siam.demo` (เจ้าของร้าน), `admin@siam.demo` (ผู้ดูแลระบบ) และบัญชีอื่นตามคู่มือ ใช้รหัสผ่านจำลอง `Demo1234` เท่านั้น
+- [ZIP ต้นฉบับพร้อมไฟล์ build](archive/siam-ewallet-ui-showcase.zip) เก็บเป็นไฟล์ส่งมอบสำรอง ไม่ใช่ Source Code หลักสำหรับแก้ไข
+- ข้อมูลจำลองอยู่ในเบราว์เซอร์ของผู้ทดลอง ไม่ซิงก์ข้ามอุปกรณ์
 
 ## สถานะโครงการ
 
@@ -27,7 +36,8 @@
 | Logical Database Design V2 | จัดทำแล้ว: 49 Entities, 401 Attributes, 92 FK, ERD 9 แผนภาพ |
 | UX Handoff | Conditional Pass ระดับ Design; เริ่มงาน UX/UI ได้ตามขอบเขตที่มอบหมาย |
 | Overview / Clickable Demo V2 | Deploy แล้ว; ทดสอบเปิดทั้งสองหน้าโดยหัวหน้าทีม |
-| Final UX/UI, รายงานและนำเสนอ | ตรวจงานค้างและมอบหมายตาม Planning และ rubric |
+| Interactive UI Prototype (ล่าสุด) | จัดทำ UI 37 หน้าจอพร้อม Source Code และ deploy แล้ว; หัวหน้าทีมรายงานว่าทดลองใช้งานผ่าน ยังไม่รับรองความครบถ้วนทุก FR/BR หรือ rubric |
+| รายงานและนำเสนอ | ตรวจงานค้างและมอบหมายตาม Planning และ rubric |
 | Physical SQL / Backend / Runtime | ยังไม่ผ่านการทดสอบ; รออนุมัติขอบเขตแยก |
 
 ดูสถานะรายงานและงานถัดไปที่ [Planning](PLANNING.md) และผลตรวจ/ข้อจำกัดที่ [Final UX Handoff Readiness Report](docs/verification/Final_UX_Handoff_Readiness_Report.md) — ไม่รับรองว่าปิด Findings ต้นฉบับครบ 163 รายการ และยังไม่ได้ยืนยันว่าครอบคลุม rubric ของอาจารย์
@@ -62,7 +72,8 @@
 | [docs/verification/](docs/verification/) | [Final Verification Report](docs/verification/Final_UX_Handoff_Readiness_Report.md) และหลักฐานตรวจโครงสร้าง |
 | [docs/reports/](docs/reports/) | [บทที่ 1 บทนำ](docs/reports/01-introduction.md), [บทที่ 2 วิเคราะห์ระบบงานปัจจุบัน](docs/reports/02-current-system-analysis.md) |
 | [docs/presentation/](docs/presentation/) | [Note](docs/presentation/Note.md) และ [ภาพประกอบ/บทพูดเดิม](docs/presentation/script/) |
-| [prototype/](prototype/) | Source Code เดโมและ [คู่มือทดลอง/รันในเครื่อง](prototype/README.md) |
+| [ui-showcase/](ui-showcase/) | Source Code Interactive UI Prototype ล่าสุด (React/TypeScript/Vite), ฟอนต์พร้อม license, tests และ [คู่มือ](ui-showcase/README.md) |
+| [prototype/](prototype/) | Source Code เดโม V2 เดิมและ [คู่มือทดลอง/รันในเครื่อง](prototype/README.md) |
 | [overview/](overview/) | Source Code เว็บไซต์และ [คู่มือ Build/Preview](overview/README.md) |
 | [archive/](archive/) | ZIP และเอกสารย้อนหลัง ไม่ใช้เป็นข้อกำหนดล่าสุด |
 | [docs/SOURCE_OF_TRUTH.md](docs/SOURCE_OF_TRUTH.md) | แหล่งหลัก เวอร์ชันเอกสาร และข้อจำกัด snapshot |
@@ -72,7 +83,7 @@
 ## แหล่งข้อมูลและข้อจำกัด
 
 - [Google Docs ต้นฉบับ 8 แท็บ](https://docs.google.com/document/d/1Z-irx8Y9m6eMHk7Guuxth5lG3RAvHHeCA1q_YN9_0aQ/edit?tab=t.0) และ [Google Drive Folder รวม](https://drive.google.com/drive/folders/163OXy54HtDs5bvyPAYlgBXvZGdGQmqW6) — Google Docs เป็นข้อกำหนดหลัก; GitHub ไม่ซิงก์อัตโนมัติ ยึดข้อกำหนดอนุมัติล่าสุดเหนือประวัติเก่า
-- Demo ไม่ใช่ Final UX/UI และไม่ได้รองรับทุกกรณี (เช่น Debt Waiver); ไม่มีเงินจริง, ข้อมูลส่วนบุคคลจริง, backend, database หรือ production authentication
+- Prototype V2 เป็นเดโมเดิม ไม่ใช่ UI ล่าสุด; Interactive UI Prototype ล่าสุดเป็นต้นแบบที่ใช้ข้อมูลจำลองและไม่ครอบคลุมทุก FR/BR ทั้งสองไม่มีเงินจริง, ข้อมูลส่วนบุคคลจริง, backend, database หรือ production authentication
 - Physical SQL เดิมยังไม่ตรง Logical V2; ไม่ถือว่าระบบจริงพร้อมใช้งาน
 - Repository ยังเป็น Private แต่ Production Website เป็นสาธารณะ ต้องตรวจสิ่งที่รวมใน static build ก่อนเผยแพร่ซ้ำ ห้ามเพิ่มข้อมูลจริงหรือความลับโดยไม่ได้รับอนุมัติ
 
