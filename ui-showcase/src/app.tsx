@@ -1,0 +1,162 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { seed, type State } from "./model";
+export const screens = {
+  H01: "หน้าหลัก",
+  W01: "กระเป๋าเงิน",
+  W04: "ยืนยันการชำระเงิน",
+  T01: "Siam Today",
+  Q03: "บัตรคิวของฉัน",
+  G02: "รายละเอียดกลุ่ม",
+  A01: "เข้าสู่ระบบ",
+  A02: "สมัครสมาชิก",
+  A03: "ยืนยันตัวตน",
+  A04: "บัญชีของฉัน",
+  A05: "การแจ้งเตือน",
+  A06: "สมัครเปิดร้านค้า",
+  W02: "เติมเงินเข้ากระเป๋า",
+  W03: "สแกน QR เพื่อชำระเงิน",
+  W05: "ผลธุรกรรม",
+  W06: "ประวัติธุรกรรม",
+  W07: "รายละเอียดธุรกรรม",
+  W09: "ขอคืนเงิน",
+  T02: "ข่าวสาร",
+  T03: "รายละเอียดร้านค้า",
+  Q01: "คิวของฉัน",
+  Q02: "รับบัตรคิว",
+  G01: "กลุ่มของฉัน",
+  G03: "สร้างรายจ่ายกลุ่ม",
+  G04: "ตรวจสอบการหารยอด",
+  G05: "รายละเอียดรายจ่าย",
+  G06: "ยืนยันการชำระคืน",
+  M01: "ภาพรวมร้านค้า",
+  M02: "ขายสินค้า",
+  M03: "รับชำระเงิน QR",
+  M04: "จัดการคิวร้านค้า",
+  M06: "พิจารณาคืนเงิน",
+  D01: "พื้นที่ผู้ดูแลระบบ",
+  D03: "ตรวจสอบคำขอร้านค้า",
+  D05: "พิจารณาข้อพิพาท",
+  E01: "รายงานภาพรวม",
+  N02: "จัดการข่าวสาร",
+} as const;
+export type Screen = keyof typeof screens;
+export interface Route {
+  screen: Screen;
+  id?: string;
+  mode?: string;
+}
+function readRoute(): Route {
+  const [id, query] = location.hash.replace(/^#\/?/, "").split("?");
+  const params = new URLSearchParams(query);
+  return {
+    screen: (id in screens ? id : "H01") as Screen,
+    id: params.get("id") || undefined,
+    mode: params.get("mode") || undefined,
+  };
+}
+const storage = "siam-ewallet-showcase-v1";
+interface ContextType {
+  state: State;
+  user: State["users"][number];
+  route: Route;
+  go: (screen: Screen, id?: string, mode?: string) => void;
+  back: () => void;
+  update: (fn: (draft: State) => void, message?: string) => boolean;
+  reset: () => void;
+  toast: (text: string) => void;
+}
+const Context = createContext<ContextType>(null!);
+export const useApp = () => useContext(Context);
+export function Provider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<State>(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(storage) || "null");
+      if (s?.version === 1 && s.users?.length) return s;
+    } catch {}
+    return seed();
+  });
+  const [route, setRoute] = useState<Route>(readRoute),
+    [notice, setNotice] = useState("");
+  useEffect(() => {
+    const fn = () => {
+      setRoute(readRoute());
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() =>
+        document.getElementById("page-title")?.focus(),
+      );
+    };
+    window.addEventListener("hashchange", fn);
+    return () => window.removeEventListener("hashchange", fn);
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(storage, JSON.stringify(state));
+    } catch {}
+  }, [state]);
+  useEffect(() => {
+    if (notice) {
+      const t = setTimeout(() => setNotice(""), 5000);
+      return () => clearTimeout(t);
+    }
+  }, [notice]);
+  const go = (screen: Screen, id?: string, mode?: string) => {
+    const q = new URLSearchParams();
+    if (id) q.set("id", id);
+    if (mode) q.set("mode", mode);
+    const hash = "/" + screen + (q.size ? "?" + q.toString() : "");
+    if (location.hash === "#" + hash) {
+      setRoute({ screen, id, mode });
+      window.scrollTo(0, 0);
+    } else location.hash = hash;
+  };
+  const update = (fn: (draft: State) => void, message?: string) => {
+    try {
+      const next = structuredClone(state);
+      fn(next);
+      setState(next);
+      if (message) setNotice(message);
+      return true;
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "ไม่สามารถทำรายการได้");
+      return false;
+    }
+  };
+  const user = state.users.find((u) => u.id === state.user) || state.users[0];
+  return (
+    <Context.Provider
+      value={{
+        state,
+        user,
+        route,
+        go,
+        back: () => {
+          if (history.length > 1 && location.hash) history.back();
+          else go(user.role === "member" ? "H01" : "A04");
+        },
+        update,
+        reset: () => {
+          setState(seed());
+          go("H01");
+          setNotice("เริ่มข้อมูลจำลองใหม่แล้ว");
+        },
+        toast: setNotice,
+      }}
+    >
+      {children}
+      <div
+        className="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {notice && <span>{notice}</span>}
+      </div>
+    </Context.Provider>
+  );
+}

@@ -1,0 +1,210 @@
+import { createRoot } from "react-dom/client";
+import {
+  ArrowLeft,
+  Bell,
+  CircleUserRound,
+  House,
+  Wallet,
+  Newspaper,
+  Ticket,
+  Users,
+  LayoutDashboard,
+  ShoppingBag,
+  Store,
+  Receipt,
+  ShieldCheck,
+} from "lucide-react";
+import { Provider, useApp, screens, type Screen } from "./app";
+import { IconButton, Denied } from "./ui";
+import { Home, WalletScreens } from "./screens/wallet";
+import { AccountScreens } from "./screens/account";
+import { TodayScreens, QueueScreens } from "./screens/services";
+import { GroupScreens } from "./screens/groups";
+import { MerchantScreens } from "./screens/merchant";
+import { AdminScreens } from "./screens/admin";
+import "./styles.css";
+const memberNav = [
+  ["H01", "หน้าหลัก", House],
+  ["W01", "กระเป๋าเงิน", Wallet],
+  ["T01", "Siam Today", Newspaper],
+  ["Q01", "คิว", Ticket],
+  ["G01", "กลุ่ม", Users],
+] as const;
+const merchantNav = [
+  ["M01", "ภาพรวม", LayoutDashboard],
+  ["M02", "ขายสินค้า", ShoppingBag],
+  ["M04", "คิว", Ticket],
+  ["M01", "ธุรกรรม", Receipt],
+  ["M01", "ร้านค้า", Store],
+] as const;
+function App() {
+  const { route, user, state, go, back } = useApp();
+  const id = route.screen;
+  const root = ["H01", "W01", "T01", "Q01", "G01"].includes(id);
+  const merchant = id.startsWith("M");
+  const merchantRoot = id === "M01";
+  const denied =
+    (id.startsWith("M") &&
+      (!["owner", "staff"].includes(user.role) ||
+        user.status === "suspended")) ||
+    (id.startsWith("D") &&
+      (user.role !== "admin" || user.status === "suspended")) ||
+    (id === "E01" &&
+      (!["admin", "executive"].includes(user.role) ||
+        user.status === "suspended")) ||
+    (id === "N02" &&
+      (!["admin", "news"].includes(user.role) ||
+        user.status === "suspended")) ||
+    ((root ||
+      [
+        "W02",
+        "W03",
+        "W04",
+        "W06",
+        "W09",
+        "Q02",
+        "Q03",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "T02",
+        "T03",
+      ].includes(id)) &&
+      (!user.verified || !user.emailVerified));
+  const unread = state.notices.some((n) => n.user === user.id && !n.read);
+  let content = denied ? (
+    <Denied />
+  ) : id === "H01" ? (
+    <Home />
+  ) : id.startsWith("A") ? (
+    <AccountScreens />
+  ) : id.startsWith("W") ? (
+    <WalletScreens />
+  ) : id.startsWith("T") ? (
+    <TodayScreens />
+  ) : id.startsWith("Q") ? (
+    <QueueScreens />
+  ) : id.startsWith("G") ? (
+    <GroupScreens />
+  ) : merchant ? (
+    <MerchantScreens />
+  ) : (
+    <AdminScreens />
+  );
+  return (
+    <div className={`app ${root || merchantRoot ? "with-nav" : ""}`}>
+      <a
+        href="#main-content"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        ข้ามไปเนื้อหา
+      </a>
+      <header className="topbar">
+        {!root && id !== "A01" && (
+          <span className="back">
+            <IconButton label="ย้อนกลับ" onClick={back}>
+              <ArrowLeft size={24} />
+            </IconButton>
+          </span>
+        )}
+        <h1
+          id="page-title"
+          tabIndex={-1}
+          className={root || id === "A01" ? "wordmark" : ""}
+        >
+          {root
+            ? "Siam E-Wallet"
+            : id === "A01"
+              ? "Siam E-Wallet"
+              : screens[id]}
+        </h1>
+        {root ? (
+          <div className="topbar-actions">
+            <IconButton label="การแจ้งเตือน" onClick={() => go("A05")}>
+              <span className={unread ? "bell" : ""}>
+                <Bell size={24} />
+              </span>
+            </IconButton>
+            <IconButton label="บัญชีของฉัน" onClick={() => go("A04")}>
+              <CircleUserRound size={24} />
+            </IconButton>
+          </div>
+        ) : (
+          id !== "A01" &&
+          id !== "A04" && (
+            <IconButton label="บัญชีของฉัน" onClick={() => go("A04")}>
+              <CircleUserRound size={24} />
+            </IconButton>
+          )
+        )}
+      </header>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="screen"
+        key={id + route.id + (route.mode || "")}
+        data-screen={id}
+      >
+        {content}
+      </main>
+      {root && (
+        <nav className="nav" aria-label="เมนูสมาชิก">
+          {memberNav.map(([screen, label, Icon]) => (
+            <button
+              key={screen}
+              aria-current={screen === id ? "page" : undefined}
+              onClick={() => go(screen)}
+            >
+              <span className="nav-icon">
+                <Icon size={22} strokeWidth={2} />
+              </span>
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+      {merchantRoot && (
+        <nav className="nav" aria-label="เมนูร้านค้า">
+          {merchantNav.map(([screen, label, Icon], i) => (
+            <button
+              key={label}
+              aria-current={
+                i ===
+                (route.mode === "transactions"
+                  ? 3
+                  : route.mode === "manage"
+                    ? 4
+                    : 0)
+                  ? "page"
+                  : undefined
+              }
+              onClick={() =>
+                go(
+                  screen,
+                  undefined,
+                  i === 3 ? "transactions" : i === 4 ? "manage" : undefined,
+                )
+              }
+            >
+              <span className="nav-icon">
+                <Icon size={22} />
+              </span>
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  <Provider>
+    <App />
+  </Provider>,
+);
