@@ -1,0 +1,85 @@
+name: UI Screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ui-showcase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Capture screenshots using existing QA fixtures
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('tests/browser.mjs').read_text(encoding='utf-8')
+          marker = '      await page.evaluate(() => document.fonts.ready);'
+          if source.count(marker) != 1:
+              raise SystemExit('Screenshot hook not found uniquely; check browser.mjs.')
+          source = 'import { mkdir, readFile, readdir } from "node:fs/promises";\n' + source
+          hook = '''
+                await page.setViewportSize({ width: 390, height: 844 });
+                const group = ({ H: "02-wallet", W: "02-wallet", A: "01-account", T: "03-stores", Q: "04-queue", G: "05-groups", M: "06-merchant", D: "07-admin", E: "07-admin" })[id[0]];
+                const folder = `screenshots/individual/${group}`;
+                await mkdir(folder, { recursive: true });
+                await page.screenshot({ path: `${folder}/${id}.png`, animations: "disabled", scale: "css" });
+                if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 8)) {
+                  const fullFolder = `screenshots/full-page/${group}`;
+                  await mkdir(fullFolder, { recursive: true });
+                  await page.screenshot({ path: `${fullFolder}/${id}-full.png`, fullPage: true, animations: "disabled", scale: "css" });
+                }
+                console.log("SCREENSHOT", id);
+          '''
+          source = source.replace(marker, marker + '\n' + hook)
+          end = '  assert.deepEqual(errors, []);'
+          if source.count(end) != 1:
+              raise SystemExit('End hook not found uniquely.')
+          boards = '''
+            await mkdir("screenshots/review-boards", { recursive: true });
+            const board = await context.newPage();
+            for (const group of (await readdir("screenshots/individual")).sort()) {
+              const dir = `screenshots/individual/${group}`;
+              const names = (await readdir(dir)).filter(n => n.endsWith(".png")).sort();
+              for (let start = 0; start < names.length; start += 6) {
+                const items = await Promise.all(names.slice(start, start + 6).map(async n => {
+                  const data = (await readFile(`${dir}/${n}`)).toString("base64");
+                  return `<figure><figcaption>${n.replace('.png','')}</figcaption><img src="data:image/png;base64,${data}" width="390" height="844"></figure>`;
+                }));
+                await board.setViewportSize({ width: 1242, height: 1800 });
+                await board.setContent(`<html><head><style>*{box-sizing:border-box}body{margin:0;padding:16px;background:#e8eaed;color:#17202a;font:16px Arial,sans-serif}h1{font-size:22px;margin:0 0 12px}section{display:grid;grid-template-columns:repeat(3,390px);gap:12px}figure{margin:0}figcaption{font-weight:700;padding:6px 0}img{display:block;outline:1px solid #b7bcc2}</style></head><body><h1>${group} — mobile viewport</h1><section>${items.join('')}</section></body></html>`);
+                await board.locator('img').evaluateAll(imgs => Promise.all(imgs.map(i => i.decode())));
+                await board.screenshot({ path: `screenshots/review-boards/${group}-${start / 6 + 1}.png`, fullPage: true, scale: "css" });
+              }
+            }
+            await board.close();
+          '''
+          source = source.replace(end, boards + '\n' + end)
+          Path('tests/.screenshots-temp.mjs').write_text(source, encoding='utf-8')
+          PY
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/ui-screenshot-vite.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -f tests/.screenshots-temp.mjs' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          QA_BASE_URL=http://127.0.0.1:4173 QA_TEST_FILTER='all 34 active primary routes' QA_SKIP_LAYOUT=1 node --experimental-strip-types tests/.screenshots-temp.mjs
+          test "$(find screenshots/individual -name '*.png' | wc -l)" -eq 34
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: siam-ewallet-ui-review-images
+          path: ui-showcase/screenshots/
+          if-no-files-found: error
+          retention-days: 14
