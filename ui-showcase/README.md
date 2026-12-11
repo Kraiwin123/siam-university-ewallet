@@ -1,6 +1,6 @@
 # Siam University E-Wallet — UI Showcase
 
-ต้นแบบ UI ภาษาไทยครบ 37 หน้าจอหลัก ใช้ React, TypeScript, Vite และ Lucide พร้อมฟอนต์ IBM Plex Sans Thai / Noto Sans Thai ที่เก็บในโครงการ เปิดใช้ข้อมูลสมมติของสมาชิก ก เป็นค่าเริ่มต้น
+ต้นแบบ UI ภาษาไทย34 หน้าจอหลักที่ใช้งาน (เดิม 37) ใช้ React, TypeScript, Vite และ Lucide พร้อมฟอนต์ IBM Plex Sans Thai / Noto Sans Thai ที่เก็บในโครงการ เปิดใช้ข้อมูลสมมติของสมาชิก ก เป็นค่าเริ่มต้น
 
 ## เปิดใช้งาน
 
@@ -38,11 +38,20 @@ npm run test:ui
 
 ## ตำแหน่งโค้ด
 
-- `src/app.tsx`: registry ของ 37 Screen IDs, hash navigation และ shared state
+- `src/app.tsx`: registry ของ Screen IDs (34 หน้าที่ใช้งาน + 3 legacy aliases), hash navigation และ shared state
 - `src/model.ts`: fixtures และ transition จำลองที่ใช้ร่วมกัน
 - `src/ui.tsx`, `src/styles.css`: components และ design tokens
 - `src/screens/`: account, wallet, Siam Today/queue, groups, merchant และ admin/executive/news
 - `tests/`: การตรวจข้อมูลจำลองและ browser flows
+
+## UX simplification (draft review)
+
+- หน้าหลักรวม Wallet, รายการล่าสุด และการจัดการบัตร; W01 เดิมเปิดหน้าหลัก
+- เมนูสมาชิก 4 รายการ: หน้าหลัก ร้านค้า คิว กลุ่ม; สแกนจ่ายและเติมเงินอยู่หน้าหลัก
+- T01 เริ่มจากร้านค้าและคงโปรโมชันไว้; ข่าวทั่วไปและหน้าจัดการข่าวถูกพักจาก UI (T02 → T01, N02 → A04) โดยยังเก็บข้อมูลและโค้ดเดิมเพื่อรักษา baseline
+- เมนูยังปรากฏในรายละเอียดกลุ่ม/รายจ่าย/คิว/ร้านค้า และประวัติ/รายละเอียดธุรกรรม; ไม่แสดงในขั้นตอนกรอกหรือยืนยันรายการ
+- พื้นที่ร้านค้าคงเมนูหลักในหน้าจัดการคิว; การคืนเงิน สิทธิ์ และกฎธุรกรรมจำลองไม่เปลี่ยน
+- ข้อกำหนดข่าวเดิมและฐานข้อมูลยังไม่ได้ปรับ ต้องอนุมัติการลด scope แยกต่างหาก; moderation โปรโมชันแบบเต็มยังไม่ครอบคลุมในต้นแบบเดิม
 
 ## ขอบเขตต้นแบบ
 

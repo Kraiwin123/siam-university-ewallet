@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Newspaper, Store, Ticket, Search, MapPin, Clock3 } from "lucide-react";
+import { Store, Ticket, Search, MapPin, Clock3 } from "lucide-react";
 import { useApp } from "../app";
 import { activeTicket, date, time, NOW, nextId, notify } from "../model";
 import {
@@ -22,11 +22,10 @@ import {
 } from "../ui";
 export function TodayScreens() {
   const { state, route, go, user } = useApp();
-  const [tab, setTab] = useState("news"),
+  const [tab, setTab] = useState("stores"),
     [query, setQuery] = useState(""),
     [category, setCategory] = useState("all"),
     [promo, setPromo] = useState(false);
-  const news = state.news.filter((n) => n.status === "published");
   const eligible =
     state.merchantActive &&
     (!query ||
@@ -34,22 +33,6 @@ export function TodayScreens() {
         .toLowerCase()
         .includes(query.toLowerCase())) &&
     (category === "all" || category === "food");
-  if (route.screen === "T02") {
-    const n = news.find((n) => n.id === route.id) || news[0];
-    return n ? (
-      <article className="article">
-        <p className="eyebrow">{n.category} · ข้อมูลสมมติ</p>
-        <h1>{n.title}</h1>
-        <p className="muted">{date(n.at)} · ทีมข่าวมหาวิทยาลัย</p>
-        <div className="article-rule" />
-        {n.body.split("\n\n").map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </article>
-    ) : (
-      <Empty title="ข่าวนี้ไม่พร้อมแสดง">ข่าวอาจถูกยกเลิกเผยแพร่แล้ว</Empty>
-    );
-  }
   const promotion = (
     <>
       <p className="eyebrow">โปรโมชัน · ข้อมูลสมมติ</p>
@@ -120,47 +103,18 @@ export function TodayScreens() {
   return (
     <>
       <div>
-        <p className="eyebrow">เรื่องราวและบริการในมหาวิทยาลัย</p>
-        <h1>Siam Today</h1>
+        <p className="eyebrow">ร้านค้าที่เข้าร่วมและสิทธิพิเศษ</p>
+        <h1>ร้านค้าและโปรโมชัน</h1>
       </div>
       <Tabs
         current={tab}
         onChange={setTab}
         items={[
-          { id: "news", label: "ข่าวสาร" },
           { id: "stores", label: "ร้านค้า" },
           { id: "promotions", label: "โปรโมชัน" },
         ]}
       />
-      {tab === "news" ? (
-        <>
-          {news[0] && (
-            <button
-              className="hero-story"
-              onClick={() => go("T02", news[0].id)}
-            >
-              <Newspaper size={32} />
-              <span className="eyebrow">{news[0].category} · ข้อมูลสมมติ</span>
-              <h2>{news[0].title}</h2>
-              <span className="muted">{date(news[0].at)} · อ่านเรื่องราว</span>
-            </button>
-          )}
-          <Section title="ข่าวสารล่าสุด">
-            <div className="list">
-              {news.slice(1).map((n) => (
-                <Row
-                  key={n.id}
-                  title={n.title}
-                  detail={date(n.at) + " · " + n.category}
-                  onClick={() => go("T02", n.id)}
-                />
-              ))}
-            </div>
-            {!news.length && <Empty title="ยังไม่มีข่าวเผยแพร่" />}
-          </Section>
-        </>
-      ) : (
-        <>
+      <>
           <Field label={tab === "stores" ? "ค้นหาร้านค้า" : "ค้นหาโปรโมชัน"}>
             <input
               type="search"
@@ -194,8 +148,7 @@ export function TodayScreens() {
           ) : (
             <Empty title="ไม่พบรายการที่ค้นหา">ลองเปลี่ยนคำค้นหรือเลือกหมวดหมู่อื่น</Empty>
           )}
-        </>
-      )}
+      </>
       {promo && (
         <Sheet title="รายละเอียดโปรโมชัน" onClose={() => setPromo(false)}>
           {promotion}

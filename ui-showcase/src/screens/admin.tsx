@@ -88,7 +88,6 @@ function Dashboard() {
             ["users", "บัญชีผู้ใช้งาน", Users],
             ["merchants", "สถานะร้านค้า", Store],
             ["transactions", "ติดตามธุรกรรม", ReceiptText],
-            ["content", "ตรวจสอบเนื้อหา", Newspaper],
             ["queues", "ติดตามคิว", Ticket],
             ["audit", "ประวัติการดูแลระบบ", ShieldCheck],
           ].map(([id, title, Icon]) => {
@@ -224,66 +223,6 @@ function Dashboard() {
             ) : (
               <Empty title="ยังไม่มีการดำเนินการของ Admin" />
             ))}
-          {view === "content" && (
-            <>
-              {state.news.map((n) => (
-                <div key={n.id} className="list">
-                  <Row
-                    title={n.title}
-                    detail={<Badge status={n.status} />}
-                    onClick={() => setEntity(n.id)}
-                  />
-                  {entity === n.id && (
-                    <Form
-                      onSubmit={(f) => {
-                        update((s) => {
-                          const x = s.news.find((x) => x.id === n.id)!;
-                          x.status =
-                            n.status === "pending_review"
-                              ? "draft"
-                              : "suspended";
-                          x.reason = value(f, "reason");
-                          s.audit.unshift(
-                            "พิจารณาเนื้อหา " + x.title + " · " + x.reason,
-                          );
-                        }, "บันทึกผลตรวจแล้ว");
-                        setEntity("");
-                      }}
-                    >
-                      <Field label="เหตุผลการพิจารณา">
-                        <textarea name="reason" required />
-                      </Field>
-                      <Button type="submit">
-                        {n.status === "pending_review"
-                          ? "อนุมัติฉบับแก้ไข · กลับฉบับร่าง"
-                          : "ระงับเนื้อหา"}
-                      </Button>
-                      {n.status === "pending_review" && (
-                        <Button
-                          type="button"
-                          variant="secondary"
-                          onClick={(ev) => {
-                            const f = new FormData(
-                              ev.currentTarget.closest("form")!,
-                            );
-                            if (!value(f, "reason")) return;
-                            update((s) => {
-                              const x = s.news.find((x) => x.id === n.id)!;
-                              x.status = "rejected";
-                              x.reason = value(f, "reason");
-                            }, "ไม่อนุมัติฉบับแก้ไข");
-                            setEntity("");
-                          }}
-                        >
-                          ไม่อนุมัติฉบับแก้ไข
-                        </Button>
-                      )}
-                    </Form>
-                  )}
-                </div>
-              ))}
-            </>
-          )}
         </Sheet>
       )}
     </>
@@ -731,9 +670,8 @@ function Executive() {
           rows={[
             ["ร้านที่เปิดใช้งาน", state.merchantActive ? "1 ร้าน" : "0 ร้าน"],
             [
-              "ข่าวที่เผยแพร่",
-              state.news.filter((n) => n.status === "published").length +
-                " เรื่อง",
+              "โปรโมชันที่เผยแพร่",
+              state.merchantActive && state.promotionActive ? "1 รายการ" : "0 รายการ",
             ],
           ]}
         />
