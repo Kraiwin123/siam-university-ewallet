@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Store,
   ShieldCheck,
-  Newspaper,
   ChartNoAxesCombined,
   LogOut,
   Bell,
@@ -87,9 +86,7 @@ function Login() {
                         ? "D01"
                         : u.role === "executive"
                           ? "E01"
-                          : u.role === "news"
-                            ? "N02"
-                            : "A04",
+                          : "A04",
             );
           }
         }}
@@ -436,8 +433,6 @@ function Account() {
     if (user.role === "admin") workspaces.push(["D01", "ดูแลระบบ", ShieldCheck]);
     if (["executive", "admin"].includes(user.role))
       workspaces.push(["E01", "รายงานภาพรวม", ChartNoAxesCombined]);
-    if (["news", "admin"].includes(user.role))
-      workspaces.push(["N02", "จัดการข่าวสาร", Newspaper]);
   }
   return (
     <>
@@ -496,7 +491,7 @@ function Account() {
         </Section>
       )}
       {user.verified && (
-        <Button variant="secondary" onClick={() => go("W01")}>
+        <Button variant="secondary" onClick={() => go("H01")}>
           เปิดกระเป๋าเงินของฉัน
         </Button>
       )}
@@ -514,7 +509,7 @@ function Account() {
       </Button>
       <details className="demo-control">
         <summary>ข้อมูลต้นแบบ</summary>
-        <p>37 หน้าจอ · ข้อมูลและธุรกรรมจำลอง · ไม่มีเงินจริง</p>
+        <p>34 หน้าจอหลัก · ข้อมูลและธุรกรรมจำลอง · ไม่มีเงินจริง</p>
         <Button variant="quiet" onClick={() => setSheet("reset")}>
           <RotateCcw size={18} />
           เริ่มข้อมูลจำลองใหม่
@@ -599,7 +594,7 @@ function Account() {
 }
 function Notifications() {
   const { state, user, go, update } = useApp();
-  const rows = state.notices.filter((n) => n.user === user.id);
+  const rows = state.notices.filter((n) => n.user === user.id && n.screen !== "T02" && n.screen !== "N02");
   return (
     <>
       <div className="section-heading">

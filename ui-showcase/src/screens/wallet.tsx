@@ -106,7 +106,7 @@ export function Home() {
     (t) => t.user === user.id && activeTicket(t),
   );
   const totals = groupTotals(state, user.id);
-  const news = state.news.find((n) => n.status === "published");
+  const [cards, setCards] = useState(false);
   return (
     <>
       <div className="stack">
@@ -147,32 +147,8 @@ export function Home() {
         title="รายการล่าสุด"
         action={<TextLink onClick={() => go("W06")}>ดูทั้งหมด</TextLink>}
       >
-        <LedgerList limit={2} />
+        <LedgerList limit={4} />
       </Section>
-      {news && (
-        <Section
-          title="Siam Today"
-          action={<TextLink onClick={() => go("T01")}>อ่านทั้งหมด</TextLink>}
-        >
-          <Row
-            title={news.title}
-            detail={`${news.category} · ข้อมูลสมมติ`}
-            onClick={() => go("T02", news.id)}
-          />
-        </Section>
-      )}
-    </>
-  );
-}
-function Overview() {
-  const { state, user, go } = useApp();
-  const [cards, setCards] = useState(false);
-  return (
-    <>
-      <div className="stack">
-        <Balance />
-        <WalletActions />
-      </div>
       <Section title="จัดการกระเป๋าเงิน">
         <div className="list">
           <Row
@@ -188,12 +164,6 @@ function Overview() {
             onClick={() => go("W06", undefined, "payments")}
           />
         </div>
-      </Section>
-      <Section
-        title="รายการเคลื่อนไหวล่าสุด"
-        action={<TextLink onClick={() => go("W06")}>ดูทั้งหมด</TextLink>}
-      >
-        <LedgerList limit={4} />
       </Section>
       {cards && <CardsSheet onClose={() => setCards(false)} />}
     </>
@@ -1161,7 +1131,7 @@ export function WalletScreens() {
   const { route } = useApp();
   switch (route.screen) {
     case "W01":
-      return <Overview />;
+      return <Home />;
     case "W02":
       return <Topup />;
     case "W03":

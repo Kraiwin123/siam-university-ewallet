@@ -7,7 +7,7 @@
 | เปิด | ใช้ทำอะไร |
 | --- | --- |
 | [Project Overview Website](https://siam-ewallet.pages.dev/) | อ่านภาพรวม 7 ระบบ บทบาท ขั้นตอนใช้งาน ฐานข้อมูล และคลังเอกสาร |
-| [Interactive UI Prototype (ล่าสุด)](https://siam-ewallet-ui.kraiwin2000.workers.dev) | ทดลอง UI ภาษาไทย 37 หน้าจอด้วยข้อมูลจำลอง ครอบคลุม 7 ระบบ; [คู่มือและบัญชีทดลอง](ui-showcase/README.md) |
+| [Interactive UI Prototype (ล่าสุด)](https://siam-ewallet-ui.kraiwin2000.workers.dev) | ทดลอง UI ภาษาไทย 34 หน้าจอหลัก (เดิม 37) ด้วยข้อมูลจำลอง ครอบคลุม 7 ระบบ; [คู่มือและบัญชีทดลอง](ui-showcase/README.md) |
 | [App Prototype V2 (เดิม)](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) | ทดลองกระบวนการด้วยบัญชีจำลอง กดป้าย Demo เพื่อสลับบัญชีหรือ Reset Demo |
 | [PLANNING.md](PLANNING.md) | ดู Checklist, งานถัดไป, ผู้รับผิดชอบ, กำหนดส่ง และเกณฑ์ตรวจรับ |
 | [AGENTS.md](AGENTS.md) | คำสั่งและข้อจำกัดสำหรับ AI Agent ที่ช่วยทำงานใน Repository |
@@ -36,7 +36,7 @@
 | Logical Database Design V2 | จัดทำแล้ว: 49 Entities, 401 Attributes, 92 FK, ERD 9 แผนภาพ |
 | UX Handoff | Conditional Pass ระดับ Design; เริ่มงาน UX/UI ได้ตามขอบเขตที่มอบหมาย |
 | Overview / Clickable Demo V2 | Deploy แล้ว; ทดสอบเปิดทั้งสองหน้าโดยหัวหน้าทีม |
-| Interactive UI Prototype (ล่าสุด) | จัดทำ UI 37 หน้าจอพร้อม Source Code และ deploy แล้ว; หัวหน้าทีมรายงานว่าทดลองใช้งานผ่าน ยังไม่รับรองความครบถ้วนทุก FR/BR หรือ rubric |
+| Interactive UI Prototype (ล่าสุด) | Source Code ฉบับลดความซับซ้อน 34 หน้าจอหลัก; deployment ล่าสุดเดิม 37 หน้าจอ; หัวหน้าทีมรายงานว่าทดลองใช้งานผ่าน ยังไม่รับรองความครบถ้วนทุก FR/BR หรือ rubric |
 | รายงานและนำเสนอ | ตรวจงานค้างและมอบหมายตาม Planning และ rubric |
 | Physical SQL / Backend / Runtime | ยังไม่ผ่านการทดสอบ; รออนุมัติขอบเขตแยก |
 

@@ -4,8 +4,6 @@ import {
   Bell,
   CircleUserRound,
   House,
-  Wallet,
-  Newspaper,
   Ticket,
   Users,
   LayoutDashboard,
@@ -25,8 +23,7 @@ import { AdminScreens } from "./screens/admin";
 import "./styles.css";
 const memberNav = [
   ["H01", "หน้าหลัก", House],
-  ["W01", "กระเป๋าเงิน", Wallet],
-  ["T01", "Siam Today", Newspaper],
+  ["T01", "ร้านค้า", Store],
   ["Q01", "คิว", Ticket],
   ["G01", "กลุ่ม", Users],
 ] as const;
@@ -40,9 +37,12 @@ const merchantNav = [
 function App() {
   const { route, user, state, go, back } = useApp();
   const id = route.screen;
-  const root = ["H01", "W01", "T01", "Q01", "G01"].includes(id);
+  const root = ["H01", "T01", "Q01", "G01"].includes(id);
+  const memberSection = id === "T03" ? "T01" : id === "Q03" ? "Q01" : ["G02", "G05"].includes(id) ? "G01" : ["W06", "W07"].includes(id) ? "H01" : id;
+  const memberNavigation = root || ["T03", "Q03", "G02", "G05", "W06", "W07"].includes(id);
   const merchant = id.startsWith("M");
   const merchantRoot = id === "M01";
+  const merchantNavigation = merchantRoot || id === "M04";
   const denied =
     (id.startsWith("M") &&
       (!["owner", "staff"].includes(user.role) ||
@@ -73,7 +73,7 @@ function App() {
         "T03",
       ].includes(id)) &&
       (!user.verified || !user.emailVerified));
-  const unread = state.notices.some((n) => n.user === user.id && !n.read);
+  const unread = state.notices.some((n) => n.user === user.id && !n.read && n.screen !== "T02" && n.screen !== "N02");
   let content = denied ? (
     <Denied />
   ) : id === "H01" ? (
@@ -94,7 +94,7 @@ function App() {
     <AdminScreens />
   );
   return (
-    <div className={`app ${root || merchantRoot ? "with-nav" : ""}`}>
+    <div className={`app ${!denied && (memberNavigation || merchantNavigation) ? "with-nav" : ""}`}>
       <a
         href="#main-content"
         className="skip"
@@ -153,12 +153,12 @@ function App() {
       >
         {content}
       </main>
-      {root && (
+      {!denied && memberNavigation && (
         <nav className="nav" aria-label="เมนูสมาชิก">
           {memberNav.map(([screen, label, Icon]) => (
             <button
               key={screen}
-              aria-current={screen === id ? "page" : undefined}
+              aria-current={screen === memberSection ? "page" : undefined}
               onClick={() => go(screen)}
             >
               <span className="nav-icon">
@@ -169,14 +169,16 @@ function App() {
           ))}
         </nav>
       )}
-      {merchantRoot && (
+      {!denied && merchantNavigation && (
         <nav className="nav" aria-label="เมนูร้านค้า">
           {merchantNav.map(([screen, label, Icon], i) => (
             <button
               key={label}
               aria-current={
                 i ===
-                (route.mode === "transactions"
+                (id === "M04"
+                  ? 2
+                  : route.mode === "transactions"
                   ? 3
                   : route.mode === "manage"
                     ? 4

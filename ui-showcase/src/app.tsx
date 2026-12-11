@@ -10,7 +10,7 @@ export const screens = {
   H01: "หน้าหลัก",
   W01: "กระเป๋าเงิน",
   W04: "ยืนยันการชำระเงิน",
-  T01: "Siam Today",
+  T01: "ร้านค้าและโปรโมชัน",
   Q03: "บัตรคิวของฉัน",
   G02: "รายละเอียดกลุ่ม",
   A01: "เข้าสู่ระบบ",
@@ -51,13 +51,19 @@ export interface Route {
   id?: string;
   mode?: string;
 }
+// Retired routes remain typed for old links and archived demo components.
+function activeScreen(screen: Screen): Screen {
+  return screen === "W01" ? "H01" : screen === "T02" ? "T01" : screen === "N02" ? "A04" : screen;
+}
 function readRoute(): Route {
   const [id, query] = location.hash.replace(/^#\/?/, "").split("?");
   const params = new URLSearchParams(query);
+  const requested = (Object.prototype.hasOwnProperty.call(screens, id) ? id : "H01") as Screen;
+  const screen = activeScreen(requested);
   return {
-    screen: (id in screens ? id : "H01") as Screen,
-    id: params.get("id") || undefined,
-    mode: params.get("mode") || undefined,
+    screen,
+    id: screen === requested ? params.get("id") || undefined : undefined,
+    mode: screen === requested ? params.get("mode") || undefined : undefined,
   };
 }
 const storage = "siam-ewallet-showcase-v1";
@@ -106,6 +112,12 @@ export function Provider({ children }: { children: ReactNode }) {
     }
   }, [notice]);
   const go = (screen: Screen, id?: string, mode?: string) => {
+    const target = activeScreen(screen);
+    if (target !== screen) {
+      screen = target;
+      id = undefined;
+      mode = undefined;
+    }
     const q = new URLSearchParams();
     if (id) q.set("id", id);
     if (mode) q.set("mode", mode);

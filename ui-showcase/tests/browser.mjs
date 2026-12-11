@@ -89,7 +89,6 @@ try {
     await click("จำลอง: คืนเงินสำเร็จ");
     assert.equal((await state()).balances.a, 121000);
     await login("a");
-    await click("กระเป๋าเงิน");
     await expect(page.locator(".balance")).toHaveText("฿1,210.00");
   });
   await test("unknown payment blocks retry and resolves original reference only", async () => {
@@ -123,7 +122,6 @@ try {
     assert.equal(s.balances.a, 125000);
     assert.equal(s.balances.b, 92000);
     await login("b");
-    await click("กระเป๋าเงิน");
     await page.getByRole("button", { name: /รับชำระคืนค่าใช้จ่ายกลุ่ม/ }).click();
     await screen("G05");
   });
@@ -198,30 +196,25 @@ try {
       page.getByRole("heading", { name: "ไม่สามารถเข้าถึงหน้านี้" }),
     ).toBeVisible();
   });
-  await test("news draft preview and publish reaches member news", async () => {
-    const s = seed();
-    s.user = "news";
-    await reset(s, "N02");
-    await click("เขียนข่าวใหม่");
-    await page.getByLabel("หัวข้อข่าว").fill("ข่าวกิจกรรมจำลองสำหรับทดสอบ");
-    await page.getByLabel("เนื้อหาข่าว").fill("ข้อมูลสมมติสำหรับการทดสอบต้นแบบเท่านั้น");
-    await click("ดูตัวอย่างเนื้อหา");
-    await expect(
-      page
-        .getByRole("dialog")
-        .getByRole("heading", { name: "ข่าวกิจกรรมจำลองสำหรับทดสอบ" }),
-    ).toBeVisible();
-    await page
-      .getByRole("dialog")
-      .getByRole("button", { name: "ปิด", exact: true })
-      .click();
-    await click("เผยแพร่ข่าวจำลอง");
-    await login("a");
-    await click("Siam Today");
-    await page
-      .getByRole("button", { name: /ข่าวกิจกรรมจำลองสำหรับทดสอบ/ })
-      .click();
-    await screen("T02");
+  await test("simplified navigation: home, stores, legacy routes and group return", async () => {
+    await reset();
+    await expect(page.getByRole("navigation", { name: "เมนูสมาชิก" }).getByRole("button", { name: "กระเป๋าเงิน" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "บัตรที่ผูกไว้", exact: false })).toBeVisible();
+    await click("ร้านค้า");
+    await screen("T01");
+    await expect(page.getByRole("button", { name: "ข่าวสาร", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Siam Café/ })).toBeVisible();
+    await click("กลุ่ม");
+    await page.getByRole("button", { name: /กลุ่มทำรายงาน/ }).click();
+    await screen("G02");
+    await click("หน้าหลัก");
+    await screen("H01");
+    await page.goto(base + "/#/W01");
+    await screen("H01");
+    await page.goto(base + "/#/T02");
+    await screen("T01");
+    await page.goto(base + "/#/N02");
+    await screen("A04");
   });
   await test("merchant application approval grants only own store workspace", async () => {
     const s = seed();
@@ -275,10 +268,9 @@ try {
       36000,
     );
   });
-  await test("all 37 primary routes: mobile layout, fonts, touch targets and WCAG automated checks", async () => {
+  await test("all 34 active primary routes: mobile layout, fonts, touch targets and WCAG automated checks", async () => {
     const ids = [
       "H01",
-      "W01",
       "W04",
       "T01",
       "Q03",
@@ -295,7 +287,6 @@ try {
       "W06",
       "W07",
       "W09",
-      "T02",
       "T03",
       "Q01",
       "Q02",
@@ -313,7 +304,6 @@ try {
       "D03",
       "D05",
       "E01",
-      "N02",
     ];
     for (const id of ids.filter(
       (id) =>
@@ -327,9 +317,7 @@ try {
           ? "admin"
           : id === "E01"
             ? "executive"
-            : id === "N02"
-              ? "news"
-              : "a";
+            : "a";
       let route = id;
       if (id === "A03") {
         s.users[0].verified = false;
