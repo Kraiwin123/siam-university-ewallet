@@ -205,8 +205,11 @@ try {
     await expect(page.getByRole("button", { name: "ข่าวสาร", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /Siam Café/ })).toBeVisible();
     await click("กลุ่ม");
-    await page.getByRole("button", { name: /กลุ่มทำรายงาน/ }).click();
+    await click("สร้างกลุ่ม");
+    await page.getByLabel("ชื่อกลุ่ม", { exact: true }).fill("กลุ่มทดสอบ UX");
+    await page.getByRole("dialog").getByRole("button", { name: "สร้างกลุ่ม", exact: true }).click();
     await screen("G02");
+    await expect(page.getByRole("heading", { name: "กลุ่มทดสอบ UX" })).toBeVisible();
     await click("หน้าหลัก");
     await screen("H01");
     await page.goto(base + "/#/W01");

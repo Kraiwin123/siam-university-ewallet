@@ -39,7 +39,7 @@ function App() {
   const id = route.screen;
   const root = ["H01", "T01", "Q01", "G01"].includes(id);
   const memberSection = id === "T03" ? "T01" : id === "Q03" ? "Q01" : ["G02", "G05"].includes(id) ? "G01" : ["W06", "W07"].includes(id) ? "H01" : id;
-  const memberNavigation = root || ["T03", "Q03", "G02", "G05", "W06", "W07"].includes(id);
+  const memberNavigation = user.verified && user.emailVerified && (root || ["T03", "Q03", "G02", "G05", "W06", "W07"].includes(id));
   const merchant = id.startsWith("M");
   const merchantRoot = id === "M01";
   const merchantNavigation = merchantRoot || id === "M04";

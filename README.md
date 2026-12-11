@@ -7,7 +7,7 @@
 | เปิด | ใช้ทำอะไร |
 | --- | --- |
 | [Project Overview Website](https://siam-ewallet.pages.dev/) | อ่านภาพรวม 7 ระบบ บทบาท ขั้นตอนใช้งาน ฐานข้อมูล และคลังเอกสาร |
-| [Interactive UI Prototype (ล่าสุด)](https://siam-ewallet-ui.kraiwin2000.workers.dev) | ทดลอง UI ภาษาไทย 34 หน้าจอหลัก (เดิม 37) ด้วยข้อมูลจำลอง ครอบคลุม 7 ระบบ; [คู่มือและบัญชีทดลอง](ui-showcase/README.md) |
+| [Interactive UI Prototype (ล่าสุด)](https://siam-ewallet-ui.kraiwin2000.workers.dev) | ทดลอง UI ภาษาไทยด้วยข้อมูลจำลอง (เว็บที่ deploy ยังเป็นรุ่นเดิม 37 หน้าจอ; branch นี้ลดเหลือ 34 หน้าจอหลัก) ครอบคลุม 7 ระบบ; [คู่มือและบัญชีทดลอง](ui-showcase/README.md) |
 | [App Prototype V2 (เดิม)](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) | ทดลองกระบวนการด้วยบัญชีจำลอง กดป้าย Demo เพื่อสลับบัญชีหรือ Reset Demo |
 | [PLANNING.md](PLANNING.md) | ดู Checklist, งานถัดไป, ผู้รับผิดชอบ, กำหนดส่ง และเกณฑ์ตรวจรับ |
 | [AGENTS.md](AGENTS.md) | คำสั่งและข้อจำกัดสำหรับ AI Agent ที่ช่วยทำงานใน Repository |
