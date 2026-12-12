@@ -271,6 +271,44 @@ try {
       36000,
     );
   });
+  await test("V5 home, payment result and executive presentation safeguards", async () => {
+    await reset();
+    const home = page.locator("main");
+    await expect(home.locator(".balance-card")).toHaveCSS("background-color", "rgb(26, 43, 76)");
+    const bell = page.getByRole("button", { name: "การแจ้งเตือน" });
+    const profile = page.getByRole("button", { name: "บัญชีของฉัน" });
+    const a = await bell.boundingBox();
+    const b = await profile.boundingBox();
+    assert.ok(a && b && Math.abs(a.y - b.y) < 1 && a.width >= 48 && b.width >= 48);
+    await click("ซ่อนยอดเงิน");
+    await expect(home.locator(".balance")).toHaveText("••••••");
+    await click("แสดงยอดเงิน");
+    await click("สแกนจ่าย");
+    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await screen("W04");
+    await expect(profile).toHaveCount(0);
+    await click("ยืนยันชำระ ฿65.00");
+    await screen("W05");
+    await expect(page.getByRole("button", { name: "ย้อนกลับ", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "กลับหน้าหลัก", exact: true })).toHaveClass(/primary/);
+    assert.equal((await state()).balances.a, 118500);
+    await click("กลับหน้าหลัก");
+    await screen("H01");
+    const s = seed();
+    s.user = "executive";
+    await reset(s, "E01");
+    await expect(page.getByText(/ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน/)).toBeVisible();
+    assert.equal(await page.locator(".metric-unavailable").count(), 7);
+  });
+  await test("V5 fixed navigation does not cover the last action when scrolled", async () => {
+    await reset(seed(), "T03");
+    const action = page.getByRole("button", { name: "รับคิว / ดูคิวของฉัน", exact: true });
+    await action.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const nav = await page.getByRole("navigation", { name: "เมนูสมาชิก" }).boundingBox();
+    const target = await action.boundingBox();
+    assert.ok(nav && target && target.y + target.height <= nav.y + 1);
+  });
   await test("all 34 active primary routes: mobile layout, fonts, touch targets and WCAG automated checks", async () => {
     const ids = [
       "H01",
