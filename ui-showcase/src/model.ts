@@ -280,8 +280,7 @@ export function seed(): State {
     ["staff", "พนักงาน Siam Café", "staff"],
     ["admin", "ผู้ดูแลระบบ", "admin"],
     ["executive", "ผู้บริหารมหาวิทยาลัย", "executive"],
-    ["news", "ทีมข่าวมหาวิทยาลัย", "news"],
-    ["applicant", "ผู้สมัครร้านค้าจำลอง", "applicant"],
+    ["applicant", "ผู้สมัครเปิดร้านค้า", "applicant"],
   ].map(([id, name, role]) => ({
     id,
     name,
