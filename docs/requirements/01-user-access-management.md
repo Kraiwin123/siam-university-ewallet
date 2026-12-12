@@ -100,3 +100,7 @@ Conceptual Model แสดงแนวคิดธุรกิจ; Logical ERD �
 นโยบายระงับและเปิดใช้งาน (Correction Phase 1): ใช้ SR-06 เป็นข้อกำหนดกลาง; Wallet Suspension ทางเลือก A, ระงับ/เปิด Wallet พร้อมบัญชี; จำกัดรายการใหม่และอนุญาตรายการเดิมเฉพาะข้อยกเว้น. ระบุเหตุผลและ Audit Log; คงประวัติ ไม่คืนสิทธิ์ที่ถูกถอนหรือรายการหมดอายุ; ตรวจ Owner ที่ปฏิบัติงานได้ของร้าน. ไม่เพิ่ม Entity.
 Phase 2 Resolution (OI-04–06,12): ใช้สมาชิกจำลอง; Owner กำหนดสิทธิ์ย่อยรายร้านจากรายการที่อนุญาต เช่น manage_products, manage_sales, receive_payments, review_refund_requests, manage_queues, manage_promotions, view_merchant_reports; manage_merchant_staff สงวน Owner. Staff ไม่มีสิทธิ์รายงาน/อนุมัติคืนเงินโดยปริยาย; สิทธิ์ร้านไม่เพิ่มสิทธิ์ Admin. ป้องกันระงับผู้ดูแลสิทธิ์คนสุดท้ายภายใต้ transaction. Permission Catalog เต็มและ PK/FK ฉบับสุดท้ายสรุปขั้น Final Data Dictionary.
 เอกสารต้นทาง: บทที่ 1 หัวข้อ 1.3 ขอบเขตโครงงาน และบทที่ 2 หัวข้อ 2.1 ผู้มีส่วนเกี่ยวข้อง รวมถึงข้อกำหนดที่ได้รับอนุมัติในวันที่ 24 พฤศจิกายน 2569
+
+## V5.1 Access clarification (13 ธันวาคม 2569)
+
+ใช้ Section 19 ของ Integrated Design: คง FR-01-01/09/10 และ eligibility SR-03/P5-01; ผู้สมัครเปิดร้านค้าไม่มีสิทธิ์ Owner ก่อนอนุมัติและไม่เพิ่ม System Role. ไม่เปิดบัญชีทีมข่าวหรือสิทธิ์เผยแพร่ข่าวใน V5.1; catalog เดิมเก็บเพื่ออ้างอิง legacy. การจัดการบัญชี/บทบาทยังต้องตรวจ permission, scope และสถานะล่าสุดตาม SR-04/06.
