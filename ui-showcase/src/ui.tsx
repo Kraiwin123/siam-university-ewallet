@@ -9,6 +9,7 @@ import {
   useRef,
   type ReactNode,
   type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
   type FormEvent,
 } from "react";
 import {
@@ -195,6 +196,21 @@ export function Empty({
     </div>
   );
 }
+// Keep a real file input for FormData and keyboard access; localize only its visible chrome.
+export function FileInput({ onChange, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  const [fileName, setFileName] = useState("");
+  return (
+    <div className="localized-file">
+      <span className="file-trigger" aria-hidden="true">เลือกไฟล์</span>
+      <span className="file-name" aria-hidden="true">{fileName || "ยังไม่ได้เลือกไฟล์"}</span>
+      <input {...props} type="file" onChange={(e) => {
+        setFileName(e.currentTarget.files?.[0]?.name || "");
+        onChange?.(e);
+      }} />
+      <span className="visually-hidden" aria-live="polite">{fileName || "ยังไม่ได้เลือกไฟล์"}</span>
+    </div>
+  );
+}
 export function Field({
   label,
   hint,
@@ -215,8 +231,9 @@ export function Field({
         "aria-describedby"?: string;
       }>;
       if (
-        typeof element.type === "string" &&
-        ["input", "select", "textarea"].includes(element.type)
+        element.type === FileInput ||
+        (typeof element.type === "string" &&
+        ["input", "select", "textarea"].includes(element.type))
       )
         return cloneElement(element, {
           id: id + "-control",
