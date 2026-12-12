@@ -23,6 +23,7 @@ import {
   refundRemaining,
   approveRefund,
   type News,
+  activeTicket,
 } from "../model";
 import {
   Button,
@@ -45,7 +46,17 @@ import { RefundProcessing } from "./merchant";
 function Dashboard() {
   const { state, user, go, update } = useApp();
   const [view, setView] = useState(""),
-    [entity, setEntity] = useState("");
+    [entity, setEntity] = useState(""),
+    [reference, setReference] = useState(""),
+    [lookup, setLookup] = useState(""),
+    [reason, setReason] = useState(""),
+    [page, setPage] = useState(0);
+  const pageSize = 10;
+  const exceptions = state.transactions.filter(t => ["pending", "paid", "reversing", "failed"].includes(t.status));
+  const queueCases = !state.merchantActive && !state.users.some(u => ["owner", "staff"].includes(u.role) && u.status === "active") ? state.tickets.filter(activeTicket) : [];
+  const found = lookup ? state.transactions.find(t => t.id.toLowerCase() === lookup.toLowerCase()) : undefined;
+  const transactionKinds = { payment: "ชำระเงิน", topup: "เติมเงิน", repayment: "ชำระคืนค่าใช้จ่ายกลุ่ม" };
+  const open = (v: string) => { setView(v); setPage(0); setEntity(""); setReference(""); setLookup(""); setReason(""); };
   const pending = state.applications.filter(
     (a) => a.status === "pending",
   ).length;
@@ -60,7 +71,7 @@ function Dashboard() {
           ข้อมูลปัจจุบัน ณ {date(NOW)} {time(NOW)} น.
         </p>
       </div>
-      <div className="two-col">
+      <div className="two-col admin-worklist">
         <div className="metric">
           <small>คำขอร้านค้ารอพิจารณา</small>
           <strong>{pending}</strong>
@@ -70,7 +81,7 @@ function Dashboard() {
           <strong>{disputes}</strong>
         </div>
       </div>
-      <Section title="งานที่ได้รับอนุญาต">
+      <Section title="งานที่ต้องพิจารณา">
         <div className="list">
           <Row
             icon={<ClipboardList />}
@@ -84,11 +95,15 @@ function Dashboard() {
             detail="คืนเงิน / ค่าใช้จ่ายกลุ่ม"
             onClick={() => go("D05")}
           />
+          <Row icon={<ReceiptText />} title="ตรวจสอบธุรกรรมผิดปกติ" detail={`${exceptions.length} รายการที่ตรวจสอบได้`} onClick={() => open("transactions")} />
+          <Row icon={<Ticket />} title="คิวกรณีพิเศษ" detail={`${queueCases.length} รายการที่เข้าเงื่อนไขช่วยเหลือ`} onClick={() => open("queues")} />
+        </div>
+      </Section>
+      <Section title="จัดการระบบ">
+        <div className="list">
           {[
             ["users", "บัญชีผู้ใช้งาน", Users],
             ["merchants", "สถานะร้านค้า", Store],
-            ["transactions", "ติดตามธุรกรรม", ReceiptText],
-            ["queues", "ติดตามคิว", Ticket],
             ["audit", "ประวัติการดูแลระบบ", ShieldCheck],
           ].map(([id, title, Icon]) => {
             const I = Icon as typeof Users;
@@ -97,7 +112,7 @@ function Dashboard() {
                 key={id as string}
                 icon={<I />}
                 title={title as string}
-                onClick={() => setView(id as string)}
+                onClick={() => open(id as string)}
               />
             );
           })}
@@ -112,9 +127,9 @@ function Dashboard() {
             {
               users: "บัญชีผู้ใช้งาน",
               merchants: "สถานะร้านค้า",
-              transactions: "ติดตามธุรกรรม",
+              transactions: "ตรวจสอบธุรกรรมผิดปกติ",
               content: "ตรวจสอบเนื้อหา",
-              queues: "ติดตามคิว",
+              queues: "คิวกรณีพิเศษ",
               audit: "ประวัติการดูแลระบบ",
             }[view] || ""
           }
@@ -187,28 +202,48 @@ function Dashboard() {
             </Form>
           )}
           {view === "transactions" && (
-            <div className="list">
-              {state.transactions.map((t) => (
-                <Row
-                  key={t.id}
-                  title={t.id}
-                  detail={money(t.amount) + " · " + t.kind}
-                  end={<Badge status={t.status} />}
-                />
-              ))}
-            </div>
+            <>
+              <Info>แสดงเฉพาะรายการที่ผลไม่สำเร็จหรือยังไม่สิ้นสุด ไม่เปิดยอดกระเป๋า ข้อมูลบัตร หรือประวัติส่วนบุคคลทั้งหมด</Info>
+              {exceptions.length ? (
+                <>
+                  <div className="list">{exceptions.slice(page * pageSize, (page + 1) * pageSize).map(t => (
+                    <Row key={t.id} title={t.id} detail={transactionKinds[t.kind]} end={<Badge status={t.status} />} onClick={() => { setReference(t.id); setLookup(""); }} />
+                  ))}</div>
+                  <div className="admin-pager">
+                    <Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button>
+                    <small>หน้า {page + 1} / {Math.ceil(exceptions.length / pageSize)}</small>
+                    <Button variant="secondary" disabled={(page + 1) * pageSize >= exceptions.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button>
+                  </div>
+                </>
+              ) : <Empty title="ไม่มีรายการผิดปกติ" />}
+              <Section title="ค้นหาธุรกรรมตามหมายเลขอ้างอิง">
+                <Form onSubmit={() => {
+                  if (!reference.trim() || !reason.trim()) return;
+                  if (update(s => { s.audit.unshift("ตรวจสอบ reference " + reference.trim() + " · เหตุผล: " + reason.trim()); })) setLookup(reference.trim());
+                }}>
+                  <Field label="หมายเลขอ้างอิง"><input required value={reference} onChange={e => { setReference(e.target.value); setLookup(""); }} /></Field>
+                  <Field label="เหตุผลการตรวจสอบ"><textarea required value={reason} onChange={e => { setReason(e.target.value); setLookup(""); }} /></Field>
+                  <Button type="submit">ตรวจสอบรายการ</Button>
+                </Form>
+                {lookup && (found ? <Panel><Details rows={[["หมายเลขอ้างอิง", found.id], ["ประเภท", transactionKinds[found.kind]], ["จำนวนเงิน", money(found.amount)], ["สถานะ", <Badge status={found.status} />], ["เวลารายการ", date(found.at) + " " + time(found.at)]]} /></Panel> : <Empty title="ไม่พบหมายเลขอ้างอิงนี้" />)}
+                <p className="muted">ต้นแบบบันทึกเหตุผลในประวัติจำลองเท่านั้น ไม่สามารถกำหนดผลธุรกรรมหรือแก้ยอดเงินได้</p>
+              </Section>
+            </>
           )}
           {view === "queues" && (
             <>
-              <Info>ข้อมูลสำหรับติดตามเท่านั้น การให้บริการคิวดำเนินการโดยร้านค้า</Info>
-              {state.tickets.map((t) => (
-                <Row
-                  key={t.id}
-                  title={`Siam Café · คิว ${String(t.number).padStart(3, "0")}`}
-                  detail={time(t.at) + " น."}
-                  end={<Badge status={t.status} />}
-                />
-              ))}
+              <Info>ร้านค้ารับผิดชอบคิวปกติ ผู้ดูแลเข้าถึงเฉพาะคิวเดิมของร้านที่ถูกระงับและไม่มีเจ้าของหรือพนักงานที่ใช้งานได้ในข้อมูลจำลอง</Info>
+              {queueCases.length ? (
+                <>
+                  <div className="list">{queueCases.slice(page * pageSize, (page + 1) * pageSize).map(t => <Row key={t.id} title={t.merchant + " · คิว " + String(t.number).padStart(3, "0")} end={<Badge status={t.status} />} />)}</div>
+                  <div className="admin-pager">
+                    <Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button>
+                    <small>หน้า {page + 1} / {Math.ceil(queueCases.length / pageSize)}</small>
+                    <Button variant="secondary" disabled={(page + 1) * pageSize >= queueCases.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button>
+                  </div>
+                  <p className="muted">การยกเลิกคิวกรณีพิเศษพร้อมประวัติสถานะและการตรวจสิทธิ์จริงเป็นงาน Backend ตาม FR-04-30</p>
+                </>
+              ) : <Empty title="ไม่มีคิวที่ต้องช่วยเหลือ" />}
             </>
           )}
           {view === "audit" &&
