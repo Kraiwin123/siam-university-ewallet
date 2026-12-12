@@ -88,6 +88,8 @@ export function Badge({
             "locked",
           ].includes(status)
         ? "warning"
+        : ["serving", "called"].includes(status)
+        ? "progress"
         : "neutral";
   return (
     <span className={`badge ${tone}`}>
@@ -259,14 +261,16 @@ export function Tabs<T extends string>({
   current,
   onChange,
   label = "เลือกหมวด",
+  variant = "default",
 }: {
   items: { id: T; label: string }[];
   current: T;
   onChange: (id: T) => void;
   label?: string;
+  variant?: "default" | "filter";
 }) {
   return (
-    <div className="tabs" role="group" aria-label={label}>
+    <div className={`tabs ${variant === "filter" ? "filter-tabs" : ""}`} role="group" aria-label={label}>
       {items.map((item) => (
         <button
           key={item.id}
