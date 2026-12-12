@@ -64,7 +64,7 @@ try {
   await test("wallet purchase → refund approval → confirmed credit across member and owner sessions", async () => {
     await reset();
     await click("สแกนจ่าย");
-    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
     await screen("W04");
     await click("ยืนยันชำระ ฿65.00");
     await screen("W05");
@@ -73,7 +73,10 @@ try {
     await click("ขอคืนเงินสำหรับรายการนี้");
     await screen("W09");
     await page.getByLabel(/จำนวนเงินที่ขอคืน/).fill("25");
+    await page.locator('input[name="evidence"]').setInputFiles({ name: "receipt-demo.pdf", mimeType: "application/pdf", buffer: Buffer.from("demo only") });
+    await expect(page.locator(".file-name")).toHaveText("receipt-demo.pdf");
     await click("ยืนยันส่งคำขอคืนเงิน");
+    assert.equal((await state()).refunds[0].evidence, "receipt-demo.pdf");
     await screen("W07");
     const r = (await state()).refunds[0].id;
     await login("owner");
@@ -94,7 +97,7 @@ try {
   await test("unknown payment blocks retry and resolves original reference only", async () => {
     await reset();
     await click("สแกนจ่าย");
-    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
     await page.getByText("กำหนดผลจำลองของรายการนี้", { exact: true }).click();
     await page.getByLabel("ผลจำลอง", { exact: true }).selectOption("pending");
     await click("ยืนยันชำระ ฿65.00");
@@ -270,6 +273,98 @@ try {
       e.shares.reduce((n, sh) => n + sh.amount, 0),
       36000,
     );
+  });
+  await test("V5 home, payment result and executive presentation safeguards", async () => {
+    await reset();
+    const home = page.locator("main");
+    await expect(home.locator(".balance-card")).toHaveCSS("background-color", "rgb(26, 43, 76)");
+    const bell = page.getByRole("button", { name: "การแจ้งเตือน" });
+    const profile = page.getByRole("button", { name: "บัญชีของฉัน" });
+    const a = await bell.boundingBox();
+    const b = await profile.boundingBox();
+    assert.ok(a && b && Math.abs(a.y - b.y) < 1 && a.width >= 48 && b.width >= 48);
+    await click("ซ่อนยอดเงิน");
+    await expect(home.locator(".balance")).toHaveText("••••••");
+    await click("แสดงยอดเงิน");
+    await click("สแกนจ่าย");
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
+    await screen("W04");
+    await expect(profile).toHaveCount(0);
+    await click("ยืนยันชำระ ฿65.00");
+    await screen("W05");
+    await expect(page.getByRole("button", { name: "ย้อนกลับ", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "กลับหน้าหลัก", exact: true })).toHaveClass(/primary/);
+    assert.equal((await state()).balances.a, 118500);
+    await click("กลับหน้าหลัก");
+    await screen("H01");
+    const s = seed();
+    s.user = "executive";
+    await reset(s, "E01");
+    await expect(page.getByText(/ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน/)).toBeVisible();
+    assert.equal(await page.locator(".metric-unavailable").count(), 7);
+  });
+  await test("V5 fixed navigation does not cover the last action when scrolled", async () => {
+    await reset(seed(), "T03");
+    const action = page.getByRole("button", { name: "รับคิว / ดูคิวของฉัน", exact: true });
+    await action.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const nav = await page.getByRole("navigation", { name: "เมนูสมาชิก" }).boundingBox();
+    const target = await action.boundingBox();
+    assert.ok(nav && target && target.y + target.height <= nav.y + 1);
+  });
+  await test("V5.1 exception worklist limits records and requires a lookup reason", async () => {
+    const s = seed();
+    s.user = "admin";
+    const normal = s.transactions.find(t => t.status === "completed");
+    assert.ok(normal);
+    s.transactions.push(...Array.from({ length: 25 }, (_, i) => ({ ...normal, id: "QA-EX-" + i, status: "pending" })));
+    const balances = structuredClone(s.balances);
+    await reset(s, "D01");
+    await page.getByRole("button", { name: /ตรวจสอบธุรกรรมผิดปกติ/ }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator(".list .row")).toHaveCount(10);
+    await expect(dialog.getByText(normal.id, { exact: true })).toHaveCount(0);
+    await expect(dialog.getByText("QA-EX-24", { exact: true })).toHaveCount(0);
+    await click("ถัดไป");
+    await expect(dialog.locator(".list .row")).toHaveCount(10);
+    await click("ถัดไป");
+    assert.ok(await dialog.locator(".list .row").count() <= 10);
+    await expect(dialog.getByText("QA-EX-24", { exact: true })).toBeVisible();
+    await dialog.getByLabel("หมายเลขอ้างอิง", { exact: true }).fill(normal.id);
+    await click("ตรวจสอบรายการ");
+    await expect(dialog.getByText(normal.id, { exact: true })).toHaveCount(0);
+    await dialog.getByLabel("เหตุผลการตรวจสอบ", { exact: true }).fill("ตรวจสอบรายการอ้างอิงจากคำร้อง");
+    await click("ตรวจสอบรายการ");
+    await expect(dialog.getByText(normal.id, { exact: true })).toBeVisible();
+    assert.ok((await state()).audit.some(a => a.includes(normal.id) && a.includes("ตรวจสอบรายการอ้างอิงจากคำร้อง")));
+    assert.deepEqual((await state()).balances, balances);
+    await reset(s, "D01");
+    await click("บัญชีผู้ใช้งาน");
+    await expect(dialog.locator(".list .row")).toHaveCount(0);
+    await dialog.getByLabel("ค้นหาบัญชีด้วยชื่อ รหัส หรืออีเมล").fill("a@siam.demo");
+    await expect(dialog.locator(".list .row")).toHaveCount(1);
+    await expect(dialog.getByText("a@siam.demo", { exact: true })).toHaveCount(0);
+    await reset(s, "D01");
+    await page.getByRole("button", { name: /คิวกรณีพิเศษ/ }).click();
+    await expect(dialog.getByText("ไม่มีคิวที่ต้องช่วยเหลือ", { exact: true })).toBeVisible();
+    s.merchantActive = false;
+    s.users.filter(u => ["owner", "staff"].includes(u.role)).forEach(u => u.status = "suspended");
+    await reset(s, "D01");
+    await page.getByRole("button", { name: /คิวกรณีพิเศษ/ }).click();
+    assert.ok(await dialog.locator(".list .row").count() > 0);
+    await reset(seed(), "D01");
+    await expect(page.getByText("ไม่สามารถเข้าถึงหน้านี้", { exact: true })).toBeVisible();
+  });
+  await test("V5.1 Thai QR labels and retired news demo account", async () => {
+    const s = seed();
+    assert.ok(!s.users.some(u => u.role === "news"));
+    await reset(s, "A01");
+    await expect(page.getByRole("option", { name: /ทีมข่าว/ })).toHaveCount(0);
+    await expect(page.getByRole("option", { name: /ผู้สมัครเปิดร้านค้า/ })).toHaveCount(1);
+    s.user = "owner";
+    await reset(s, "M03?mode=static");
+    await expect(page.getByRole("button", { name: "QR ระบุยอดเงิน", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "QR ให้ผู้จ่ายกรอกยอด", exact: true })).toBeVisible();
   });
   await test("all 34 active primary routes: mobile layout, fonts, touch targets and WCAG automated checks", async () => {
     const ids = [

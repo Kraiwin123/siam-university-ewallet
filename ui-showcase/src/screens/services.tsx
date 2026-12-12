@@ -63,15 +63,6 @@ export function TodayScreens() {
             ["ติดต่อ", "02-000-0101 (ข้อมูลสมมติ)"],
           ]}
         />
-        {state.merchantActive && state.promotionActive && (
-          <Section title="โปรโมชันของร้าน">
-            <Row
-              title={state.promotionTitle}
-              detail="1–31 ธ.ค. 2569 · ดูเงื่อนไข"
-              onClick={() => setPromo(true)}
-            />
-          </Section>
-        )}
         <Section title="คิวหน้าร้าน">
           <Badge
             status={state.queueOpen && state.merchantActive ? "open" : "closed"}
@@ -93,6 +84,15 @@ export function TodayScreens() {
             รับคิว / ดูคิวของฉัน
           </Button>
         </Section>
+        {state.merchantActive && state.promotionActive && (
+          <Section title="โปรโมชันของร้าน">
+            <Row
+              title={state.promotionTitle}
+              detail="1–31 ธ.ค. 2569 · ดูเงื่อนไข"
+              onClick={() => setPromo(true)}
+            />
+          </Section>
+        )}
         {promo && (
           <Sheet title="รายละเอียดโปรโมชัน" onClose={() => setPromo(false)}>
             {promotion}
@@ -126,11 +126,12 @@ export function TodayScreens() {
             />
           </Field>
           <Tabs
+            variant="filter"
             current={category}
             onChange={setCategory}
             items={[
               { id: "all", label: "ทั้งหมด" },
-              { id: "food", label: "อาหาร / เครื่องดื่ม" },
+              { id: "food", label: "อาหารและเครื่องดื่ม" },
               { id: "service", label: "บริการ" },
             ]}
           />
@@ -352,7 +353,7 @@ export function QueueScreens() {
           </Button>
         )}
         {["waiting", "called"].includes(ticket.status) && (
-          <Button variant="quiet" onClick={() => setCancel(true)}>
+          <Button variant="danger" onClick={() => setCancel(true)}>
             ยกเลิกคิวนี้
           </Button>
         )}

@@ -42,6 +42,7 @@ import {
   Badge,
   Empty,
   Field,
+  FileInput,
   Form,
   value,
   Tabs,
@@ -118,7 +119,7 @@ export function Home() {
           <div className="list">
             {ticket && (
               <Row
-                icon={<Ticket size={22} />}
+                icon={<Ticket size={22} className="service-queue" />}
                 title={`คิว ${String(ticket.number).padStart(3, "0")} · ${ticket.merchant}`}
                 detail={
                   ticket.status === "waiting"
@@ -131,7 +132,7 @@ export function Home() {
             )}{" "}
             {totals.due > 0 && (
               <Row
-                icon={<Users size={22} />}
+                icon={<Users size={22} className="service-group" />}
                 title="ค่าใช้จ่ายกลุ่ม"
                 detail="ส่วนของคุณที่ค้างชำระ"
                 end={
@@ -160,7 +161,7 @@ export function Home() {
           <Row
             title="การชำระเงินและคืนเงิน"
             detail="ติดตามผลรายการและคำขอคืนเงิน"
-            icon={<ReceiptText size={22} />}
+            icon={<ReceiptText size={22} className="service-payment" />}
             onClick={() => go("W06", undefined, "payments")}
           />
         </div>
@@ -380,14 +381,14 @@ function Scanner() {
               .map((s) => (
                 <Row
                   key={s.id}
-                  title="Siam Café · Dynamic QR"
+                  title="Siam Café · QR ระบุยอดเงิน"
                   detail={`${money(s.amount)} · ${s.id}`}
                   end={<Badge status="active">สแกน</Badge>}
                   onClick={() => go("W04", s.id, "dynamic")}
                 />
               ))}
           <Row
-            title="Siam Café · Static QR"
+            title="Siam Café · QR ให้ผู้จ่ายกรอกยอด"
             detail="ระบุจำนวนเงินเองก่อนยืนยัน"
             onClick={() => go("W04", undefined, "static")}
           />
@@ -434,7 +435,7 @@ function Payment() {
         <p className="eyebrow">ชำระเงินให้ร้านค้า</p>
         <h1>Siam Café</h1>
         <Badge status="active">
-          {isStatic ? "Static QR · ระบุยอดเอง" : "Dynamic QR · ยอดคงที่"}
+          {isStatic ? "QR ให้ผู้จ่ายกรอกยอด" : "QR ระบุยอดเงิน · ยอดคงที่"}
         </Badge>
       </div>
       {isStatic ? (
@@ -581,13 +582,13 @@ function Result() {
           <Button onClick={() => setResolve(true)}>ตรวจสอบผลรายการเดิม</Button>
         )}
         <Button
-          variant={unknown ? "secondary" : "primary"}
+          variant="secondary"
           onClick={() => go("W07", t.id)}
         >
           ดูรายละเอียดธุรกรรม
         </Button>
         <Button
-          variant="secondary"
+          variant={unknown ? "secondary" : "primary"}
           onClick={() => go(t.kind === "repayment" ? "G05" : "H01", t.expense)}
         >
           กลับ{t.kind === "repayment" ? "รายละเอียดรายจ่าย" : "หน้าหลัก"}
@@ -909,7 +910,7 @@ function TransactionDetails() {
               "rejected",
             ].includes(r.status),
           ) && (
-            <Button onClick={() => go("W09", t.id)}>ขอคืนเงินสำหรับรายการนี้</Button>
+            <Button variant="secondary" onClick={() => go("W09", t.id)}>ขอคืนเงินสำหรับรายการนี้</Button>
           )}
         {t.expense && (
           <Button variant="secondary" onClick={() => go("G05", t.expense)}>
@@ -1108,7 +1109,7 @@ function RefundRequest() {
           label="หลักฐานประกอบ (ไม่บังคับ · 1 ไฟล์)"
           hint="ใช้เพียงชื่อไฟล์สำหรับต้นแบบ ไม่มีการอัปโหลด"
         >
-          <input type="file" name="evidence" accept="image/*,.pdf" />
+          <FileInput name="evidence" accept="image/*,.pdf" />
         </Field>
         <details className="demo-control">
           <summary>กรณีตัวอย่าง</summary>

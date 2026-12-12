@@ -83,7 +83,11 @@ export function Provider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(() => {
     try {
       const s = JSON.parse(localStorage.getItem(storage) || "null");
-      if (s?.version === 1 && s.users?.length) return s;
+      if (s?.version === 1 && s.users?.length) {
+        s.users = s.users.filter((u: State["users"][number]) => u.role !== "news");
+        if (!s.users.some((u: State["users"][number]) => u.id === s.user)) s.user = s.users[0]?.id || "a";
+        if (s.users.length) return s;
+      }
     } catch {}
     return seed();
   });

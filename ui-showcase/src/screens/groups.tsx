@@ -21,6 +21,7 @@ import {
   Badge,
   Empty,
   Field,
+  FileInput,
   Form,
   value,
   Tabs,
@@ -74,10 +75,12 @@ function Groups() {
       {invitations.length > 0 && (
         <Section title="คำเชิญเข้าร่วมกลุ่ม">
           {invitations.map((g) => (
-            <div key={g.id} className="list">
+            <div key={g.id} className="panel invitation-card">
               <Row title={g.name} detail={"จาก " + nameOf(state, g.owner)} />
               <div className="button-row">
                 <Button
+                  variant="secondary"
+                  className="service-complete"
                   disabled={user.status === "suspended"}
                   onClick={() =>
                     update((s) => {
@@ -249,6 +252,7 @@ function GroupDetail() {
                 end={
                   <span className="amount">
                     {sh ? money(sh.amount) : "ไม่ได้ร่วม"}
+                    {sh && <small>ส่วนของคุณ</small>}
                     <small>{sh && <Badge status={sh.status} />}</small>
                   </span>
                 }
@@ -615,9 +619,9 @@ function CreateExpense() {
           </Button>
         </Section>
         <Field label="หลักฐาน 1 ไฟล์ (ไม่บังคับ)" hint="เก็บเฉพาะชื่อไฟล์ ไม่มีการอัปโหลด">
-          <input type="file" name="evidence" accept="image/*,.pdf" />
+          <FileInput name="evidence" accept="image/*,.pdf" />
         </Field>
-        <Details rows={[["ยอดรวม", money(total)]]} />
+        <div className="total-summary"><span>ยอดรวมรายจ่าย</span><strong>{money(total)}</strong></div>
         <Info>การบันทึกรายจ่ายไม่สร้างการขายหรือชำระเงินให้ร้านค้า</Info>
         {error && <Info tone="error">{error}</Info>}
         <Button type="submit">ถัดไป · แบ่งค่าใช้จ่าย</Button>
