@@ -1402,3 +1402,29 @@ small {
 .mock-qr svg { width: 168px; height: 168px; max-width: 100%; }
 .screen[data-screen="M04"] .queue-operation .button.danger { background: var(--surface); border-color: var(--error); }
 .screen[data-screen="M02"] .quantity button:disabled { background: var(--secondary); color: var(--muted); }
+
+/* V5.1: consistent content insets, alignment and native select spacing. */
+.list { border: 1px solid var(--divider); border-radius: var(--radius-card); overflow: hidden; background: var(--surface); }
+.list:has(.row) { background: var(--surface); }
+.list .row, .screen > .row, .product-row { padding-inline: 12px; }
+.row-copy { overflow-wrap: anywhere; }
+.row-end { flex-shrink: 0; text-align: right; }
+.row-end > .amount { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.row-end > .amount > small { margin: 0; font-weight: 400; }
+.row .chevron { flex-shrink: 0; }
+.field select { appearance: none; padding-inline: 14px 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a2b4c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px 16px; }
+.demo-control[open] > :not(summary) { margin-top: 12px; }
+.demo-control .file-note { line-height: 1.5; }
+.screen[data-screen="A05"] .row-copy > strong .inline { flex-wrap: nowrap; align-items: baseline; }
+.screen[data-screen="A05"] .notice-dot { align-self: center; }
+.screen[data-screen="A05"] .row-copy > small { padding-inline-start: 15px; }
+.screen[data-screen="G02"] .row-end { align-self: flex-start; }
+.screen[data-screen="G02"] .row-copy .badge { margin-top: 4px; }
+.screen[data-screen="H01"] .list { padding-inline: 0; }
+.admin-worklist { background: var(--navy); color: white; border-radius: var(--radius-card); padding: 16px; }
+.admin-worklist .metric { border: 0; padding-bottom: 0; }
+.admin-worklist small { color: var(--navy-light); }
+.admin-worklist strong { color: white; }
+.admin-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.admin-pager .button { flex: 0 0 auto; }
+@media (max-width: 359px) { .list .row, .screen > .row, .product-row { padding-inline: 8px; } .row-end { max-width: 42%; } .admin-pager { flex-wrap: wrap; } }
