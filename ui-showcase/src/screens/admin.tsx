@@ -643,28 +643,28 @@ function Executive() {
             <strong className={!enough ? "small-value" : ""}>
               {enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0))
-                : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>}
+                : <span className="metric-unavailable">—</span>}
             </strong>
           </div>
           <div className="metric">
             <small>คืนเงินสำเร็จ</small>
             <strong className={!enough ? "small-value" : ""}>
-              {enough ? money(refund) : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>}
+              {enough ? money(refund) : <span className="metric-unavailable">—</span>}
             </strong>
           </div>
         </div>
         <Details
           rows={[
-            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
-            ["จำนวนรายการชำระ", enough ? tx.length.toString() : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
+            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : <span className="metric-unavailable">—</span>],
+            ["จำนวนรายการชำระ", enough ? tx.length.toString() : <span className="metric-unavailable">—</span>],
             [
               "ยอดสุทธิ",
               enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0) - refund)
-                : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>,
+                : <span className="metric-unavailable">—</span>,
             ],
-            ["ค่าใช้จ่ายกลุ่ม", <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
-            ["การใช้บริการคิว", <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
+            ["ค่าใช้จ่ายกลุ่ม", <span className="metric-unavailable">—</span>],
+            ["การใช้บริการคิว", <span className="metric-unavailable">—</span>],
           ]}
         />
       </Section>
