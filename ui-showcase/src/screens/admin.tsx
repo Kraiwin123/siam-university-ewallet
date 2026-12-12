@@ -54,7 +54,6 @@ function Dashboard() {
   return (
     <>
       <div>
-        <p className="eyebrow">พื้นที่ผู้ดูแลระบบ</p>
         <h1>ภาพรวมงานดูแล</h1>
         <p className="muted">
           ข้อมูลปัจจุบัน ณ {date(NOW)} {time(NOW)} น.
@@ -351,7 +350,6 @@ function Disputes() {
   const e = state.expenses.find((e) => e.id === id && e.dispute);
   return (
     <>
-      <h1>พิจารณาข้อพิพาท</h1>
       <Tabs
         current={tab}
         onChange={(v) => {
@@ -391,6 +389,11 @@ function Disputes() {
         ) : (
           <>
             <TextLink onClick={() => setId("")}>รายการข้อพิพาท</TextLink>
+            <Panel className="review-summary">
+              <p className="muted">ยอดที่ขอคืน</p>
+              <p className="result-amount">{money(r.amount)}</p>
+              <Badge status={r.status} />
+            </Panel>
             <Details
               rows={[
                 ["คำขอ", r.id],
@@ -402,7 +405,6 @@ function Disputes() {
                 ["หลักฐาน", r.evidence || "ไม่ได้แนบ"],
               ]}
             />
-            <Badge status={r.status} />
             <RefundProcessing refund={r} />
             {["exception", "rejected"].includes(r.status) && (
               <div className="button-row">
@@ -628,42 +630,43 @@ function Executive() {
           ? "1–3 ธันวาคม 2569"
           : "ตั้งแต่เริ่มชุดข้อมูลถึง 3 ธันวาคม 2569"}
       </p>
+      <Info>
+        ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน รวมค่าที่ใช้อนุมานย้อนกลับ ไม่แสดง 0
+        แทนข้อมูลที่ถูกปกปิด และไม่มีรายละเอียดรายบุคคล ร้านค้า หรือกลุ่ม
+      </Info>
       <Section title="ผลรวมตามช่วงเวลา">
+        <p className="muted">เครื่องหมาย — หมายถึงข้อมูลไม่เพียงพอหรือไม่มีตัวชี้วัดในชุดข้อมูลจำลอง ไม่ใช่ยอดศูนย์</p>
         <div className="two-col">
           <div className="metric">
             <small>ยอดชำระสำเร็จ</small>
             <strong className={!enough ? "small-value" : ""}>
               {enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0))
-                : "ข้อมูลไม่เพียงพอ"}
+                : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>}
             </strong>
           </div>
           <div className="metric">
             <small>คืนเงินสำเร็จ</small>
             <strong className={!enough ? "small-value" : ""}>
-              {enough ? money(refund) : "ข้อมูลไม่เพียงพอ"}
+              {enough ? money(refund) : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>}
             </strong>
           </div>
         </div>
         <Details
           rows={[
-            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : "ข้อมูลไม่เพียงพอ"],
-            ["จำนวนรายการชำระ", enough ? tx.length.toString() : "ข้อมูลไม่เพียงพอ"],
+            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
+            ["จำนวนรายการชำระ", enough ? tx.length.toString() : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
             [
               "ยอดสุทธิ",
               enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0) - refund)
-                : "ข้อมูลไม่เพียงพอ",
+                : <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>,
             ],
-            ["ค่าใช้จ่ายกลุ่ม", "ข้อมูลไม่เพียงพอ"],
-            ["การใช้บริการคิว", "ข้อมูลไม่เพียงพอ"],
+            ["ค่าใช้จ่ายกลุ่ม", <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
+            ["การใช้บริการคิว", <span aria-label="ข้อมูลไม่เพียงพอ" className="metric-unavailable">—</span>],
           ]}
         />
       </Section>
-      <Info>
-        ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน รวมค่าที่ใช้อนุมานย้อนกลับ ไม่แสดง 0
-        แทนข้อมูลที่ถูกปกปิด และไม่มีรายละเอียดรายบุคคล ร้านค้า หรือกลุ่ม
-      </Info>
       <Section title="สถานะปัจจุบัน">
         <p className="muted">แยกจากตัวชี้วัดตามช่วงเวลา · {date(NOW)}</p>
         <Details
