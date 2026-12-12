@@ -118,7 +118,7 @@ export function Home() {
           <div className="list">
             {ticket && (
               <Row
-                icon={<Ticket size={22} />}
+                icon={<Ticket size={22} className="service-queue" />}
                 title={`คิว ${String(ticket.number).padStart(3, "0")} · ${ticket.merchant}`}
                 detail={
                   ticket.status === "waiting"
@@ -131,7 +131,7 @@ export function Home() {
             )}{" "}
             {totals.due > 0 && (
               <Row
-                icon={<Users size={22} />}
+                icon={<Users size={22} className="service-group" />}
                 title="ค่าใช้จ่ายกลุ่ม"
                 detail="ส่วนของคุณที่ค้างชำระ"
                 end={
@@ -160,7 +160,7 @@ export function Home() {
           <Row
             title="การชำระเงินและคืนเงิน"
             detail="ติดตามผลรายการและคำขอคืนเงิน"
-            icon={<ReceiptText size={22} />}
+            icon={<ReceiptText size={22} className="service-payment" />}
             onClick={() => go("W06", undefined, "payments")}
           />
         </div>
