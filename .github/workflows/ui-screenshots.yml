@@ -38,7 +38,13 @@ jobs:
                 {
                   const fullFolder = `screenshots/full-page/${group}`;
                   await mkdir(fullFolder, { recursive: true });
-                  await page.screenshot({ path: `${fullFolder}/${id}-full.png`, fullPage: true, animations: "disabled", scale: "css" });
+                  // Full-page documentation only: keep the navigation at the end of the content instead of overlaying it.
+                  const documentStyle = await page.addStyleTag({ content: ".app .topbar { position: static !important; } .app .nav { position: static !important; transform: none !important; } .app.with-nav .screen { padding-bottom: 24px !important; }" });
+                  try {
+                    await page.screenshot({ path: `${fullFolder}/${id}-full.png`, fullPage: true, animations: "disabled", scale: "css" });
+                  } finally {
+                    await documentStyle.evaluate(el => el.remove());
+                  }
                 }
                 console.log("SCREENSHOT", id);
           '''
