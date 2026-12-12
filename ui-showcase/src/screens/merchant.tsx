@@ -574,7 +574,7 @@ function POS() {
         rows={[
           ["รวมสินค้า", money(subtotal)],
           ["ส่วนลด", money(disc)],
-          ["ยอดรับชำระ", money(total)],
+          ["ยอดรับชำระ", <strong className="payable-total">{money(total)}</strong>],
         ]}
       />
       {(!validDiscount || total <= 0) && (
@@ -832,6 +832,7 @@ function QueueOps() {
   const occupied = active.filter((t) =>
     ["called", "serving"].includes(t.status),
   ).length;
+  const primaryService = active.find((t) => t.status === "serving") || active.find((t) => t.status === "called");
   const first = active
     .filter((t) => t.status === "waiting")
     .sort((a, b) => a.number - b.number)[0];
@@ -900,7 +901,7 @@ function QueueOps() {
         เปิดรับคิวใหม่วันนี้
       </label>
       <Button
-        variant={active.some((t) => ["called", "serving"].includes(t.status)) ? "secondary" : "primary"}
+        variant={primaryService ? "secondary" : "primary"}
         disabled={!first || occupied >= state.capacity}
         onClick={() => move(first!.id, "called")}
       >
@@ -931,7 +932,7 @@ function QueueOps() {
               />
               {t.status === "called" && (
                 <div className="button-row">
-                  <Button variant="secondary" className="service-complete" onClick={() => move(t.id, "serving")}>
+                  <Button variant={primaryService?.id === t.id ? "primary" : "secondary"} onClick={() => move(t.id, "serving")}>
                     เริ่มบริการ
                   </Button>
                   <Button
@@ -943,7 +944,7 @@ function QueueOps() {
                 </div>
               )}
               {t.status === "serving" && (
-                <Button variant="secondary" className="service-complete" onClick={() => move(t.id, "completed")}>
+                <Button variant={primaryService?.id === t.id ? "primary" : "secondary"} onClick={() => move(t.id, "completed")}>
                   บริการเสร็จแล้ว
                 </Button>
               )}
