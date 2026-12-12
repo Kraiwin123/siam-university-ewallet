@@ -73,7 +73,10 @@ try {
     await click("ขอคืนเงินสำหรับรายการนี้");
     await screen("W09");
     await page.getByLabel(/จำนวนเงินที่ขอคืน/).fill("25");
+    await page.locator('input[name="evidence"]').setInputFiles({ name: "receipt-demo.pdf", mimeType: "application/pdf", buffer: Buffer.from("demo only") });
+    await expect(page.locator(".file-name")).toHaveText("receipt-demo.pdf");
     await click("ยืนยันส่งคำขอคืนเงิน");
+    assert.equal((await state()).refunds[0].evidence, "receipt-demo.pdf");
     await screen("W07");
     const r = (await state()).refunds[0].id;
     await login("owner");
