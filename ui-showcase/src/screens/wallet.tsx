@@ -381,14 +381,14 @@ function Scanner() {
               .map((s) => (
                 <Row
                   key={s.id}
-                  title="Siam Café · Dynamic QR"
+                  title="Siam Café · QR ระบุยอดเงิน"
                   detail={`${money(s.amount)} · ${s.id}`}
                   end={<Badge status="active">สแกน</Badge>}
                   onClick={() => go("W04", s.id, "dynamic")}
                 />
               ))}
           <Row
-            title="Siam Café · Static QR"
+            title="Siam Café · QR ให้ผู้จ่ายกรอกยอด"
             detail="ระบุจำนวนเงินเองก่อนยืนยัน"
             onClick={() => go("W04", undefined, "static")}
           />
@@ -435,7 +435,7 @@ function Payment() {
         <p className="eyebrow">ชำระเงินให้ร้านค้า</p>
         <h1>Siam Café</h1>
         <Badge status="active">
-          {isStatic ? "Static QR · ระบุยอดเอง" : "Dynamic QR · ยอดคงที่"}
+          {isStatic ? "QR ให้ผู้จ่ายกรอกยอด" : "QR ระบุยอดเงิน · ยอดคงที่"}
         </Badge>
       </div>
       {isStatic ? (
