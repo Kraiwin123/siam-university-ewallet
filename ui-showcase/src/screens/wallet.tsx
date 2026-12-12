@@ -42,6 +42,7 @@ import {
   Badge,
   Empty,
   Field,
+  FileInput,
   Form,
   value,
   Tabs,
@@ -909,7 +910,7 @@ function TransactionDetails() {
               "rejected",
             ].includes(r.status),
           ) && (
-            <Button onClick={() => go("W09", t.id)}>ขอคืนเงินสำหรับรายการนี้</Button>
+            <Button variant="secondary" onClick={() => go("W09", t.id)}>ขอคืนเงินสำหรับรายการนี้</Button>
           )}
         {t.expense && (
           <Button variant="secondary" onClick={() => go("G05", t.expense)}>
@@ -1108,7 +1109,7 @@ function RefundRequest() {
           label="หลักฐานประกอบ (ไม่บังคับ · 1 ไฟล์)"
           hint="ใช้เพียงชื่อไฟล์สำหรับต้นแบบ ไม่มีการอัปโหลด"
         >
-          <input type="file" name="evidence" accept="image/*,.pdf" />
+          <FileInput name="evidence" accept="image/*,.pdf" />
         </Field>
         <details className="demo-control">
           <summary>กรณีตัวอย่าง</summary>
