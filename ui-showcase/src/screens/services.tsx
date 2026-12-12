@@ -126,11 +126,12 @@ export function TodayScreens() {
             />
           </Field>
           <Tabs
+            variant="filter"
             current={category}
             onChange={setCategory}
             items={[
               { id: "all", label: "ทั้งหมด" },
-              { id: "food", label: "อาหาร / เครื่องดื่ม" },
+              { id: "food", label: "อาหารและเครื่องดื่ม" },
               { id: "service", label: "บริการ" },
             ]}
           />
@@ -352,7 +353,7 @@ export function QueueScreens() {
           </Button>
         )}
         {["waiting", "called"].includes(ticket.status) && (
-          <Button variant="quiet" onClick={() => setCancel(true)}>
+          <Button variant="danger" onClick={() => setCancel(true)}>
             ยกเลิกคิวนี้
           </Button>
         )}
