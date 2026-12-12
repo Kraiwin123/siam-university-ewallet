@@ -39,7 +39,7 @@ const roleLabel: Record<Role, string> = {
   admin: "ผู้ดูแลระบบ",
   executive: "ผู้บริหาร",
   news: "ทีมข่าว",
-  applicant: "ผู้สมัครร้านค้า",
+  applicant: "ผู้สมัครเปิดร้านค้า",
 };
 function Login() {
   const { state, update, go } = useApp();
@@ -61,7 +61,7 @@ function Login() {
           const u = state.users.find(
             (u) => u.email.toLowerCase() === email.toLowerCase().trim(),
           );
-          if (!u || password !== "Demo1234") {
+          if (!u || u.role === "news" || password !== "Demo1234") {
             setError("อีเมลหรือรหัสผ่านจำลองไม่ถูกต้อง ใช้ Demo1234");
             return;
           }
@@ -144,7 +144,7 @@ function Login() {
               setError("");
             }}
           >
-            {state.users.map((u) => (
+            {state.users.filter((u) => u.role !== "news").map((u) => (
               <option key={u.id} value={u.id}>
                 {u.name} · {roleLabel[u.role]}
               </option>
@@ -187,7 +187,7 @@ function Register() {
       <Tabs
         items={[
           { id: "member", label: "สมาชิกมหาวิทยาลัย" },
-          { id: "merchant", label: "ผู้สมัครร้าน / พนักงาน" },
+          { id: "merchant", label: "ผู้สมัครเปิดร้านค้า / พนักงาน" },
         ]}
         current={type}
         onChange={setType}
