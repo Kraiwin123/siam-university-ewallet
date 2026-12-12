@@ -393,7 +393,7 @@ function Verify() {
                   ข้อมูลไม่ผ่านการตรวจสอบ กรุณากรอกรหัสจำลองอย่างน้อย 6 ตัว แล้วส่งใหม่
                 </Info>
               )}
-              <p className="muted">แยกจากการยืนยันอีเมล ใช้ข้อมูลสมาชิกจำลองเท่านั้น</p>
+              <p className="muted">{user.emailVerified ? "ใช้ข้อมูลสมาชิกจำลองเท่านั้น" : "ยืนยันอีเมลในขั้นที่ 1 ก่อนส่งตรวจสอบข้อมูลสมาชิก"}</p>
               <Button disabled={!user.emailVerified} type="submit">
                 ส่งตรวจสอบข้อมูลจำลอง
               </Button>
@@ -717,6 +717,7 @@ function Application() {
         <Field label="ชื่อร้านค้า">
           <input
             name="name"
+            placeholder="เช่น ร้านขนมของมหาวิทยาลัย"
             defaultValue={app?.name}
             required
             maxLength={120}
@@ -736,7 +737,7 @@ function Application() {
           />
         </Field>
         <Field label="รายละเอียดร้าน">
-          <textarea name="details" defaultValue={app?.details} required />
+          <textarea name="details" placeholder="ประเภทสินค้าและบริการของร้าน" defaultValue={app?.details} required />
         </Field>
         <Button type="submit">ส่งคำขอเปิดร้านค้า</Button>
       </Form>
