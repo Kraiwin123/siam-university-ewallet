@@ -64,7 +64,7 @@ try {
   await test("wallet purchase → refund approval → confirmed credit across member and owner sessions", async () => {
     await reset();
     await click("สแกนจ่าย");
-    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
     await screen("W04");
     await click("ยืนยันชำระ ฿65.00");
     await screen("W05");
@@ -97,7 +97,7 @@ try {
   await test("unknown payment blocks retry and resolves original reference only", async () => {
     await reset();
     await click("สแกนจ่าย");
-    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
     await page.getByText("กำหนดผลจำลองของรายการนี้", { exact: true }).click();
     await page.getByLabel("ผลจำลอง", { exact: true }).selectOption("pending");
     await click("ยืนยันชำระ ฿65.00");
@@ -287,7 +287,7 @@ try {
     await expect(home.locator(".balance")).toHaveText("••••••");
     await click("แสดงยอดเงิน");
     await click("สแกนจ่าย");
-    await page.getByRole("button", { name: /Siam Café · Dynamic QR/ }).click();
+    await page.getByRole("button", { name: /Siam Café · QR ระบุยอดเงิน/ }).click();
     await screen("W04");
     await expect(profile).toHaveCount(0);
     await click("ยืนยันชำระ ฿65.00");
