@@ -50,13 +50,16 @@ function Dashboard() {
     [reference, setReference] = useState(""),
     [lookup, setLookup] = useState(""),
     [reason, setReason] = useState(""),
-    [page, setPage] = useState(0);
+    [page, setPage] = useState(0),
+    [userQuery, setUserQuery] = useState("");
   const pageSize = 10;
+  const query = userQuery.trim().toLowerCase();
+  const matchingUsers = query ? state.users.filter(u => [u.id, u.name, u.email].some(v => v.toLowerCase().includes(query))) : [];
   const exceptions = state.transactions.filter(t => ["pending", "paid", "reversing", "failed"].includes(t.status));
   const queueCases = !state.merchantActive && !state.users.some(u => ["owner", "staff"].includes(u.role) && u.status === "active") ? state.tickets.filter(activeTicket) : [];
   const found = lookup ? state.transactions.find(t => t.id.toLowerCase() === lookup.toLowerCase()) : undefined;
   const transactionKinds = { payment: "ชำระเงิน", topup: "เติมเงิน", repayment: "ชำระคืนค่าใช้จ่ายกลุ่ม" };
-  const open = (v: string) => { setView(v); setPage(0); setEntity(""); setReference(""); setLookup(""); setReason(""); };
+  const open = (v: string) => { setView(v); setPage(0); setEntity(""); setReference(""); setLookup(""); setReason(""); setUserQuery(""); };
   const pending = state.applications.filter(
     (a) => a.status === "pending",
   ).length;
@@ -140,17 +143,19 @@ function Dashboard() {
         >
           {view === "users" && (
             <>
-              <div className="list">
-                {state.users.map((u) => (
+              <Field label="ค้นหาบัญชีด้วยชื่อ รหัส หรืออีเมล"><input type="search" value={userQuery} onChange={e => { setUserQuery(e.target.value); setEntity(""); setPage(0); }} /></Field>
+              {!query ? <p className="muted">ระบุข้อมูลเพื่อค้นหาเฉพาะบัญชีที่ต้องจัดการ</p> : matchingUsers.length === 0 ? <Empty title="ไม่พบบัญชี" /> : <div className="list">
+                {matchingUsers.slice(page * pageSize, (page + 1) * pageSize).map((u) => (
                   <Row
                     key={u.id}
                     title={u.name}
-                    detail={u.email}
+                    detail={"รหัสบัญชี " + u.id}
                     end={<Badge status={u.status} />}
                     onClick={() => setEntity(u.id)}
                   />
                 ))}
-              </div>
+              </div>}
+              {matchingUsers.length > pageSize && <div className="admin-pager"><Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button><small>หน้า {page + 1} / {Math.ceil(matchingUsers.length / pageSize)}</small><Button variant="secondary" disabled={(page + 1) * pageSize >= matchingUsers.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button></div>}
               {entity && (
                 <Form
                   key={entity}
@@ -248,13 +253,16 @@ function Dashboard() {
           )}
           {view === "audit" &&
             (state.audit.length ? (
-              state.audit.map((a, i) => (
+              <>
+              {state.audit.slice(page * pageSize, (page + 1) * pageSize).map((a, i) => (
                 <Row
                   key={i}
                   title={a}
-                  detail={date(NOW) + " · ผู้ดูแลระบบจำลอง"}
+                  detail={date(NOW) + " · ประวัติจำลอง"}
                 />
-              ))
+              ))}
+              {state.audit.length > pageSize && <div className="admin-pager"><Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button><small>หน้า {page + 1} / {Math.ceil(state.audit.length / pageSize)}</small><Button variant="secondary" disabled={(page + 1) * pageSize >= state.audit.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button></div>}
+              </>
             ) : (
               <Empty title="ยังไม่มีการดำเนินการของ Admin" />
             ))}
