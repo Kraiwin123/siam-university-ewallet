@@ -74,10 +74,12 @@ function Groups() {
       {invitations.length > 0 && (
         <Section title="คำเชิญเข้าร่วมกลุ่ม">
           {invitations.map((g) => (
-            <div key={g.id} className="list">
+            <div key={g.id} className="panel invitation-card">
               <Row title={g.name} detail={"จาก " + nameOf(state, g.owner)} />
               <div className="button-row">
                 <Button
+                  variant="secondary"
+                  className="service-complete"
                   disabled={user.status === "suspended"}
                   onClick={() =>
                     update((s) => {
@@ -249,6 +251,7 @@ function GroupDetail() {
                 end={
                   <span className="amount">
                     {sh ? money(sh.amount) : "ไม่ได้ร่วม"}
+                    {sh && <small>ส่วนของคุณ</small>}
                     <small>{sh && <Badge status={sh.status} />}</small>
                   </span>
                 }
