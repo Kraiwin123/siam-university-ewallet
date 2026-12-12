@@ -581,13 +581,13 @@ function Result() {
           <Button onClick={() => setResolve(true)}>ตรวจสอบผลรายการเดิม</Button>
         )}
         <Button
-          variant={unknown ? "secondary" : "primary"}
+          variant="secondary"
           onClick={() => go("W07", t.id)}
         >
           ดูรายละเอียดธุรกรรม
         </Button>
         <Button
-          variant="secondary"
+          variant={unknown ? "secondary" : "primary"}
           onClick={() => go(t.kind === "repayment" ? "G05" : "H01", t.expense)}
         >
           กลับ{t.kind === "repayment" ? "รายละเอียดรายจ่าย" : "หน้าหลัก"}
