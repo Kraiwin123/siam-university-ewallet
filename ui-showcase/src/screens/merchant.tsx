@@ -428,7 +428,7 @@ function Overview() {
           variant="secondary"
           onClick={() => go("M03", undefined, "static")}
         >
-          Static QR
+          QR ให้ผู้จ่ายกรอกยอด
         </Button>
       </div>
       <Section title="งานที่ต้องติดตาม">
@@ -612,7 +612,7 @@ function POS() {
             ]}
           />
           <Info>
-            ยืนยันชื่อสินค้า ราคา และส่วนลดก่อนสร้าง Dynamic QR
+            ยืนยันชื่อสินค้า ราคา และส่วนลดก่อนสร้าง QR ระบุยอดเงิน
             ข้อมูลชุดนี้จะถูกเก็บเป็นรายการขาย
           </Info>
           <Button
@@ -664,8 +664,8 @@ function ReceiveQR() {
         current={mode}
         onChange={setMode}
         items={[
-          { id: "dynamic", label: "Dynamic QR" },
-          { id: "static", label: "Static QR" },
+          { id: "dynamic", label: "QR ระบุยอดเงิน" },
+          { id: "static", label: "QR ให้ผู้จ่ายกรอกยอด" },
         ]}
       />
       <div className="result-hero">
