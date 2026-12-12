@@ -106,7 +106,7 @@ function App() {
         ข้ามไปเนื้อหา
       </a>
       <header className="topbar">
-        {!root && id !== "A01" && (
+        {!root && !merchantRoot && id !== "A01" && id !== "W05" && (
           <span className="back">
             <IconButton label="ย้อนกลับ" onClick={back}>
               <ArrowLeft size={24} />
@@ -136,8 +136,7 @@ function App() {
             </IconButton>
           </div>
         ) : (
-          id !== "A01" &&
-          id !== "A04" && (
+          !["A01", "A02", "A04", "W04", "W05", "W09", "G06"].includes(id) && (
             <IconButton label="บัญชีของฉัน" onClick={() => go("A04")}>
               <CircleUserRound size={24} />
             </IconButton>
