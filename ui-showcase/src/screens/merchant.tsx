@@ -503,7 +503,6 @@ function POS() {
     <>
       <div>
         <p className="eyebrow">Siam Café · Mini POS</p>
-        <h1>ขายสินค้า</h1>
       </div>
       <Field label="ค้นหาสินค้า">
         <input
@@ -901,6 +900,7 @@ function QueueOps() {
         เปิดรับคิวใหม่วันนี้
       </label>
       <Button
+        variant={active.some((t) => ["called", "serving"].includes(t.status)) ? "secondary" : "primary"}
         disabled={!first || occupied >= state.capacity}
         onClick={() => move(first!.id, "called")}
       >
@@ -931,7 +931,7 @@ function QueueOps() {
               />
               {t.status === "called" && (
                 <div className="button-row">
-                  <Button onClick={() => move(t.id, "serving")}>
+                  <Button variant="secondary" className="service-complete" onClick={() => move(t.id, "serving")}>
                     เริ่มบริการ
                   </Button>
                   <Button
@@ -943,12 +943,12 @@ function QueueOps() {
                 </div>
               )}
               {t.status === "serving" && (
-                <Button onClick={() => move(t.id, "completed")}>
+                <Button variant="secondary" className="service-complete" onClick={() => move(t.id, "completed")}>
                   บริการเสร็จแล้ว
                 </Button>
               )}
               {activeTicket(t) && (
-                <Button variant="quiet" onClick={() => setCancel(t.id)}>
+                <Button variant="danger" onClick={() => setCancel(t.id)}>
                   ยกเลิกคิว{t.status === "serving" ? " · กรณีพิเศษ" : ""}
                 </Button>
               )}
@@ -1107,7 +1107,6 @@ function RefundReview() {
     <>
       <TextLink onClick={() => setSelected("")}>คำขอทั้งหมด</TextLink>
       <div>
-        <h1>พิจารณาคืนเงิน</h1>
         <p className="result-amount">{money(r.amount)}</p>
         <Badge status={r.status} />
       </div>
