@@ -53,7 +53,6 @@ function Login() {
   return (
     <>
       <div>
-        <p className="login-wordmark">Siam E-Wallet</p>
         <h1>เข้าสู่ระบบ</h1>
         <p className="muted">กระเป๋าเงินและบริการสำหรับชาวสยาม</p>
       </div>
@@ -125,6 +124,11 @@ function Login() {
         </Button>
         <TextLink onClick={() => setRecovery(true)}>กู้คืนการเข้าถึงบัญชี</TextLink>
       </Form>
+      <div className="button-row">
+        <Button variant="secondary" onClick={() => go("A02")}>
+          สมัครสมาชิก
+        </Button>
+      </div>
       <details className="demo-control" open>
         <summary>บัญชีจำลองสำหรับทดลองแต่ละบทบาท</summary>
         <Field label="เลือกบัญชีจำลอง">
@@ -155,11 +159,6 @@ function Login() {
         </Field>
         <p>ข้อมูลสมมติ ไม่มีการยืนยันตัวตนจริง รหัสผ่านตัวอย่าง: Demo1234</p>
       </details>
-      <div className="button-row">
-        <Button variant="secondary" onClick={() => go("A02")}>
-          สมัครสมาชิก
-        </Button>
-      </div>
       {recovery && (
         <Sheet title="กู้คืนการเข้าถึง" onClose={() => setRecovery(false)}>
           <Form
@@ -598,7 +597,7 @@ function Notifications() {
   return (
     <>
       <div className="section-heading">
-        <h2>การอัปเดตของคุณ</h2>
+        <h2>รายการล่าสุด</h2>
         <TextLink
           onClick={() =>
             update(
@@ -620,7 +619,7 @@ function Notifications() {
               key={n.id}
               title={
                 <span className="inline">
-                  {!n.read && <span className="notice-dot" />}
+                  <span className={`notice-dot ${n.read ? "read" : ""}`} aria-hidden="true" />
                   {n.title}
                 </span>
               }
