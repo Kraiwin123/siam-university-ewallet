@@ -2,8 +2,8 @@
 
 ## References
 - Start with `README.md` and `PLANNING.md` for project context, assigned task ID, status, dependencies, acceptance criteria and owner. An open checklist item is not authorization to start work.
-- Read `docs/requirements/00-overview.md` (scope, SR-01–21 and P5-01–05 in sections 14–18). Read only relevant system specs, shared rules and cross-system dependencies for the task; use `docs/erd/` and `docs/data-dictionary/` when needed.
-- `docs/SOURCE_OF_TRUTH.md` identifies the canonical Google Docs and snapshot revision. Latest approved rules override historical baselines; `archive/` is historical. GitHub snapshots do not sync automatically. If sources conflict or required information is missing, flag it; never invent or silently change requirements.
+- Read `docs/requirements/00-overview.md` (scope, SR-01–21 and P5-01–05 in sections 14–19). Read only relevant system specs, shared rules and cross-system dependencies for the task; use `docs/erd/` and `docs/data-dictionary/` when needed.
+- `docs/SOURCE_OF_TRUTH.md` identifies the canonical Google Docs and snapshot revision. Section 19 defines the active V5.1 scope. Latest approved rules override historical baselines; `archive/` is historical. GitHub snapshots do not sync automatically. If sources conflict or required information is missing, flag it; never invent or silently change requirements.
 - Use the Overview Website and App Prototype V2 linked in README to understand intended workflows. They are explanatory/demo material, not authoritative requirements or proof of production behavior.
 
 ## Working rules
