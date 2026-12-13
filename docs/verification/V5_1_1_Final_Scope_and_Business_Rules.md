@@ -1,6 +1,6 @@
 # V5.1.1 — Final Scope & Business Rules (UI Freeze)
-14 ธันวาคม 2569 | ข้อกำหนดขอบเขตฉบับเสนอปิดงานสำหรับหัวหน้าทีมตรวจรับ
-ฐาน: UI V5.1.1 ที่หัวหน้าทีมอนุมัติ, PR #7, [Integrated Design Section 19](../requirements/00-overview.md), [RTM 233 FR](V5_1_1_FR_Traceability_Review.md). เอกสารนี้สรุปการตัดสินใจสำหรับการปรับข้อกำหนดในขั้นถัดไป ไม่เปลี่ยน canonical Google Docs หรือข้อกำหนดที่อนุมัติแล้วโดยอัตโนมัติ. เมื่อยืนยันรายละเอียดแล้วจึง sync FR/BR/SR และแบบระบบ. ข้อเสนอเดิมใน [Risk Review](V5_1_1_Scope_and_Risk_Review.md) เรื่องเพิ่ม UI, link Sale–Ticket และ handover workflow ถูกพักตาม UI Freeze.
+14 ธันวาคม 2569 | ข้อกำหนดขอบเขตฉบับปิดงานตามคำสั่งหัวหน้าทีม; canonical FR/BR/SR ปรับแล้ว
+ฐาน: UI V5.1.1 ที่หัวหน้าทีมอนุมัติ, PR #7, [Integrated Design Section 19](../requirements/00-overview.md), [RTM 233 FR](V5_1_1_FR_Traceability_Review.md). เอกสารนี้สรุปขอบเขตที่ใช้ปรับ canonical Google Docs ตามคำสั่งหัวหน้าทีม; อัปเดต FR/BR/SR ทั้ง 8 แท็บและสำเนา Markdown แล้วตาม revision ใน [Source of Truth](../SOURCE_OF_TRUTH.md). ข้อเสนอเดิมใน [Risk Review](V5_1_1_Scope_and_Risk_Review.md) เรื่องเพิ่ม UI, link Sale–Ticket และ handover workflow ถูกพักตาม UI Freeze.
 
 ## 1. ขอบเขตสุดท้าย
 คง 7 ระบบ, 34 primary screens และ 4 เมนูสมาชิก H01/T01/Q01/G01. ข้อมูลจำลองใน browser; ไม่เพิ่มหรือแก้หน้าจอในรอบนี้. ข้อกำหนดเชิงออกแบบสำหรับระบบเต็มยังคงมีผลแม้ไม่ได้จำลองครบใน UI; กรณีที่ขาด action ห้ามอ้างว่าทำได้แล้ว. ไม่ตีความว่า 226 FR มีหน้าจอครบทุกข้อ.
@@ -76,6 +76,6 @@ Baseline 233 FR, 281 BR, SR-01–21. พัก 7 FR ข่าวที่อน�
 ใช้ RTM เป็นหลักฐานตรวจ source ไม่ใช่ใบรับรองการทำงาน. คง 7 FR ข่าวที่พัก; 48 ข้อเสนอปรับจาก RTM ให้ตีความว่า clarify/จำกัด scope/ระบุ partial หรือ design-only ตามกฎด้านบน ไม่ใช่รายการ UI ที่ต้องแก้ 48 ข้อ. ข้อเสนอเพิ่มเวลารอแบบ timer, Sale–Ticket link, code รับสินค้า, handover entity, auto penalty และ refund policy ใหม่จากร่างก่อนหน้าพักทั้งหมด. กฎ FR/BR/SR เดิมที่เป็น control ไม่ถูกลบเพราะ UI ไม่มี action. หากจำเป็นต้องเพิ่ม UI เพราะข้อผิดพลาดร้ายแรง ให้เสนอหลักฐานและผลกระทบแยกก่อนแก้.
 
 ## 5. ขั้นถัดไปของเอกสาร
-หลังหัวหน้าทีมยืนยันข้อสรุปนี้: ปรับ canonical Functional Design 8 tabs และ snapshot โดยคงรหัสเดิม/แยก legacy, ตรวจ BR ที่เกี่ยวข้อง, แก้ Use Case/Sequence/รายงาน/README ให้ระบุ UI Freeze และข้อจำกัดอย่างชัดเจน. ตรวจ ERD/Data Dictionary ให้ตรงกับแบบเดิม (ไม่มี schema delta จากข้อสรุปนี้); ไม่เพิ่มหน้า, build, deploy หรือแก้ SQL. ไม่อ้างว่าส่วนที่ยังไม่ได้จำลองผ่านการทดสอบแล้ว.
+Canonical Functional Design 8 tabs และ snapshot ปรับแล้วโดยคงรหัสเดิมและแยก legacy. ขั้นต่อไปคือ ตรวจ Use Case/Sequence/รายงาน/README ให้ระบุ UI Freeze และข้อจำกัดอย่างชัดเจน. ตรวจ ERD/Data Dictionary ให้ตรงกับแบบเดิม (ไม่มี schema delta จากข้อสรุปนี้); ไม่เพิ่มหน้า, build, deploy หรือแก้ SQL. ไม่อ้างว่าส่วนที่ยังไม่ได้จำลองผ่านการทดสอบแล้ว.
 
-สถานะ: จัดทำข้อสรุปครบสำหรับตรวจรับ; ยังไม่แก้ข้อกำหนด canonical, source app, schema หรือ deploy. เลือกไม่กำหนดเวลารอ No Show เป็นตัวเลขเดียวและไม่เปลี่ยนเกณฑ์ refund 10 นาที เพื่อรักษา UI และกฎเดิมตามคำขอ; ไม่มีข้อมูลจากการทดลองร้านค้าจริงมารองรับเวลาใหม่.
+สถานะ: ปรับ canonical FR/BR/SR และ sync snapshot ทั้ง 8 ไฟล์แล้ว; Google Docs ยืนยัน 66 จุดเปลี่ยนแปลง และ readback ยืนยัน 233 FR/281 BR ไม่ซ้ำ. ยังไม่แก้ source app, schema, SQL หรือ deploy; PR ยังรอตรวจรับ. เลือกไม่กำหนดเวลารอ No Show เป็นตัวเลขเดียวและไม่เปลี่ยนเกณฑ์ refund 10 นาที เพื่อรักษา UI และกฎเดิมตามคำขอ; ไม่มีข้อมูลจากการทดลองร้านค้าจริงมารองรับเวลาใหม่.
