@@ -1,6 +1,6 @@
 # 06 Merchant Dashboard
 Functional & Logical Database Design | Version 1.7
-สถานะ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์โดย AI และข้ามแบบทดสอบ Step 5 ตามคำขอผู้จัดทำ; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย.
+สถานะปัจจุบัน V5.1.1 (14 ธันวาคม 2569): คง UI 34 หน้าจอและ Logical V2; ใช้ Integrated Design Section 19 และข้อชี้แจงท้ายแท็บนี้. ข้อกำหนดแบบระบบไม่เท่ากับฟังก์ชันที่ต้นแบบจำลองครบ; ไม่แก้ SQL/Backend. ประวัติ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์โดย AI และข้ามแบบทดสอบ Step 5 ตามคำขอผู้จัดทำ; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย.
 # 1. System Objective
 ให้ร้านค้าที่เข้าร่วมระบบจัดการสินค้าและเมนู บันทึกรายการขายผ่าน Mini POS รับชำระผ่าน E-Wallet ตรวจสอบการรับเงินและคืนเงิน และสรุปยอดขาย สินค้าที่ขาย และสถิติการให้บริการคิว
 รองรับ Dynamic QR ที่สร้างจากรายการขายและ Static QR ที่รับชำระก่อนเชื่อมรายละเอียดสินค้า ไม่รวมเงินสดหรือช่องทางภายนอก ไม่จัดการสต็อก ต้นทุน หรือกำไร
@@ -35,7 +35,7 @@ FR-06-11 | Apply Manual Discount: ระบุส่วนลดด้วยต�
 FR-06-12 | Calculate Total Amount: คำนวณยอดที่ต้องชำระ; ตรวจผลรวม Item และ Sale; ยอด Sale ที่จะชำระ > 0
 FR-06-13 | Generate Dynamic QR: สร้าง QR จากยอดขาย; ล็อก Sale/Revision และตรวจ QR เดิม/ผล Payment เดิมตาม SR-07; เปรียบเทียบชื่อ/ราคา/availability ล่าสุดกับ draft snapshot; หากเปลี่ยนให้ร้านยืนยันใหม่และคำนวณยอดใหม่ก่อนล็อก QR
 FR-06-14 | View Payment Status: ตรวจสอบสถานะการชำระ; แสดงสถานะ Payment/Settlement/Reversal แยกจาก Sale ตาม SR-07
-FR-06-15 | Complete Sale: บันทึกรายการขายสำเร็จ; completed เมื่อ Payment completed และ Settlement succeeded เท่านั้น ไม่สร้างยอดซ้ำ
+FR-06-15 | Complete Sale: บันทึกรายการขายสำเร็จ; completed เมื่อ Payment completed และ Settlement succeeded เท่านั้น ไม่สร้างยอดซ้ำ completed เป็นผลการเงิน ไม่ใช่หลักฐานส่งมอบสินค้า.
 FR-06-16 | Cancel Pending Sale: ยกเลิกรายการที่ยังไม่ชำระตามเงื่อนไข; ยกเลิกหรือคืนเป็น draft เพื่อแก้ไขได้เมื่อไม่มี QR ที่ยังชำระได้หรือผล Payment ที่ยังไม่สิ้นสุด; เพิ่ม revision_no เมื่อข้อมูลยืนยันเปลี่ยน
 FR-06-17 | Match Unlinked QR Payment: เชื่อมรายการขายย้อนหลังกับ Static QR หรือ Dynamic QR อิสระที่ชำระสำเร็จและยังไม่มี Order; ตรวจร้านเดียวกัน ยังไม่ถูกเชื่อม และใช้ยอด Payment เดิมก่อน Refund; ห้ามเปลี่ยน Amount-Only เดิม; กรอกชื่อ/ราคาที่ขายจริงย้อนหลัง เลือกสินค้าปิดขายได้เฉพาะ matching; หากไม่มี Product Master ให้ผู้มี manage_products สร้างก่อน
 FR-06-18 | Validate Sale Amount: ตรวจสอบยอดรายการขายกับยอดชำระ; ยอด Sale ต้องเท่ากับ Payment.amount ต้นฉบับก่อน Refund; ตรวจ snapshot, จำนวนและส่วนลดจริงตาม SR-16/09
@@ -80,10 +80,10 @@ BR-06-15 | ร้านค้ากำหนดส่วนลดเองโด
 BR-06-16 | ยอด Dynamic QR ต้องตรงกับยอดสุทธิของรายการขาย; ตรวจยอดและ Revision ก่อนหัก; ก่อนสร้าง QR ตรวจราคา ชื่อ และ availability ล่าสุด; หากเปลี่ยนให้ยืนยัน/แก้ draft ใหม่
 BR-06-17 | เมื่อสร้าง Dynamic QR ต้องล็อกสินค้า จำนวน ราคา และส่วนลดของรายการนั้น; ตรวจ revision_no และ QR/Payment ก่อนคืนเป็น draft; ปิด QR ที่ยังใช้ได้ก่อนแก้ไข; เมื่อ QR ล็อกแล้วไม่เปลี่ยน Snapshot อัตโนมัติแม้ Product Master เปลี่ยน
 BR-06-18 | รายการขายที่ชำระและ Settlement สำเร็จแล้วห้ามแก้ไขข้อมูลการขายเดิม; Refund ไม่เปลี่ยนข้อมูลขายเดิมหรือ sale_status completed
-BR-06-19 | การซื้อสินค้าไม่จำเป็นต้องมีหมายเลขคิว
+BR-06-19 | การซื้อสินค้าไม่จำเป็นต้องมีหมายเลขคิว คิวกับ Sale/Payment แยกกัน; ร้านยืนยันรายการกับลูกค้าก่อนเตรียม. ไม่เพิ่ม Sale–Ticket FK หรือรหัสรับสินค้า.
 ## 5.3 Payment Integration
 BR-06-20 | Dashboard รวมเฉพาะการชำระผ่าน E-Wallet ของระบบ
-BR-06-21 | รายการขายสำเร็จต้องเชื่อมกับ Payment ที่ชำระและ Settlement สำเร็จ; ใช้ payment_status completed และ settlement_status succeeded
+BR-06-21 | รายการขายสำเร็จต้องเชื่อมกับ Payment ที่ชำระและ Settlement สำเร็จ; ใช้ payment_status completed และ settlement_status succeeded ไม่ใช้ completed แทนการได้รับสินค้าจริง; หากไม่ได้รับสินค้าใช้ refund/dispute ตาม SR-08.
 BR-06-22 | รายการขายหนึ่งรายการมี Payment สำเร็จได้ไม่เกินหนึ่งรายการ; ห้ามเริ่มใหม่จนทราบผลเดิม; หลัง reversed สร้าง QR ใหม่ใน Sale เดิมได้
 BR-06-23 | Payment หนึ่งรายการเชื่อมกับรายการขายได้ไม่เกินหนึ่งรายการ; ตรวจและ Lock Sale/Payment ตาม SR-07
 BR-06-24 | Static QR สามารถรับชำระก่อนบันทึกรายละเอียดสินค้าได้
@@ -206,4 +206,4 @@ Phase 2 Resolution (OI-01,03,05,09–10,18–19,21): คำอนุมัติ
 
 ## V5.1 Merchant oversight clarification (13 ธันวาคม 2569)
 
-ร้านรับผิดชอบการขาย รับชำระและคิวของตนเอง. Admin ตรวจข้อมูลการขายเฉพาะกรณีจำเป็นตาม monitor_merchant_sales และ scope/เหตุผล; ไม่โหลดรายการขายทุกร้านโดยปริยาย. คง Owner/Staff และ Business Rules เดิม; ดู Section 19.
+ร้านรับผิดชอบการขาย รับชำระและคิวของตนเอง. Admin ตรวจข้อมูลการขายเฉพาะกรณีจำเป็นตาม monitor_merchant_sales และ scope/เหตุผล; ไม่โหลดรายการขายทุกร้านโดยปริยาย. คง Owner/Staff และ Business Rules เดิม; ดู Section 19. V5.1.1 ตรวจผลเงินจากระบบ ไม่ใช้สลิปเพียงอย่างเดียว; คง Mini POS/QR/Refund เดิม. ไม่เพิ่ม fulfillment tracking/Pre-order; ข้อพิพาทใช้ reference และหลักฐานเดิม.
