@@ -54,10 +54,10 @@ document.querySelector('#system-list').innerHTML = systems.map(system => `
         ])}</ul>
       </div>
       <figure class="module-screen">
-        <a href="./assets/screens/${system.id}.webp" target="_blank" rel="noopener" aria-label="เปิดภาพเต็ม: ${system.shot}">
-          <img src="./assets/screens/${system.id}.webp" width="615" height="990" loading="lazy" alt="${system.shot}">
+        <a href="./assets/screens-current/${system.id}.png" target="_blank" rel="noopener" aria-label="เปิดภาพเต็ม: ${system.shot}">
+          <img src="./assets/screens-current/${system.id}.png" width="390" height="844" loading="lazy" alt="${system.shot}">
         </a>
-        <figcaption>ภาพอ้างอิงจาก V2 เดิม · ${system.shot} · ดู UI ล่าสุดจากลิงก์เปิดต้นแบบ</figcaption>
+        <figcaption>V5.1.1 · ${system.shot}</figcaption>
       </figure>
     </div>
   </details>`).join('')
