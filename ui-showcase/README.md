@@ -30,11 +30,25 @@ Production build อยู่ใน `dist/`; preview เปิดที่ `http
 Browser tests (เปิด dev server ไว้ก่อน):
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:ui
+npm run test:layout
+npm run test:popups
+npm run test:scroll
+npm run test:qr
 ```
 
-หากใช้ Chromium ที่ติดตั้งในเครื่อง: `QA_CHROMIUM=/usr/bin/chromium npm run test:ui` ปรับ URL ด้วย `QA_BASE_URL` ได้ ชุดทดสอบครอบคลุม flow ข้ามบัญชี, viewport 320/390/768/1440 และ automated accessibility โดยไม่สร้าง screenshot deliverable เลือกตรวจเฉพาะส่วนด้วย `QA_TEST_FILTER`, `QA_SCREEN_IDS` และ `QA_SKIP_LAYOUT=1` ได้
+`test:ui` รัน Chromium เป็นค่าเริ่มต้น; รัน WebKit บน PowerShell ด้วย `$env:QA_BROWSER='webkit'; npm run test:ui` แล้ว `Remove-Item Env:QA_BROWSER` เมื่อเสร็จ (Bash: `QA_BROWSER=webkit npm run test:ui`) ปรับ URL ด้วย `QA_BASE_URL` เช่น `http://127.0.0.1:4173` เพื่อทดสอบ production build ผ่าน preview
+
+`test:layout` ตรวจ 34 หน้า × viewport 320/390/768/1440 × Chromium/WebKit พร้อมภาพเต็มหน้าและปลายหน้า; `test:popups` ตรวจ 32 สถานการณ์ popup ที่ 320/390/1440 รวม axe ที่ 390; `test:scroll` ตรวจ navigation/history, sticky header, ตัวอักษรขนาดใหญ่, safe area จำลอง, landscape, focus และ scroll lock รวม dialog ซ้อน ผล JSON และภาพอยู่ใน `delivery/layout/after/` (gitignored)
+
+เก็บ baseline **ก่อนแก้ source** ด้วย `QA_PHASE=before` สำหรับชุดภาพ แล้วรันปกติหลังแก้ จากนั้น `npm run qa:gallery` สร้าง `delivery/layout/index.html` สำหรับเปรียบเทียบภาพจริง โหมด before บันทึกข้อผิดพลาดโดยไม่ fail process จึงใช้แทนผล regression ที่ผ่านไม่ได้ ภาพเต็มหน้าแสดง fixed navigation ณ ตำแหน่ง viewport ตอนถ่าย; ตรวจไฟล์ `-bottom.png` เพื่อยืนยันปลายหน้าไม่ถูกบัง
+
+หากใช้ Chromium ที่ติดตั้งในเครื่อง: `QA_CHROMIUM=/usr/bin/chromium npm run test:ui` ชุดเดิมเลือกตรวจเฉพาะส่วนด้วย `QA_TEST_FILTER`, `QA_SCREEN_IDS` และ `QA_SKIP_LAYOUT=1` ได้ ชุดภาพเลือก `QA_BROWSER`, `QA_WIDTHS` และ `QA_SCREEN_IDS` (`test:layout`) หรือ `QA_CASES` (`test:popups`) ได้ ผล Playwright WebKit และ inset จำลองไม่ใช่การทดสอบ Safari บน iPhone จริง; ยังต้องตรวจ keyboard, browser toolbar และ VoiceOver บนอุปกรณ์
+
+ผลตรวจและข้อจำกัดรอบ V5.1: [Layout QA report](../docs/verification/V5_1_Layout_QA.md)
+
+`test:qr` ตรวจ workflow ร้านค้า (เลือกเมนู → คำนวณยอด → QR และ Static QR ที่ลูกค้ากรอกยอด) กับเติมเงิน QR (pending → ผลจำลอง, reload, ป้องกันซ้ำ, failed และช่องทางเดิม) ทั้ง Chromium/WebKit ที่ 320/390/1440px พร้อมภาพและ axe ที่ 390px ผลอยู่ใน `delivery/qr-review/after/` ตั้ง `QA_BASE_URL` เป็น preview ที่เปิดอยู่; ค่าเริ่มต้นของชุดนี้คือ `http://127.0.0.1:5175` โหมด `QA_PHASE=before` ถ่ายภาพเท่านั้น ไม่ใช่ผลทดสอบผ่าน
 
 ## ตำแหน่งโค้ด
 

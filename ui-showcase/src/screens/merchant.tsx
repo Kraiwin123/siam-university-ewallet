@@ -428,7 +428,7 @@ function Overview() {
           variant="secondary"
           onClick={() => go("M03", undefined, "static")}
         >
-          Static QR
+          QR ให้ผู้จ่ายกรอกยอด
         </Button>
       </div>
       <Section title="งานที่ต้องติดตาม">
@@ -503,7 +503,6 @@ function POS() {
     <>
       <div>
         <p className="eyebrow">Siam Café · Mini POS</p>
-        <h1>ขายสินค้า</h1>
       </div>
       <Field label="ค้นหาสินค้า">
         <input
@@ -575,7 +574,7 @@ function POS() {
         rows={[
           ["รวมสินค้า", money(subtotal)],
           ["ส่วนลด", money(disc)],
-          ["ยอดรับชำระ", money(total)],
+          ["ยอดรับชำระ", <strong className="payable-total">{money(total)}</strong>],
         ]}
       />
       {(!validDiscount || total <= 0) && (
@@ -613,7 +612,7 @@ function POS() {
             ]}
           />
           <Info>
-            ยืนยันชื่อสินค้า ราคา และส่วนลดก่อนสร้าง Dynamic QR
+            ยืนยันชื่อสินค้า ราคา และส่วนลดก่อนสร้าง QR ระบุยอดเงิน
             ข้อมูลชุดนี้จะถูกเก็บเป็นรายการขาย
           </Info>
           <Button
@@ -652,7 +651,7 @@ function ReceiveQR() {
       route.mode === "static" ? "static" : "dynamic",
     ),
     [match, setMatch] = useState(false);
-  const sale = state.sales.find((s) => s.id === (route.id || "POS-102"));
+  const sale = state.sales.find((s) => s.id === route.id);
   const direct = state.transactions.find(
     (t) => t.id === route.id && t.kind === "payment",
   );
@@ -661,14 +660,21 @@ function ReceiveQR() {
   const unknown = t && ["pending", "paid", "reversing"].includes(t.status);
   return (
     <>
-      <Tabs
+      {!direct && <Tabs
         current={mode}
         onChange={setMode}
         items={[
-          { id: "dynamic", label: "Dynamic QR" },
-          { id: "static", label: "Static QR" },
+          { id: "dynamic", label: "จากรายการขาย" },
+          { id: "static", label: "ลูกค้ากรอกยอด" },
         ]}
-      />
+      />}
+      {!direct && (
+        <Info>
+          {mode === "dynamic"
+            ? "QR ระบุยอดเงิน · ร้านเลือกเมนูและจำนวน ระบบคำนวณยอดสุทธิให้ ลูกค้าสแกนจ่ายตามยอดนี้และแก้ยอดไม่ได้"
+            : "QR ให้ผู้จ่ายกรอกยอด · ร้านแสดง QR นี้ให้ลูกค้าสแกน แล้วลูกค้ากรอกยอดในหน้าชำระเงินของตนเอง ร้านไม่ต้องกรอกยอดในหน้านี้"}
+        </Info>
+      )}
       <div className="result-hero">
         <p className="eyebrow">รับชำระเข้าร้าน</p>
         <h1>Siam Café</h1>
@@ -679,13 +685,13 @@ function ReceiveQR() {
           </>
         ) : mode === "dynamic" && !sale ? (
           <Empty
-            title="ยังไม่มีรายการขาย"
-            action={<Button onClick={() => go("M02")}>สร้างรายการขาย</Button>}
+            title="เลือกรายการขายก่อนสร้าง QR"
+            action={<Button disabled={!state.merchantActive} onClick={() => go("M02")}>เลือกเมนูและคำนวณยอด</Button>}
           />
         ) : (
           <>
-            <p className="result-amount">
-              {current ? money(current.amount) : "ผู้จ่ายระบุยอดเอง"}
+            <p className={current ? "result-amount" : "muted"}>
+              {current ? money(current.amount) : "ลูกค้ากรอกยอดหลังสแกน"}
             </p>
             {(!current || current.qr === "active") && state.merchantActive ? (
               <MockQR />
@@ -706,6 +712,16 @@ function ReceiveQR() {
           </>
         )}
       </div>
+      {current && !direct && (
+        <Section title="รายการขายที่ใช้สร้าง QR">
+          <div className="list">
+            {current.items.map((item) => (
+              <Row key={item.id} title={item.name} detail={`${item.quantity} × ${money(item.price)}`} end={money(item.quantity * item.price)} />
+            ))}
+          </div>
+          <Details rows={[["ส่วนลด", money(current.discount)], ["ยอดรับชำระ", money(current.amount)]]} />
+        </Section>
+      )}
       {(direct || current) && (
         <Details
           rows={[
@@ -833,6 +849,7 @@ function QueueOps() {
   const occupied = active.filter((t) =>
     ["called", "serving"].includes(t.status),
   ).length;
+  const primaryService = active.find((t) => t.status === "serving") || active.find((t) => t.status === "called");
   const first = active
     .filter((t) => t.status === "waiting")
     .sort((a, b) => a.number - b.number)[0];
@@ -901,6 +918,7 @@ function QueueOps() {
         เปิดรับคิวใหม่วันนี้
       </label>
       <Button
+        variant={primaryService ? "secondary" : "primary"}
         disabled={!first || occupied >= state.capacity}
         onClick={() => move(first!.id, "called")}
       >
@@ -931,7 +949,7 @@ function QueueOps() {
               />
               {t.status === "called" && (
                 <div className="button-row">
-                  <Button onClick={() => move(t.id, "serving")}>
+                  <Button variant={primaryService?.id === t.id ? "primary" : "secondary"} onClick={() => move(t.id, "serving")}>
                     เริ่มบริการ
                   </Button>
                   <Button
@@ -943,12 +961,12 @@ function QueueOps() {
                 </div>
               )}
               {t.status === "serving" && (
-                <Button onClick={() => move(t.id, "completed")}>
+                <Button variant={primaryService?.id === t.id ? "primary" : "secondary"} onClick={() => move(t.id, "completed")}>
                   บริการเสร็จแล้ว
                 </Button>
               )}
               {activeTicket(t) && (
-                <Button variant="quiet" onClick={() => setCancel(t.id)}>
+                <Button variant="danger" onClick={() => setCancel(t.id)}>
                   ยกเลิกคิว{t.status === "serving" ? " · กรณีพิเศษ" : ""}
                 </Button>
               )}
@@ -1107,7 +1125,6 @@ function RefundReview() {
     <>
       <TextLink onClick={() => setSelected("")}>คำขอทั้งหมด</TextLink>
       <div>
-        <h1>พิจารณาคืนเงิน</h1>
         <p className="result-amount">{money(r.amount)}</p>
         <Badge status={r.status} />
       </div>

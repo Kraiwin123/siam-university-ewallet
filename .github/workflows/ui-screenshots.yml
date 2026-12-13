@@ -1,6 +1,8 @@
 name: UI Screenshots
 on:
   workflow_dispatch:
+  push:
+    branches: [ux-v5-design]
 permissions:
   contents: read
 jobs:
@@ -33,10 +35,16 @@ jobs:
                 const folder = `screenshots/individual/${group}`;
                 await mkdir(folder, { recursive: true });
                 await page.screenshot({ path: `${folder}/${id}.png`, animations: "disabled", scale: "css" });
-                if (await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 8)) {
+                {
                   const fullFolder = `screenshots/full-page/${group}`;
                   await mkdir(fullFolder, { recursive: true });
-                  await page.screenshot({ path: `${fullFolder}/${id}-full.png`, fullPage: true, animations: "disabled", scale: "css" });
+                  // Full-page documentation only: keep the navigation at the end of the content instead of overlaying it.
+                  const documentStyle = await page.addStyleTag({ content: ".app .topbar { position: static !important; } .app .nav { position: static !important; transform: none !important; } .app.with-nav .screen { padding-bottom: 24px !important; }" });
+                  try {
+                    await page.screenshot({ path: `${fullFolder}/${id}-full.png`, fullPage: true, animations: "disabled", scale: "css" });
+                  } finally {
+                    await documentStyle.evaluate(el => el.remove());
+                  }
                 }
                 console.log("SCREENSHOT", id);
           '''
@@ -76,6 +84,7 @@ jobs:
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           QA_BASE_URL=http://127.0.0.1:4173 QA_TEST_FILTER='all 34 active primary routes' QA_SKIP_LAYOUT=1 node --experimental-strip-types tests/.screenshots-temp.mjs
           test "$(find screenshots/individual -name '*.png' | wc -l)" -eq 34
+          test "$(find screenshots/full-page -name '*.png' | wc -l)" -eq 34
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:

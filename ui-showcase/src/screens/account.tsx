@@ -39,7 +39,7 @@ const roleLabel: Record<Role, string> = {
   admin: "ผู้ดูแลระบบ",
   executive: "ผู้บริหาร",
   news: "ทีมข่าว",
-  applicant: "ผู้สมัครร้านค้า",
+  applicant: "ผู้สมัครเปิดร้านค้า",
 };
 function Login() {
   const { state, update, go } = useApp();
@@ -53,7 +53,6 @@ function Login() {
   return (
     <>
       <div>
-        <p className="login-wordmark">Siam E-Wallet</p>
         <h1>เข้าสู่ระบบ</h1>
         <p className="muted">กระเป๋าเงินและบริการสำหรับชาวสยาม</p>
       </div>
@@ -62,7 +61,7 @@ function Login() {
           const u = state.users.find(
             (u) => u.email.toLowerCase() === email.toLowerCase().trim(),
           );
-          if (!u || password !== "Demo1234") {
+          if (!u || u.role === "news" || password !== "Demo1234") {
             setError("อีเมลหรือรหัสผ่านจำลองไม่ถูกต้อง ใช้ Demo1234");
             return;
           }
@@ -125,6 +124,11 @@ function Login() {
         </Button>
         <TextLink onClick={() => setRecovery(true)}>กู้คืนการเข้าถึงบัญชี</TextLink>
       </Form>
+      <div className="button-row">
+        <Button variant="secondary" onClick={() => go("A02")}>
+          สมัครสมาชิก
+        </Button>
+      </div>
       <details className="demo-control" open>
         <summary>บัญชีจำลองสำหรับทดลองแต่ละบทบาท</summary>
         <Field label="เลือกบัญชีจำลอง">
@@ -140,7 +144,7 @@ function Login() {
               setError("");
             }}
           >
-            {state.users.map((u) => (
+            {state.users.filter((u) => u.role !== "news").map((u) => (
               <option key={u.id} value={u.id}>
                 {u.name} · {roleLabel[u.role]}
               </option>
@@ -155,11 +159,6 @@ function Login() {
         </Field>
         <p>ข้อมูลสมมติ ไม่มีการยืนยันตัวตนจริง รหัสผ่านตัวอย่าง: Demo1234</p>
       </details>
-      <div className="button-row">
-        <Button variant="secondary" onClick={() => go("A02")}>
-          สมัครสมาชิก
-        </Button>
-      </div>
       {recovery && (
         <Sheet title="กู้คืนการเข้าถึง" onClose={() => setRecovery(false)}>
           <Form
@@ -188,7 +187,7 @@ function Register() {
       <Tabs
         items={[
           { id: "member", label: "สมาชิกมหาวิทยาลัย" },
-          { id: "merchant", label: "ผู้สมัครร้าน / พนักงาน" },
+          { id: "merchant", label: "ผู้สมัครเปิดร้านค้า / พนักงาน" },
         ]}
         current={type}
         onChange={setType}
@@ -394,7 +393,7 @@ function Verify() {
                   ข้อมูลไม่ผ่านการตรวจสอบ กรุณากรอกรหัสจำลองอย่างน้อย 6 ตัว แล้วส่งใหม่
                 </Info>
               )}
-              <p className="muted">แยกจากการยืนยันอีเมล ใช้ข้อมูลสมาชิกจำลองเท่านั้น</p>
+              <p className="muted">{user.emailVerified ? "ใช้ข้อมูลสมาชิกจำลองเท่านั้น" : "ยืนยันอีเมลในขั้นที่ 1 ก่อนส่งตรวจสอบข้อมูลสมาชิก"}</p>
               <Button disabled={!user.emailVerified} type="submit">
                 ส่งตรวจสอบข้อมูลจำลอง
               </Button>
@@ -598,7 +597,7 @@ function Notifications() {
   return (
     <>
       <div className="section-heading">
-        <h2>การอัปเดตของคุณ</h2>
+        <h2>รายการล่าสุด</h2>
         <TextLink
           onClick={() =>
             update(
@@ -620,7 +619,7 @@ function Notifications() {
               key={n.id}
               title={
                 <span className="inline">
-                  {!n.read && <span className="notice-dot" />}
+                  <span className={`notice-dot ${n.read ? "read" : ""}`} aria-hidden="true" />
                   {n.title}
                 </span>
               }
@@ -718,6 +717,7 @@ function Application() {
         <Field label="ชื่อร้านค้า">
           <input
             name="name"
+            placeholder="เช่น ร้านขนมของมหาวิทยาลัย"
             defaultValue={app?.name}
             required
             maxLength={120}
@@ -737,7 +737,7 @@ function Application() {
           />
         </Field>
         <Field label="รายละเอียดร้าน">
-          <textarea name="details" defaultValue={app?.details} required />
+          <textarea name="details" placeholder="ประเภทสินค้าและบริการของร้าน" defaultValue={app?.details} required />
         </Field>
         <Button type="submit">ส่งคำขอเปิดร้านค้า</Button>
       </Form>

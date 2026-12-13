@@ -1,5 +1,5 @@
 import {
-  useEffect,
+  useLayoutEffect,
   useId,
   Children,
   cloneElement,
@@ -9,6 +9,7 @@ import {
   useRef,
   type ReactNode,
   type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
   type FormEvent,
 } from "react";
 import {
@@ -88,6 +89,8 @@ export function Badge({
             "locked",
           ].includes(status)
         ? "warning"
+        : ["serving", "called"].includes(status)
+        ? "progress"
         : "neutral";
   return (
     <span className={`badge ${tone}`}>
@@ -193,6 +196,21 @@ export function Empty({
     </div>
   );
 }
+// Keep a real file input for FormData and keyboard access; localize only its visible chrome.
+export function FileInput({ onChange, ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  const [fileName, setFileName] = useState("");
+  return (
+    <div className="localized-file">
+      <span className="file-trigger" aria-hidden="true">เลือกไฟล์</span>
+      <span className="file-name" aria-hidden="true">{fileName || "ยังไม่ได้เลือกไฟล์"}</span>
+      <input {...props} type="file" onChange={(e) => {
+        setFileName(e.currentTarget.files?.[0]?.name || "");
+        onChange?.(e);
+      }} />
+      <span className="visually-hidden" aria-live="polite">{fileName || "ยังไม่ได้เลือกไฟล์"}</span>
+    </div>
+  );
+}
 export function Field({
   label,
   hint,
@@ -213,8 +231,9 @@ export function Field({
         "aria-describedby"?: string;
       }>;
       if (
-        typeof element.type === "string" &&
-        ["input", "select", "textarea"].includes(element.type)
+        element.type === FileInput ||
+        (typeof element.type === "string" &&
+        ["input", "select", "textarea"].includes(element.type))
       )
         return cloneElement(element, {
           id: id + "-control",
@@ -259,14 +278,16 @@ export function Tabs<T extends string>({
   current,
   onChange,
   label = "เลือกหมวด",
+  variant = "default",
 }: {
   items: { id: T; label: string }[];
   current: T;
   onChange: (id: T) => void;
   label?: string;
+  variant?: "default" | "filter";
 }) {
   return (
-    <div className="tabs" role="group" aria-label={label}>
+    <div className={`tabs ${variant === "filter" ? "filter-tabs" : ""}`} role="group" aria-label={label}>
       {items.map((item) => (
         <button
           key={item.id}
@@ -296,6 +317,35 @@ export function Details({ rows }: { rows: [string, ReactNode][] }) {
 export function Footer({ children }: { children: ReactNode }) {
   return <div className="action-footer">{children}</div>;
 }
+// Nested confirmations share one page lock and restore the original scroll only once.
+let sheetLocks = 0;
+let restorePageScroll: (() => void) | undefined;
+function lockPageScroll() {
+  if (sheetLocks++ === 0) {
+    const { scrollX, scrollY } = window;
+    const body = document.body;
+    const previous = body.style.cssText;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.position = "fixed";
+    body.style.top = `${-scrollY}px`;
+    body.style.left = `${-scrollX}px`;
+    body.style.width = "100%";
+    body.style.paddingRight = `${scrollbar}px`;
+    body.style.setProperty("--locked-scroll-y", `${scrollY}px`);
+    body.dataset.scrollLocked = "";
+    restorePageScroll = () => {
+      body.style.cssText = previous;
+      delete body.dataset.scrollLocked;
+      window.scrollTo({ top: scrollY, left: scrollX, behavior: "instant" });
+    };
+  }
+  return () => {
+    if (--sheetLocks === 0) {
+      restorePageScroll?.();
+      restorePageScroll = undefined;
+    }
+  };
+}
 export function Sheet({
   title,
   onClose,
@@ -306,13 +356,36 @@ export function Sheet({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const e = ref.current;
     const prior = document.activeElement as HTMLElement;
+    const unlock = lockPageScroll();
+    const viewport = window.visualViewport;
+    const resize = () => {
+      e?.style.setProperty("--sheet-visible-height", `${viewport?.height || innerHeight}px`);
+      e?.style.setProperty("--sheet-bottom-gap", `${Math.max(0, innerHeight - (viewport?.height || innerHeight) - (viewport?.offsetTop || 0))}px`);
+    };
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
     e?.showModal();
+    const header = e?.querySelector<HTMLElement>(".sheet-header");
+    const observer = new ResizeObserver(() => {
+      e?.style.setProperty("--sheet-header-height", `${(header?.offsetHeight || 64) + 16}px`);
+    });
+    if (header) observer.observe(header, { box: "border-box" });
     return () => {
+      observer.disconnect();
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
       e?.close();
-      prior?.focus();
+      unlock();
+      requestAnimationFrame(() => {
+        const activeSheet = Array.from(document.querySelectorAll("dialog[open]")).at(-1);
+        if (prior?.isConnected && (!activeSheet || activeSheet.contains(prior))) {
+          prior.focus({ preventScroll: true });
+        }
+      });
     };
   }, []);
   return (
@@ -320,7 +393,11 @@ export function Sheet({
       ref={ref}
       className="sheet"
       aria-label={title}
-      onCancel={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -83,23 +84,31 @@ export function Provider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(() => {
     try {
       const s = JSON.parse(localStorage.getItem(storage) || "null");
-      if (s?.version === 1 && s.users?.length) return s;
+      if (s?.version === 1 && s.users?.length) {
+        s.users = s.users.filter((u: State["users"][number]) => u.role !== "news");
+        if (!s.users.some((u: State["users"][number]) => u.id === s.user)) s.user = s.users[0]?.id || "a";
+        if (s.users.length) return s;
+      }
     } catch {}
     return seed();
   });
   const [route, setRoute] = useState<Route>(readRoute),
     [notice, setNotice] = useState("");
   useEffect(() => {
-    const fn = () => {
-      setRoute(readRoute());
-      window.scrollTo(0, 0);
-      requestAnimationFrame(() =>
-        document.getElementById("page-title")?.focus(),
-      );
-    };
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const fn = () => setRoute(readRoute());
     window.addEventListener("hashchange", fn);
-    return () => window.removeEventListener("hashchange", fn);
+    return () => {
+      window.removeEventListener("hashchange", fn);
+      history.scrollRestoration = previous;
+    };
   }, []);
+  useLayoutEffect(() => {
+    // Run after the destination DOM commits; focus must not undo the scroll reset.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.getElementById("page-title")?.focus({ preventScroll: true });
+  }, [route]);
   useEffect(() => {
     try {
       localStorage.setItem(storage, JSON.stringify(state));
@@ -124,7 +133,6 @@ export function Provider({ children }: { children: ReactNode }) {
     const hash = "/" + screen + (q.size ? "?" + q.toString() : "");
     if (location.hash === "#" + hash) {
       setRoute({ screen, id, mode });
-      window.scrollTo(0, 0);
     } else location.hash = hash;
   };
   const update = (fn: (draft: State) => void, message?: string) => {

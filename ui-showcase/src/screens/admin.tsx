@@ -23,6 +23,7 @@ import {
   refundRemaining,
   approveRefund,
   type News,
+  activeTicket,
 } from "../model";
 import {
   Button,
@@ -39,12 +40,26 @@ import {
   Sheet,
   TextLink,
   Denied,
+  Panel,
 } from "../ui";
 import { RefundProcessing } from "./merchant";
 function Dashboard() {
   const { state, user, go, update } = useApp();
   const [view, setView] = useState(""),
-    [entity, setEntity] = useState("");
+    [entity, setEntity] = useState(""),
+    [reference, setReference] = useState(""),
+    [lookup, setLookup] = useState(""),
+    [reason, setReason] = useState(""),
+    [page, setPage] = useState(0),
+    [userQuery, setUserQuery] = useState("");
+  const pageSize = 10;
+  const query = userQuery.trim().toLowerCase();
+  const matchingUsers = query ? state.users.filter(u => [u.id, u.name, u.email].some(v => v.toLowerCase().includes(query))) : [];
+  const exceptions = state.transactions.filter(t => ["pending", "paid", "reversing", "failed"].includes(t.status));
+  const queueCases = !state.merchantActive && !state.users.some(u => ["owner", "staff"].includes(u.role) && u.status === "active") ? state.tickets.filter(activeTicket) : [];
+  const found = lookup ? state.transactions.find(t => t.id.toLowerCase() === lookup.toLowerCase()) : undefined;
+  const transactionKinds = { payment: "ชำระเงิน", topup: "เติมเงิน", repayment: "ชำระคืนค่าใช้จ่ายกลุ่ม" };
+  const open = (v: string) => { setView(v); setPage(0); setEntity(""); setReference(""); setLookup(""); setReason(""); setUserQuery(""); };
   const pending = state.applications.filter(
     (a) => a.status === "pending",
   ).length;
@@ -54,13 +69,12 @@ function Dashboard() {
   return (
     <>
       <div>
-        <p className="eyebrow">พื้นที่ผู้ดูแลระบบ</p>
         <h1>ภาพรวมงานดูแล</h1>
         <p className="muted">
           ข้อมูลปัจจุบัน ณ {date(NOW)} {time(NOW)} น.
         </p>
       </div>
-      <div className="two-col">
+      <div className="two-col admin-worklist">
         <div className="metric">
           <small>คำขอร้านค้ารอพิจารณา</small>
           <strong>{pending}</strong>
@@ -70,7 +84,7 @@ function Dashboard() {
           <strong>{disputes}</strong>
         </div>
       </div>
-      <Section title="งานที่ได้รับอนุญาต">
+      <Section title="งานที่ต้องพิจารณา">
         <div className="list">
           <Row
             icon={<ClipboardList />}
@@ -84,11 +98,15 @@ function Dashboard() {
             detail="คืนเงิน / ค่าใช้จ่ายกลุ่ม"
             onClick={() => go("D05")}
           />
+          <Row icon={<ReceiptText />} title="ตรวจสอบธุรกรรมผิดปกติ" detail={`${exceptions.length} รายการที่ตรวจสอบได้`} onClick={() => open("transactions")} />
+          <Row icon={<Ticket />} title="คิวกรณีพิเศษ" detail={`${queueCases.length} รายการที่เข้าเงื่อนไขช่วยเหลือ`} onClick={() => open("queues")} />
+        </div>
+      </Section>
+      <Section title="จัดการระบบ">
+        <div className="list">
           {[
             ["users", "บัญชีผู้ใช้งาน", Users],
             ["merchants", "สถานะร้านค้า", Store],
-            ["transactions", "ติดตามธุรกรรม", ReceiptText],
-            ["queues", "ติดตามคิว", Ticket],
             ["audit", "ประวัติการดูแลระบบ", ShieldCheck],
           ].map(([id, title, Icon]) => {
             const I = Icon as typeof Users;
@@ -97,7 +115,7 @@ function Dashboard() {
                 key={id as string}
                 icon={<I />}
                 title={title as string}
-                onClick={() => setView(id as string)}
+                onClick={() => open(id as string)}
               />
             );
           })}
@@ -112,9 +130,9 @@ function Dashboard() {
             {
               users: "บัญชีผู้ใช้งาน",
               merchants: "สถานะร้านค้า",
-              transactions: "ติดตามธุรกรรม",
+              transactions: "ตรวจสอบธุรกรรมผิดปกติ",
               content: "ตรวจสอบเนื้อหา",
-              queues: "ติดตามคิว",
+              queues: "คิวกรณีพิเศษ",
               audit: "ประวัติการดูแลระบบ",
             }[view] || ""
           }
@@ -125,17 +143,19 @@ function Dashboard() {
         >
           {view === "users" && (
             <>
-              <div className="list">
-                {state.users.map((u) => (
+              <Field label="ค้นหาบัญชีด้วยชื่อ รหัส หรืออีเมล"><input type="search" value={userQuery} onChange={e => { setUserQuery(e.target.value); setEntity(""); setPage(0); }} /></Field>
+              {!query ? <p className="muted">ระบุข้อมูลเพื่อค้นหาเฉพาะบัญชีที่ต้องจัดการ</p> : matchingUsers.length === 0 ? <Empty title="ไม่พบบัญชี" /> : <div className="list">
+                {matchingUsers.slice(page * pageSize, (page + 1) * pageSize).map((u) => (
                   <Row
                     key={u.id}
                     title={u.name}
-                    detail={u.email}
+                    detail={"รหัสบัญชี " + u.id}
                     end={<Badge status={u.status} />}
                     onClick={() => setEntity(u.id)}
                   />
                 ))}
-              </div>
+              </div>}
+              {matchingUsers.length > pageSize && <div className="admin-pager"><Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button><small>หน้า {page + 1} / {Math.ceil(matchingUsers.length / pageSize)}</small><Button variant="secondary" disabled={(page + 1) * pageSize >= matchingUsers.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button></div>}
               {entity && (
                 <Form
                   key={entity}
@@ -187,39 +207,62 @@ function Dashboard() {
             </Form>
           )}
           {view === "transactions" && (
-            <div className="list">
-              {state.transactions.map((t) => (
-                <Row
-                  key={t.id}
-                  title={t.id}
-                  detail={money(t.amount) + " · " + t.kind}
-                  end={<Badge status={t.status} />}
-                />
-              ))}
-            </div>
+            <>
+              <Info>แสดงเฉพาะรายการที่ผลไม่สำเร็จหรือยังไม่สิ้นสุด ไม่เปิดยอดกระเป๋า ข้อมูลบัตร หรือประวัติส่วนบุคคลทั้งหมด</Info>
+              {exceptions.length ? (
+                <>
+                  <div className="list">{exceptions.slice(page * pageSize, (page + 1) * pageSize).map(t => (
+                    <Row key={t.id} title={t.id} detail={transactionKinds[t.kind]} end={<Badge status={t.status} />} onClick={() => { setReference(t.id); setLookup(""); }} />
+                  ))}</div>
+                  <div className="admin-pager">
+                    <Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button>
+                    <small>หน้า {page + 1} / {Math.ceil(exceptions.length / pageSize)}</small>
+                    <Button variant="secondary" disabled={(page + 1) * pageSize >= exceptions.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button>
+                  </div>
+                </>
+              ) : <Empty title="ไม่มีรายการผิดปกติ" />}
+              <Section title="ค้นหาธุรกรรมตามหมายเลขอ้างอิง">
+                <Form onSubmit={() => {
+                  if (!reference.trim() || !reason.trim()) return;
+                  if (update(s => { s.audit.unshift("ตรวจสอบ reference " + reference.trim() + " · เหตุผล: " + reason.trim()); })) setLookup(reference.trim());
+                }}>
+                  <Field label="หมายเลขอ้างอิง"><input required value={reference} onChange={e => { setReference(e.target.value); setLookup(""); }} /></Field>
+                  <Field label="เหตุผลการตรวจสอบ"><textarea required value={reason} onChange={e => { setReason(e.target.value); setLookup(""); }} /></Field>
+                  <Button type="submit">ตรวจสอบรายการ</Button>
+                </Form>
+                {lookup && (found ? <Panel><Details rows={[["หมายเลขอ้างอิง", found.id], ["ประเภท", transactionKinds[found.kind]], ["จำนวนเงิน", money(found.amount)], ["สถานะ", <Badge status={found.status} />], ["เวลารายการ", date(found.at) + " " + time(found.at)]]} /></Panel> : <Empty title="ไม่พบหมายเลขอ้างอิงนี้" />)}
+                <p className="muted">ต้นแบบบันทึกเหตุผลในประวัติจำลองเท่านั้น ไม่สามารถกำหนดผลธุรกรรมหรือแก้ยอดเงินได้</p>
+              </Section>
+            </>
           )}
           {view === "queues" && (
             <>
-              <Info>ข้อมูลสำหรับติดตามเท่านั้น การให้บริการคิวดำเนินการโดยร้านค้า</Info>
-              {state.tickets.map((t) => (
-                <Row
-                  key={t.id}
-                  title={`Siam Café · คิว ${String(t.number).padStart(3, "0")}`}
-                  detail={time(t.at) + " น."}
-                  end={<Badge status={t.status} />}
-                />
-              ))}
+              <Info>ร้านค้ารับผิดชอบคิวปกติ ผู้ดูแลเข้าถึงเฉพาะคิวเดิมของร้านที่ถูกระงับและไม่มีเจ้าของหรือพนักงานที่ใช้งานได้ในข้อมูลจำลอง</Info>
+              {queueCases.length ? (
+                <>
+                  <div className="list">{queueCases.slice(page * pageSize, (page + 1) * pageSize).map(t => <Row key={t.id} title={t.merchant + " · คิว " + String(t.number).padStart(3, "0")} end={<Badge status={t.status} />} />)}</div>
+                  <div className="admin-pager">
+                    <Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button>
+                    <small>หน้า {page + 1} / {Math.ceil(queueCases.length / pageSize)}</small>
+                    <Button variant="secondary" disabled={(page + 1) * pageSize >= queueCases.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button>
+                  </div>
+                  <p className="muted">การยกเลิกคิวกรณีพิเศษพร้อมประวัติสถานะและการตรวจสิทธิ์จริงเป็นงาน Backend ตาม FR-04-30</p>
+                </>
+              ) : <Empty title="ไม่มีคิวที่ต้องช่วยเหลือ" />}
             </>
           )}
           {view === "audit" &&
             (state.audit.length ? (
-              state.audit.map((a, i) => (
+              <>
+              {state.audit.slice(page * pageSize, (page + 1) * pageSize).map((a, i) => (
                 <Row
                   key={i}
                   title={a}
-                  detail={date(NOW) + " · ผู้ดูแลระบบจำลอง"}
+                  detail={date(NOW) + " · ประวัติจำลอง"}
                 />
-              ))
+              ))}
+              {state.audit.length > pageSize && <div className="admin-pager"><Button variant="secondary" disabled={page === 0} onClick={() => setPage(p => p - 1)}>ก่อนหน้า</Button><small>หน้า {page + 1} / {Math.ceil(state.audit.length / pageSize)}</small><Button variant="secondary" disabled={(page + 1) * pageSize >= state.audit.length} onClick={() => setPage(p => p + 1)}>ถัดไป</Button></div>}
+              </>
             ) : (
               <Empty title="ยังไม่มีการดำเนินการของ Admin" />
             ))}
@@ -351,7 +394,6 @@ function Disputes() {
   const e = state.expenses.find((e) => e.id === id && e.dispute);
   return (
     <>
-      <h1>พิจารณาข้อพิพาท</h1>
       <Tabs
         current={tab}
         onChange={(v) => {
@@ -391,6 +433,11 @@ function Disputes() {
         ) : (
           <>
             <TextLink onClick={() => setId("")}>รายการข้อพิพาท</TextLink>
+            <Panel className="review-summary">
+              <p className="muted">ยอดที่ขอคืน</p>
+              <p className="result-amount">{money(r.amount)}</p>
+              <Badge status={r.status} />
+            </Panel>
             <Details
               rows={[
                 ["คำขอ", r.id],
@@ -402,7 +449,6 @@ function Disputes() {
                 ["หลักฐาน", r.evidence || "ไม่ได้แนบ"],
               ]}
             />
-            <Badge status={r.status} />
             <RefundProcessing refund={r} />
             {["exception", "rejected"].includes(r.status) && (
               <div className="button-row">
@@ -628,42 +674,43 @@ function Executive() {
           ? "1–3 ธันวาคม 2569"
           : "ตั้งแต่เริ่มชุดข้อมูลถึง 3 ธันวาคม 2569"}
       </p>
+      <Info>
+        ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน รวมค่าที่ใช้อนุมานย้อนกลับ ไม่แสดง 0
+        แทนข้อมูลที่ถูกปกปิด และไม่มีรายละเอียดรายบุคคล ร้านค้า หรือกลุ่ม
+      </Info>
       <Section title="ผลรวมตามช่วงเวลา">
+        <p className="muted">เครื่องหมาย — หมายถึงข้อมูลไม่เพียงพอหรือไม่มีตัวชี้วัดในชุดข้อมูลจำลอง ไม่ใช่ยอดศูนย์</p>
         <div className="two-col">
           <div className="metric">
             <small>ยอดชำระสำเร็จ</small>
             <strong className={!enough ? "small-value" : ""}>
               {enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0))
-                : "ข้อมูลไม่เพียงพอ"}
+                : <span className="metric-unavailable">—</span>}
             </strong>
           </div>
           <div className="metric">
             <small>คืนเงินสำเร็จ</small>
             <strong className={!enough ? "small-value" : ""}>
-              {enough ? money(refund) : "ข้อมูลไม่เพียงพอ"}
+              {enough ? money(refund) : <span className="metric-unavailable">—</span>}
             </strong>
           </div>
         </div>
         <Details
           rows={[
-            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : "ข้อมูลไม่เพียงพอ"],
-            ["จำนวนรายการชำระ", enough ? tx.length.toString() : "ข้อมูลไม่เพียงพอ"],
+            ["ผู้ใช้ที่มีธุรกรรม", enough ? people.toString() : <span className="metric-unavailable">—</span>],
+            ["จำนวนรายการชำระ", enough ? tx.length.toString() : <span className="metric-unavailable">—</span>],
             [
               "ยอดสุทธิ",
               enough
                 ? money(tx.reduce((n, t) => n + t.amount, 0) - refund)
-                : "ข้อมูลไม่เพียงพอ",
+                : <span className="metric-unavailable">—</span>,
             ],
-            ["ค่าใช้จ่ายกลุ่ม", "ข้อมูลไม่เพียงพอ"],
-            ["การใช้บริการคิว", "ข้อมูลไม่เพียงพอ"],
+            ["ค่าใช้จ่ายกลุ่ม", <span className="metric-unavailable">—</span>],
+            ["การใช้บริการคิว", <span className="metric-unavailable">—</span>],
           ]}
         />
       </Section>
-      <Info>
-        ปกปิดตัวชี้วัดที่เกี่ยวกับบุคคลเมื่อมีน้อยกว่า 5 คน รวมค่าที่ใช้อนุมานย้อนกลับ ไม่แสดง 0
-        แทนข้อมูลที่ถูกปกปิด และไม่มีรายละเอียดรายบุคคล ร้านค้า หรือกลุ่ม
-      </Info>
       <Section title="สถานะปัจจุบัน">
         <p className="muted">แยกจากตัวชี้วัดตามช่วงเวลา · {date(NOW)}</p>
         <Details

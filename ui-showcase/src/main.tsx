@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { useLayoutEffect } from "react";
 import {
   ArrowLeft,
   Bell,
@@ -74,6 +75,21 @@ function App() {
       ].includes(id)) &&
       (!user.verified || !user.emailVerified));
   const unread = state.notices.some((n) => n.user === user.id && !n.read && n.screen !== "T02" && n.screen !== "N02");
+  // Reserve the actual chrome height, including wrapped labels and safe areas.
+  useLayoutEffect(() => {
+    const rootStyle = document.documentElement.style;
+    const header = document.querySelector<HTMLElement>(".topbar");
+    const nav = document.querySelector<HTMLElement>(".nav");
+    const measure = () => {
+      rootStyle.setProperty("--header-height", `${header?.offsetHeight || 56}px`);
+      rootStyle.setProperty("--nav-height", `${nav?.offsetHeight || 0}px`);
+    };
+    const observer = new ResizeObserver(measure);
+    if (header) observer.observe(header, { box: "border-box" });
+    if (nav) observer.observe(nav, { box: "border-box" });
+    measure();
+    return () => observer.disconnect();
+  }, [denied, memberNavigation, merchantNavigation]);
   let content = denied ? (
     <Denied />
   ) : id === "H01" ? (
@@ -94,7 +110,16 @@ function App() {
     <AdminScreens />
   );
   return (
-    <div className={`app ${!denied && (memberNavigation || merchantNavigation) ? "with-nav" : ""}`}>
+    <div
+      className={`app ${!denied && (memberNavigation || merchantNavigation) ? "with-nav" : ""}`}
+      onClickCapture={(event) => {
+        // Safari does not focus clicked buttons by default. Record the real opener
+        // through focus before its handler mounts a dialog, including nested sheets.
+        if (event.target instanceof Element) {
+          event.target.closest("button")?.focus({ preventScroll: true });
+        }
+      }}
+    >
       <a
         href="#main-content"
         className="skip"
@@ -106,7 +131,7 @@ function App() {
         ข้ามไปเนื้อหา
       </a>
       <header className="topbar">
-        {!root && id !== "A01" && (
+        {!root && !merchantRoot && id !== "A01" && id !== "W05" && (
           <span className="back">
             <IconButton label="ย้อนกลับ" onClick={back}>
               <ArrowLeft size={24} />
@@ -136,8 +161,7 @@ function App() {
             </IconButton>
           </div>
         ) : (
-          id !== "A01" &&
-          id !== "A04" && (
+          !["A01", "A02", "A04", "W04", "W05", "W09", "G06"].includes(id) && (
             <IconButton label="บัญชีของฉัน" onClick={() => go("A04")}>
               <CircleUserRound size={24} />
             </IconButton>
