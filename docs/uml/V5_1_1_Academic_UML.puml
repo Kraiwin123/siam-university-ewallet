@@ -7,8 +7,65 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
-title Use Case 00: ภาพรวม V5.1.1
+skinparam packageStyle rectangle
+left to right direction
+title Use Case 00: ภาพรวมระดับระบบ V5.1.1
+actor "เจ้าของบัญชี" as AccountUser
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "บัญชีผู้สมัครร้านค้า" as Applicant
+actor "Payment Service Simulator" as Sim
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "ผู้บริหาร" as Executive
+rectangle "Siam University E-Wallet" {
+  usecase "01 บัญชีและสิทธิ์" as U1
+  usecase "02 Wallet และชำระเงิน" as U2
+  usecase "03 ร้านค้าและโปรโมชัน" as U3
+  usecase "04 ระบบคิว" as U4
+  usecase "05 ค่าใช้จ่ายกลุ่ม" as U5
+  usecase "06 ดำเนินงานร้านค้า" as U6
+  usecase "07 ผู้ดูแลและผู้บริหาร" as U7
+}
+AccountUser -right- U1
+Applicant -right- U1
+Member -right- U2
+Member -right- U3
+Member -right- U4
+Member -right- U5
+Sim -right- U2
+Sim -right- U5
+U1 -right- Owner
+U1 -right- Admin
+U2 -right- Owner
+U2 -right- Staff
+U2 -right- Admin
+U3 -right- Owner
+U3 -right- Staff
+U3 -right- Admin
+U4 -right- Owner
+U4 -right- Staff
+U4 -right- Admin
+U5 -right- Admin
+U6 -right- Owner
+U6 -right- Staff
+U7 -right- Admin
+U7 -right- Executive
+legend bottom
+  ภาพระดับภาพรวม: เส้นแสดงการเกี่ยวข้องกับอย่างน้อยหนึ่งกิจกรรม
+  ไม่ได้ให้สิทธิ์ทุกกิจกรรมในระบบนั้น
+  ดู UC-01 ถึง UC-07 และ UC-00-detail สำหรับรายละเอียด
+endlegend
+@enduml
+
+@startuml UC-00-detail
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam maxMessageSize 200
+title Use Case 00: ภาพรวมละเอียด V5.1.1 (ภาคผนวก)
 left to right direction
 actor "เจ้าของบัญชี" as AccountUser
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -111,7 +168,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 01: บัญชีและสิทธิ์
 left to right direction
 actor "เจ้าของบัญชี" as AccountUser
@@ -141,7 +198,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 02: Wallet และชำระเงิน
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -188,7 +245,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 03: ร้านค้าและโปรโมชัน
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -214,7 +271,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 04: ระบบคิว
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -242,7 +299,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 05: ค่าใช้จ่ายกลุ่ม
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -271,7 +328,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 06: ร้านค้า
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -312,7 +369,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Use Case 07: ผู้ดูแลและผู้บริหาร
 left to right direction
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -363,7 +420,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 01: สมัครและอนุมัติร้าน
 hide footbox
 autonumber
@@ -426,7 +483,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 02: เติมเงินด้วย QR
 hide footbox
 autonumber
@@ -499,7 +556,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 03: ร้านออก QR และสมาชิกชำระ
 hide footbox
 autonumber
@@ -602,7 +659,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 04: รับคิว เริ่มบริการ No Show และยกเลิก
 hide footbox
 autonumber
@@ -725,7 +782,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 05: แบ่งค่าใช้จ่ายและชำระคืน
 hide footbox
 autonumber
@@ -811,7 +868,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 06A: ขอคืนเงินและพิจารณาข้อพิพาท
 hide footbox
 autonumber
@@ -918,7 +975,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 06B: ดำเนินการคืนเงินและตรวจผล
 hide footbox
 autonumber
@@ -976,7 +1033,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 07: Admin ตรวจกรณีผิดปกติและคิวพิเศษ
 hide footbox
 autonumber
@@ -1046,7 +1103,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 08: ตรวจและระงับโปรโมชัน
 hide footbox
 autonumber
@@ -1118,7 +1175,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
-skinparam maxMessageSize 45
+skinparam maxMessageSize 200
 title Sequence 09: ข้อพิพาทกลุ่มและ Debt Waiver
 hide footbox
 autonumber
