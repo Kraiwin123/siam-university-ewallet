@@ -5,7 +5,7 @@
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 00: ภาพรวม V5.1.1
@@ -109,7 +109,7 @@ Sim -- RefundDispute
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 01: บัญชีและสิทธิ์
@@ -139,7 +139,7 @@ StaffAccess ..> Audit : <<include>>
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 02: Wallet และชำระเงิน
@@ -186,7 +186,7 @@ Sim -- RefundDispute
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 03: ร้านค้าและโปรโมชัน
@@ -212,7 +212,7 @@ Moderate ..> Audit : <<include>>
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 04: ระบบคิว
@@ -240,7 +240,7 @@ SpecialQueue ..> Audit : <<include>>
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 05: ค่าใช้จ่ายกลุ่ม
@@ -269,7 +269,7 @@ Sim -- Repay
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 06: ร้านค้า
@@ -310,7 +310,7 @@ Sim -- ReviewRefund
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Use Case 07: ผู้ดูแลและผู้บริหาร
@@ -361,7 +361,7 @@ Sim -- RefundDispute
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 01: สมัครและอนุมัติร้าน
@@ -424,7 +424,7 @@ end
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 02: เติมเงินด้วย QR
@@ -497,7 +497,7 @@ end
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 03: ร้านออก QR และสมาชิกชำระ
@@ -600,7 +600,7 @@ note over U,DB: completed เป็นผลการเงิน ไม่ใ�
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 04: รับคิว เริ่มบริการ No Show และยกเลิก
@@ -723,7 +723,7 @@ note over S,DB: ทุก transition ตรวจสิทธิ์และส�
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 05: แบ่งค่าใช้จ่ายและชำระคืน
@@ -809,7 +809,7 @@ note over S,DB: completed เมื่อ share ทั้งหมดสิ้�
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 06A: ขอคืนเงินและพิจารณาข้อพิพาท
@@ -916,7 +916,7 @@ note over S,DB: การอนุมัติไม่ใช่การคื�
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 06B: ดำเนินการคืนเงินและตรวจผล
@@ -974,7 +974,7 @@ note over S,DB: terminate ตาม SR-08 เมื่อไม่มี attempt
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 07: Admin ตรวจกรณีผิดปกติและคิวพิเศษ
@@ -1044,7 +1044,7 @@ note over A,DB: ไม่แก้ยอดหรือกำหนดผลธ�
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 08: ตรวจและระงับโปรโมชัน
@@ -1116,7 +1116,7 @@ end
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
-skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam maxMessageSize 45
 title Sequence 09: ข้อพิพาทกลุ่มและ Debt Waiver
