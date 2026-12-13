@@ -50,6 +50,7 @@ Functional Design คือเอกสารระบุความสาม�
 | --- | --- |
 | [Screen Inventory และ User Flow](docs/handoff/V5_1_1_Screen_Inventory.md) | รายชื่อ 34 หน้าจอ Screen ID บทบาท และเส้นทางการใช้งานหลัก |
 | [Use Case และ Sequence](docs/handoff/V5_1_1_Use_Case_and_Sequence.md) | Use Case ภาพรวมและ Sequence 9 กระบวนการตามข้อกำหนดล่าสุด (source ผ่านการตรวจโครงสร้าง; ยังไม่ตรวจภาพ render) |
+| [ชุด UML สำหรับรูปเล่ม](docs/uml/README.md) | PlantUML 18 ภาพ (Use Case 8 / Sequence 10); ตรวจภาพจริงและ rubric ก่อนส่ง |
 | [ภาพหน้าจอ V5.1.1](https://github.com/Kraiwin123/siam-university-ewallet/actions/runs/49091379584) | Artifact ภาพ individual, full-page และ review boards; มีอายุจัดเก็บตาม GitHub Actions |
 | [UX Review Worksheet](docs/handoff/V5_1_1_UX_Review_Worksheet.md) | แบบบันทึกผลตรวจหน้าจอและสถานการณ์ใช้งาน |
 | [Layout QA Report](docs/verification/V5_1_Layout_QA.md) | ผลตรวจ Layout, popup, scroll, accessibility และ QR บน Chromium/WebKit พร้อมข้อจำกัด |
