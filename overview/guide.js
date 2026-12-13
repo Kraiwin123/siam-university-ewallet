@@ -43,7 +43,7 @@ document.querySelector('#system-list').innerHTML = systems.map(system => `
         <p class="system-actors"><strong>ผู้เกี่ยวข้อง</strong> ${system.actors}</p>
         <dl class="system-comparison">
           <div><dt>ตาม System Design</dt><dd>${system.design}</dd></div>
-          <div><dt>ทดลองได้ใน Prototype V2</dt><dd>${system.demo}</dd></div>
+          <div><dt>ทดลองได้ใน V5.1.1</dt><dd>${system.demo}</dd></div>
         </dl>
         <p class="related-label">เชื่อมกับระบบ</p>
         <div class="system-refs">${systemLinks(system.connects)}</div>
@@ -57,7 +57,7 @@ document.querySelector('#system-list').innerHTML = systems.map(system => `
         <a href="./assets/screens/${system.id}.webp" target="_blank" rel="noopener" aria-label="เปิดภาพเต็ม: ${system.shot}">
           <img src="./assets/screens/${system.id}.webp" width="615" height="990" loading="lazy" alt="${system.shot}">
         </a>
-        <figcaption>${system.shot}</figcaption>
+        <figcaption>ภาพอ้างอิงจาก V2 เดิม · ${system.shot} · ดู UI ล่าสุดจากลิงก์เปิดต้นแบบ</figcaption>
       </figure>
     </div>
   </details>`).join('')
