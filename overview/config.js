@@ -1,2 +1,2 @@
-// Set this once when the team has an approved URL for the separate demo.
-export const prototypeUrl = './prototype/'
+// Current approved interactive mock UI; archived V2 remains separate.
+export const prototypeUrl = 'https://siam-ewallet-ui.kraiwin2000.workers.dev/'

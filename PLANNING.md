@@ -1,8 +1,8 @@
 # Project Planning | Siam University E-Wallet
 
-อัปเดตฐานสถานะ: 27 พฤศจิกายน 2569 · แผนงานกลางสำหรับสมาชิกกลุ่ม
+อัปเดตฐานสถานะ: 13 ธันวาคม 2569 · แผนงานกลางสำหรับสมาชิกกลุ่ม
 
-เริ่มจาก [README](README.md), [Overview Website](https://siam-ewallet.pages.dev/) และ [App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) แล้วเลือกเฉพาะงานที่ได้รับมอบหมาย ไม่ต้องอ่านทุกไฟล์ก่อนเริ่ม
+เริ่มจาก [README](README.md), [คู่มือรับงาน UX/UI](docs/handoff/UX_START_HERE.md) และ [Interactive UI V5.1.1](https://siam-ewallet-ui.kraiwin2000.workers.dev/) แล้วเลือกเฉพาะงานที่ได้รับมอบหมาย ไม่ต้องอ่านทุกไฟล์ก่อนเริ่ม
 
 ## วิธีใช้แผนงาน
 
@@ -21,6 +21,8 @@
 - [x] A05 — Clickable Prototype V2 และ Overview Website สำหรับสาธิต/ส่งต่อ ([Prototype](prototype/README.md), [Overview](overview/README.md))
 - [x] A06 — Deploy เว็บทั้งสองผ่าน Cloudflare Pages; หัวหน้าทีมรายงานว่าทดสอบเปิด Overview และ Prototype ผ่าน Incognito สำเร็จ ([Overview](https://siam-ewallet.pages.dev/), [Demo](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html)); ไม่ใช่ผลทดสอบทุก scenario
 - [x] A07 — มีรายงานบทที่ 1–2 ฉบับเดิมสำหรับใช้ต่อ ([บทที่ 1](docs/reports/01-introduction.md), [บทที่ 2](docs/reports/02-current-system-analysis.md)); ยังต้องตรวจเกณฑ์ล่าสุด
+
+- [x] A08 — V5.1.1: PR #7 merged c9b1aaf, CI ผ่าน, หัวหน้าทีมยืนยัน deploy Workers; ZIP เทียบ CI assets ตรงกัน ([หลักฐาน](docs/verification/V5_1_1_Academic_Consistency.md)); ไม่รับรอง physical iOS หรือ rubric
 
 ## 2. งานเปิดและลำดับการทำงาน
 
@@ -63,18 +65,18 @@
 
 | ID | งาน / สิ่งที่ต้องส่ง | ต้องทำก่อน / แหล่งอ้างอิง | ผู้รับผิดชอบ | ผู้ตรวจรับ | กำหนดส่ง | สถานะ / หลักฐาน |
 | --- | --- | --- | --- | --- | --- | --- |
-| H01 | คู่มือทีมและแผนงานพร้อมลิงก์ | A04–A06 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | In review |
+| H01 | คู่มือทีมและแผนงานพร้อมลิงก์ | A04–A06 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | In review — [คู่มือรับงาน UX/UI](docs/handoff/UX_START_HERE.md) และ [worksheet](docs/handoff/V5_1_1_UX_Review_Worksheet.md) พร้อมส่งต่อ; รอหัวหน้าทีมตรวจรับ |
 | H02 | rubric, รายชื่อผู้รับผิดชอบ, กำหนดส่ง | H01 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | Ready |
-| H03 | ผลตรวจ ERD และรายการข้อสังเกต | [ERD](docs/erd/), [Dictionary](docs/data-dictionary/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready |
-| H04 | ผลตรวจข้อมูลเผยแพร่และลิงก์ | A06, Overview | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | Ready |
+| H03 | ผลตรวจ ERD และรายการข้อสังเกต | [ERD](docs/erd/), [Dictionary](docs/data-dictionary/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [ตรวจโครงสร้าง ERD](docs/verification/V5_1_1_Academic_Consistency.md); ตรวจชื่อ node/edge, PK/FK type, nullable และ integrated cardinality แล้ว; ยังต้องตรวจภาพ/constraints |
+| H04 | ผลตรวจข้อมูลเผยแพร่และลิงก์ | A06, Overview | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | In review — Overview source ปรับ; public build/link review และ deploy ยังต้องตรวจรับ |
 | H05 | ทะเบียน findings พร้อม mapping / หลักฐาน | [Verification](docs/verification/Final_UX_Handoff_Readiness_Report.md), ทะเบียนเดิม | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | Blocked: ต้องมีทะเบียนต้นฉบับ |
-| UX01 | User Flow / Navigation | H02; [UX Handoff](docs/handoff/00_READ_ME_FIRST.md) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อมอบหมาย |
-| UX02 | Screen Inventory / Wireframe | UX01; Requirements/ERD | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
-| UX03 | UI และ states | UX02 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
-| UX04 | Final Interactive Prototype / ผลตรวจ FR/BR | UX03 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
-| R01 | รายงานฉบับส่งตาม rubric | H02; [Reports](docs/reports/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อยืนยัน rubric |
-| R02 | สไลด์ บทพูด และ demo flow | H02, R01; [Presentation](docs/presentation/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
-| QA01 | ผลตรวจและรายการแก้ไข | H03–H04, R01–R02, UX ที่อยู่ในขอบเขต | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
+| UX01 | User Flow / Navigation | H02; [UX Handoff](docs/handoff/00_READ_ME_FIRST.md) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [Flow](docs/handoff/V5_1_1_Screen_Inventory.md) |
+| UX02 | Screen Inventory / Wireframe | UX01; Requirements/ERD | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [Inventory 34](docs/handoff/V5_1_1_Screen_Inventory.md); wireframe ตาม rubric ยังต้องตรวจ |
+| UX03 | UI และ states | UX02 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — Design ผ่านแล้วโดยหัวหน้าทีม; [layout QA](docs/verification/V5_1_Layout_QA.md); ตรวจอุปกรณ์จริง |
+| UX04 | Final Interactive Prototype / ผลตรวจ FR/BR | UX03 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — PR #7 merged, deploy ZIP verified; [หลักฐาน](docs/verification/V5_1_1_Academic_Consistency.md); [แบบตรวจรับ UX](docs/handoff/V5_1_1_UX_Review_Worksheet.md); FR/BR mapping และ rubric ยังไม่ปิด |
+| R01 | รายงานฉบับส่งตาม rubric | H02; [Reports](docs/reports/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — บท 1–2 ปรับแล้ว; [บท 3](docs/reports/03-system-design-v5.1.1-draft.md), [บท 4](docs/reports/04-prototype-validation-v5.1.1-draft.md) ร่าง; รอ rubric |
+| R02 | สไลด์ บทพูด และ demo flow | H02, R01; [Presentation](docs/presentation/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [ร่างสไลด์/บทสาธิต](docs/presentation/V5_1_1_Demo_and_Slide_Draft.md); ยังไม่ได้ทำ deck/ซ้อมจริง |
+| QA01 | ผลตรวจและรายการแก้ไข | H03–H04, R01–R02, UX ที่อยู่ในขอบเขต | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | In review — [ความสอดคล้อง V5.1.1](docs/verification/V5_1_1_Academic_Consistency.md); final acceptance ยังไม่เสร็จ |
 | SUB01 | หลักฐานตรวจรับและส่งงาน | QA01, rubric | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | Ready เมื่อผ่านงานก่อนหน้า |
 | DB01 | SQL V2, constraints, seed, tests | อนุมัติ scope; H03 | รอยืนยัน | รอยืนยัน | รอกำหนด | On hold |
 | DB02 | ผลทดสอบ PostgreSQL | DB01 | รอยืนยัน | รอยืนยัน | รอกำหนด | On hold |
@@ -84,7 +86,7 @@
 ## 4. วิธีทำงานและเกณฑ์ตรวจรับ
 
 1. อ่าน README และแผนงานนี้ รับงานด้วย ID และยืนยันขอบเขต ผู้ตรวจรับ กำหนดส่ง และสิ่งที่ต้องส่งก่อนลงมือ
-2. อ่านข้อกำหนดล่าสุดเฉพาะระบบที่เกี่ยวข้อง รวม Shared Rules SR-01–21 และ P5-01–05 (Overview sections 14–18) ตาม [Source of Truth](docs/SOURCE_OF_TRUTH.md); ใช้ ERD/Dictionary เมื่อเกี่ยวกับข้อมูล
+2. อ่านข้อกำหนดล่าสุดเฉพาะระบบที่เกี่ยวข้อง รวม Shared Rules SR-01–21 และ P5-01–05 (Overview sections 14–19) ตาม [Source of Truth](docs/SOURCE_OF_TRUTH.md); ใช้ ERD/Dictionary เมื่อเกี่ยวกับข้อมูล
 3. ทำงานในไฟล์หรือ branch ที่ตกลงกับหัวหน้าทีม งาน GitHub ใช้ branch/PR ที่เกี่ยวข้อง ไม่เขียนทับงานคนอื่นหรือแก้ข้อกำหนดที่อนุมัติแล้วเอง
 4. ส่งงานพร้อม ID, ลิงก์ไฟล์หรือ PR, สิ่งที่เปลี่ยน, FR/BR ที่เกี่ยวข้อง (ถ้ามี), หลักฐานทดสอบ/ผลตรวจ และข้อจำกัดที่ยังค้าง ระบุสิ่งที่ไม่ได้ทดสอบด้วย
 5. ผู้รับผิดชอบเปลี่ยนเป็น In review; ผู้ตรวจรับตรวจผลงานตามสิ่งที่ต้องส่งและเกณฑ์อาจารย์ ยืนยัน Done และติ๊ก Checklist พร้อมหลักฐาน หรือคืนให้แก้ หากติดปัญหาให้ระบุ Blocked และสิ่งที่ต้องการจากหัวหน้าทีม
@@ -94,7 +96,7 @@
 ## 5. ขอบเขตและความเสี่ยงที่ต้องทราบ
 
 - Google Docs เป็นข้อกำหนดหลัก; GitHub เป็น snapshot ไม่ซิงก์อัตโนมัติ ส่วน archive เป็นประวัติ
-- Prototype V2 ใช้ข้อมูลจำลองและไม่ได้ครอบคลุมทุกกรณี (เช่น Debt Waiver); ไม่มีเงินจริง, backend, database หรือ production auth
+- Prototype V5.1.1 ใช้ข้อมูลจำลอง (34 หน้าจอหลัก; V2 เป็น archive) และไม่ได้ครอบคลุมทุกกรณี (เช่น Debt Waiver); ไม่มีเงินจริง, backend, database หรือ production auth
 - Logical Design Conditional Pass ไม่เท่ากับ physical SQL หรือ runtime ที่ผ่านแล้ว และยังไม่ยืนยัน findings ครบราย ID
 - Production URL เปิดสาธารณะโดยไม่ต้อง Login ตามผลทดสอบของหัวหน้าทีม แต่ Repository ยังเป็น Private; ต้องทบทวนสิ่งที่อยู่ใน static build ก่อนเผยแพร่ซ้ำ
 - ไม่กำหนดวันส่ง รายชื่อสมาชิก หรือขอบเขต implementation เพิ่มเองจนกว่าจะมีข้อมูลและการอนุมัติจริง

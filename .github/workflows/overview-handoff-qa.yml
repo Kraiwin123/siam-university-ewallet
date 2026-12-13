@@ -1,0 +1,88 @@
+name: Overview Handoff QA
+on:
+  push:
+    branches: [v5-1-1-academic-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  overview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix prototype
+      - run: npm ci --prefix ui-showcase
+      - run: npx playwright install --with-deps chromium
+        working-directory: ui-showcase
+      - run: npm --prefix overview run build
+      - name: Validate release content and screen inventory
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFile, readdir, access } from "node:fs/promises";
+          import { systems, roles } from "./overview/content.js";
+          import { prototypeUrl } from "./overview/config.js";
+          assert.equal(systems.length, 7);
+          assert.equal(roles.length, 5);
+          assert.equal(prototypeUrl, "https://siam-ewallet-ui.kraiwin2000.workers.dev/");
+          const app = await readFile("ui-showcase/src/app.tsx", "utf8");
+          const registry = app.slice(app.indexOf("export const screens"), app.indexOf("} as const;"));
+          const active = [...registry.matchAll(/^\s+([A-Z]\d\d):/gm)].map(m => m[1]).filter(id => !["W01", "T02", "N02"].includes(id)).sort();
+          const inv = await readFile("docs/handoff/V5_1_1_Screen_Inventory.md", "utf8");
+          const ids = [...inv.matchAll(/^\| ([A-Z]\d\d) \|/gm)].map(m => m[1]).sort();
+          assert.equal(active.length, 34);
+          assert.deepEqual(ids, active);
+          for (const n of ["home", ...systems.map(s => s.id)]) await access("overview/dist/assets/screens-current/" + n + ".png");
+          assert.equal((await readdir("overview/dist/assets/screens-current")).length, 8);
+          await access("overview/dist/siam-wallet-v2-preview.html");
+          const html = await readFile("overview/dist/index.html", "utf8");
+          assert.ok(html.includes("V5.1.1 (34 หน้าจอ)"));
+          const guide = await readFile("overview/dist/guide.js", "utf8");
+          assert.ok(guide.includes("screens-current/"));
+          assert.ok(!guide.includes("ทดลองได้ใน Prototype V2"));
+          console.log("34-screen registry, 7 systems, 5 active roles, 8 current captures, legacy link: PASS");
+          JS
+      - name: Browser smoke test
+        run: |
+          python3 -m http.server 4192 --bind 127.0.0.1 --directory overview/dist > /tmp/overview-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4192/ >/dev/null && break; sleep 1; done
+          cd ui-showcase
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { chromium, expect } from "@playwright/test";
+          const browser = await chromium.launch();
+          try {
+            for (const width of [390,1440]) {
+              const page = await browser.newPage({viewport:{width,height:844}});
+              const errors = [];
+              page.on("pageerror", e=>errors.push(e.message));
+              page.on("response", r=>{if(r.url().startsWith("http://127.0.0.1:4192/") && r.status()>=400) errors.push(r.url()+" "+r.status())});
+              await page.goto("http://127.0.0.1:4192/", {waitUntil:"networkidle"});
+              await expect(page.locator("#system-list > details")).toHaveCount(7);
+              await expect(page.locator("a[data-prototype]").first()).toHaveAttribute("href","https://siam-ewallet-ui.kraiwin2000.workers.dev/");
+              for(const detail of await page.locator("#system-list > details").all()){
+                await detail.locator("summary").click();
+                if(!(await detail.evaluate(e=>e.open))) await detail.locator("summary").click();
+                const img=detail.locator("img");
+                await img.scrollIntoViewIfNeeded();
+                await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth===390)).toBeTruthy();
+              }
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              assert.deepEqual(errors,[]);
+              await page.close();
+              console.log("Overview browser smoke PASS",width);
+            }
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siam-ewallet-overview-v5.1.1-dist
+          path: overview/dist/
+          if-no-files-found: error
+          retention-days: 14
