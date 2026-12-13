@@ -1,5 +1,5 @@
 # V5.1.1 — Screen Inventory / Navigation / User Flow
-สถานะ: In review (UX01–UX04); ฐานอ้างอิง main c9b1aaf / PR #7 (13 ธ.ค. 2569); ข้อมูลจำลองเท่านั้น
+สถานะ: In review (UX01–UX04); ขอบเขต V5.1.1 UI Freeze ตาม Section 19 (14 ธ.ค. 2569); ฐานอ้างอิง main c9b1aaf / PR #7 (13 ธ.ค. 2569); ข้อมูลจำลองเท่านั้น
 
 แหล่งหลัก: [Functional Design Section 19](../requirements/00-overview.md), [source route registry](../../ui-showcase/src/app.tsx), [access guard/navigation](../../ui-showcase/src/main.tsx), [QA](../verification/V5_1_Layout_QA.md). 34 primary screens; sheets/dialogs เป็นสถานะย่อย ไม่เพิ่มจำนวน primary screen. W01 → H01, T02 → T01, N02 → A04 เป็น legacy aliases ไม่ใช่หน้าที่ใช้งานเพิ่ม. ผู้สมัครเป็นสถานะบัญชีที่เข้าเงื่อนไข ไม่ใช่ System Role ใหม่.
 
@@ -43,11 +43,11 @@
 ## User Flow (จุดเชื่อมหลัก ไม่ใช่รายการ transition ทั้งหมด)
 - A01 → A02 → A03 → H01 เมื่อยืนยันสมาชิก; A04 → A06 → D03 (สลับบัญชี Admin) → A04/M01 เมื่ออนุมัติผู้สมัคร.
 - H01 → W02 → confirmation sheet → W05; เติม QR เริ่ม pending แสดง QR/reference เดิม → ตรวจผลเดิม → สำเร็จเพิ่มยอดครั้งเดียว / failed ไม่เพิ่มยอด. W05 → H01 หรือ W07 ตาม action.
-- M01 → M02 → confirmation → M03 (จากรายการขาย ยอดคงที่) หรือ M01 → M03 (ลูกค้ากรอกยอด); สมาชิก H01 → W03 → W04 → W05 → W06/W07; W07 → W09 → M06 หรือ D05 ตาม SR-08; ไม่คืนเงินจนผลสำเร็จ.
-- T01 → T03 → Q02 → Q03; Q01 ดูคิวเดิม; M04 เรียก/เริ่มบริการ/จบหรือยกเลิกตามกฎ; D01 เฉพาะคิวกรณีพิเศษ ไม่เฝ้าคิวทุกคน.
-- G01 → สร้างกลุ่ม/ตอบรับคำเชิญ (sheet) → G02 → G03 → G04 → G05 → G06 → W05; G05 ใช้ดูยอดและสถานะข้อพิพาท.
+- M01 → M02 → confirmation → M03 (จากรายการขาย ยอดคงที่) หรือ M01 → M03 (ลูกค้ากรอกยอด); สมาชิก H01 → W03 → W04 → W05 → W06/W07; W07 → W09 → M06 ภายใน 10 นาที หรือ D05 กรณีเกินเวลา/ข้อพิพาทจากร้านปฏิเสธตาม SR-08; เหตุไม่ได้รับสินค้าใช้เหตุผลและหลักฐานเดิม ไม่คืนเงินจนผลสำเร็จ. Payment/Sale completed เป็นผลการเงิน ไม่ใช่หลักฐานส่งมอบ.
+- T01 → T03 → Q02 → Q03; Q01 ดูคิวเดิม; รับคิวฟรี ไม่ใช่คำสั่งซื้อ; M04 เรียก/เริ่มเมื่อพบลูกค้า/จบเมื่อบริการจริง หรือ No Show หลังเรียกและไม่มา/ยกเลิกตามกฎ; ไม่หักเงินอัตโนมัติ ไม่ผูก Sale/Payment. D01 แสดงคิวกรณีพิเศษตาม FR-04-30; action ยกเลิกพร้อม history เป็นแบบระบบที่ยังไม่จำลอง.
+- G01 → สร้างกลุ่ม/ตอบรับคำเชิญ (sheet) → G02 → G03 → G04 → G05 → G06 → W05; G05 ใช้ดูยอดและสถานะข้อพิพาท; SR-14/15 คงกฎ consent/revoke และระงับเริ่มชำระใหม่เมื่อมีข้อพิพาท; ต้นแบบยังจำลองเงื่อนไขไม่ครบ.
 - D01 → D03/D05 หรือเปิด sheet ธุรกรรมผิดปกติ, คิวกรณีพิเศษ, บัญชี, สถานะร้าน, Audit; ค้นธุรกรรมด้วย reference + เหตุผล; บัญชีค้นก่อนแสดง; หน้า 10 รายการ. E01 แสดง aggregate และกฎซ่อนตัวชี้วัดเมื่อผู้เกี่ยวข้องน้อยกว่า 5 คน.
 - A05 เปิดรายการที่เกี่ยวข้องเมื่อสิทธิ์อนุญาต; A04 ใช้สลับบัญชีและ Reset Demo.
 
 ## ขอบเขตการตรวจรับ
-เมนูสมาชิก 4 รายการ H01/T01/Q01/G01; หน้า confirm/input ไม่ต้องมี nav ทุกหน้า. Header/nav ใช้ความสูงที่วัดได้และ safe-area; dialog ล็อก scroll และคืน focus. UI ปัจจุบันเป็น mock client state ไม่ใช่ proof ของ backend, authorization, ledger concurrency หรือ payment จริง. การตรวจรับ device จริง, wireframe ที่อาจารย์กำหนด และ mapping FR/BR รายข้อทั้งชุดยังต้องยืนยัน. ภาพที่อ้างอิงใน CI: [Screenshot run 49091379584](https://github.com/Kraiwin123/siam-university-ewallet/actions/runs/49091379584); ไม่ใช้ภาพ V2 เป็นภาพปัจจุบัน.
+เมนูสมาชิก 4 รายการ H01/T01/Q01/G01; หน้า confirm/input ไม่ต้องมี nav ทุกหน้า. Header/nav ใช้ความสูงที่วัดได้และ safe-area; dialog ล็อก scroll และคืน focus. UI ปัจจุบันเป็น mock client state ไม่ใช่ proof ของ backend, authorization, ledger concurrency หรือ payment จริง. [RTM](../verification/V5_1_1_FR_Traceability_Review.md) จับคู่ FR 233 ข้อแบบ static แล้ว ไม่ใช่ผลทดสอบ. ไม่เพิ่มหน้าจอเพื่อทำ design-only controls เช่น moderation เต็มรูปแบบ, permission editor, special queue cancellation หรือ revoke consent. การตรวจอุปกรณ์จริง, wireframe ตาม rubric และ BR/SR รายข้อที่ไม่อยู่ในขอบเขตตรวจครั้งนี้ยังไม่รับรอง. ภาพที่อ้างอิงใน CI: [Screenshot run 49091379584](https://github.com/Kraiwin123/siam-university-ewallet/actions/runs/49091379584); ไม่ใช้ภาพ V2 เป็นภาพปัจจุบัน.
