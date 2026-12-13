@@ -19,7 +19,12 @@ for name, body in blocks:
     puml = OUT / (name + ".puml")
     puml.write_text("@startuml\n" + body + "@enduml\n", encoding="utf-8")
     print(f"Checking {name}", flush=True)
-    subprocess.run(["plantuml", "-charset", "UTF-8", "-stdrpt:1", "-checkonly", str(puml)], check=True)
+    check = subprocess.run(["plantuml", "-charset", "UTF-8", "-checkonly", str(puml)])
+    if check.returncode:
+        print("PlantUML syntax diagnostic:", flush=True)
+        subprocess.run(["plantuml", "-charset", "UTF-8", "-syntax"], input=puml.read_bytes())
+        subprocess.run(["plantuml", "-charset", "UTF-8", "-stdrpt:1", "-tsvg", str(puml)])
+        raise RuntimeError(f"Syntax check failed for {name}")
     for fmt in ("svg", "png"):
         subprocess.run(["plantuml", "-charset", "UTF-8", "-t" + fmt, str(puml)], check=True)
     svg = OUT / (name + ".svg")
