@@ -1,11 +1,12 @@
 # Siam University E-Wallet · Project Overview
 
-คู่มือทีมและคลังเอกสารสำหรับอ่านคู่กับ Clickable App Prototype V2
+คู่มือทีมและคลังเอกสารสำหรับอ่านคู่กับ Interactive UI V5.1.1 (ภาพ V2 เก็บเป็นข้อมูลย้อนหลัง)
 
 ## เปิดเว็บไซต์ที่เผยแพร่แล้ว
 
 - [Project Overview Website](https://siam-ewallet.pages.dev/)
-- [App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html)
+- [Interactive UI V5.1.1](https://siam-ewallet-ui.kraiwin2000.workers.dev/)
+- [App Prototype V2 (ย้อนหลัง)](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html)
 
 ทั้งสอง URL เปิดผ่าน Cloudflare Pages โดยไม่ต้อง Login ตามผลทดสอบของหัวหน้าทีม 27 พฤศจิกายน 2569 สำหรับสมาชิกให้เริ่มจาก [README](../README.md) และ [Planning](../PLANNING.md) หากต้องการอ่านงานที่ได้รับมอบหมาย
 
@@ -24,10 +25,10 @@ npm --prefix overview run preview
 ## โครงสร้าง
 
 - `content.js` เก็บเนื้อหารายระบบ บทบาท ขั้นตอน และลิงก์เอกสารต้นฉบับ
-- `config.js` เป็นจุดตั้ง URL ของ App Prototype ปัจจุบันใช้เดโมที่ build จาก `../prototype/` และเปิดในแท็บแยกผ่าน Preview เดียวกัน
-- `assets/screens/` เก็บภาพจาก Prototype V2 ที่ commit `191629d` โดยใช้บัญชีจำลอง
+- `config.js` เป็นจุดตั้ง URL ของ App Prototype ชี้ไปยัง Workers V5.1.1 ที่หัวหน้าทีมยืนยัน deploy; build ยังเก็บ V2 เดิมสำหรับ compatibility
+- `assets/screens/` เก็บภาพอ้างอิงย้อนหลัง (มีป้ายกำกับ ไม่ใช่ V5.1.1) จาก Prototype V2 ที่ commit `191629d` โดยใช้บัญชีจำลอง
 - `dist/` เป็นผล build แบบ static ที่ย้ายไปวางใต้ subpath ได้ รวมเดโม ฟอนต์ Kanit และไฟล์อ้างอิงที่ใช้ในคู่มือ
 
 Production เปิดสาธารณะแล้ว ส่วน Google Docs, Drive และ GitHub ใช้สิทธิ์ของผู้เปิดแยกกัน ไฟล์ static build รวมเอกสารอ้างอิงบางส่วน จึงต้องตรวจเนื้อหาและสิทธิ์การเผยแพร่ก่อน deploy รอบถัดไป ห้ามเผยแพร่ข้อมูลจริงหรือข้อมูลลับ และห้าม deploy โดยไม่ได้รับอนุมัติ
 
-ลิงก์เว็บไซต์จริงด้านบนเป็นสถานะการเผยแพร่ ไม่ใช่การเปลี่ยนค่า config ของ local preview ในรอบนี้
+ลิงก์เว็บไซต์จริงด้านบนเป็นสถานะการเผยแพร่ source รอบนี้เปลี่ยน config ไปยัง V5.1.1 แล้ว แต่ Overview สาธารณะยังต้องผ่านการตรวจรับและ deploy แยก
