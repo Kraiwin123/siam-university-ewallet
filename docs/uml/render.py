@@ -13,7 +13,7 @@ OUT.mkdir(exist_ok=True)
 source = SOURCE.read_text(encoding="utf-8")
 blocks = re.findall(r"^@startuml ([A-Za-z0-9-]+)\n(.*?)^@enduml\s*$", source, re.M | re.S)
 names = [name for name, _ in blocks]
-assert len(names) == len(set(names)) == 18, names
+assert len(names) == len(set(names)) == 19, names
 # Check all names and render individually so missing diagrams cannot pass unnoticed.
 for name, body in blocks:
     puml = OUT / (name + ".puml")
