@@ -1,0 +1,41 @@
+name: Render academic UML
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/uml/**'
+      - '.github/workflows/render-academic-uml.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PlantUML and Thai fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz fonts-noto-core fonts-dejavu-core
+          version=1.2025.4
+          curl --fail --location --retry 3 "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/${version}/plantuml-${version}.jar" -o "$RUNNER_TEMP/plantuml.jar"
+          mkdir -p "$RUNNER_TEMP/uml-bin"
+          printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$RUNNER_TEMP/plantuml.jar" > "$RUNNER_TEMP/uml-bin/plantuml"
+          chmod +x "$RUNNER_TEMP/uml-bin/plantuml"
+          echo "$RUNNER_TEMP/uml-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/uml-bin/plantuml" -version
+          fc-match "Noto Sans Thai"
+          fc-match sans-serif
+      - name: Render and validate 19 diagrams
+        env:
+          PLANTUML_LIMIT_SIZE: '16384'
+        run: python3 docs/uml/render.py
+      - name: Upload internal UML files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: siam-ewallet-v5.1.1-academic-uml
+          path: docs/uml/rendered/
+          if-no-files-found: error
+          retention-days: 30
