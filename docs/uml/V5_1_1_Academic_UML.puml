@@ -9,6 +9,8 @@ skinparam defaultFontName SansSerif
 skinparam defaultFontSize 14
 skinparam packageStyle rectangle
 left to right direction
+skinparam nodesep 25
+skinparam ranksep 45
 title Use Case 00: ภาพรวมระดับระบบ V5.1.1
 actor "เจ้าของบัญชี" as AccountUser
 actor "สมาชิกมหาวิทยาลัย" as Member
@@ -27,30 +29,30 @@ rectangle "Siam University E-Wallet" {
   usecase "06 ดำเนินงานร้านค้า" as U6
   usecase "07 ผู้ดูแลและผู้บริหาร" as U7
 }
-AccountUser -right- U1
-Applicant -right- U1
-Member -right- U2
-Member -right- U3
-Member -right- U4
-Member -right- U5
-Sim -right- U2
-Sim -right- U5
-U1 -right- Owner
-U1 -right- Admin
-U2 -right- Owner
-U2 -right- Staff
-U2 -right- Admin
-U3 -right- Owner
-U3 -right- Staff
-U3 -right- Admin
-U4 -right- Owner
-U4 -right- Staff
-U4 -right- Admin
-U5 -right- Admin
-U6 -right- Owner
-U6 -right- Staff
-U7 -right- Admin
-U7 -right- Executive
+AccountUser -- U1
+Applicant -- U1
+Member -- U2
+Member -- U3
+Member -- U4
+Member -- U5
+Sim -- U2
+Sim -- U5
+Owner -- U1
+Admin -- U1
+Owner -- U2
+Staff -- U2
+Admin -- U2
+Owner -- U3
+Staff -- U3
+Admin -- U3
+Owner -- U4
+Staff -- U4
+Admin -- U4
+Admin -- U5
+Owner -- U6
+Staff -- U6
+Admin -- U7
+Executive -- U7
 legend bottom
   ภาพระดับภาพรวม: เส้นแสดงการเกี่ยวข้องกับอย่างน้อยหนึ่งกิจกรรม
   ไม่ได้ให้สิทธิ์ทุกกิจกรรมในระบบนั้น
