@@ -3,7 +3,7 @@
 
 ## Release evidence
 PR #7 merged main c9b1aafaef35de14bc96b608292f858d4ae18a26; head f8a0bc3. CI [QA 49091379536](https://github.com/Kraiwin123/siam-university-ewallet/actions/runs/49091379536), [Screenshots 49091379584](https://github.com/Kraiwin123/siam-university-ewallet/actions/runs/49091379584) success.
-หัวหน้าทีมยืนยันนำ ZIP ล่าสุดขึ้น Cloudflare Workers แล้ว; เปรียบเทียบ ZIP ที่ส่งกับ CI artifact 16667095729: ครบ 12 web files, CRC ทั้งสองผ่าน, 11 assets byte-identical, index.html ต่าง CR/LF เท่านั้น เนื้อหาและ asset references ตรงกัน. JS index-CW_ebNNP.js SHA-256 de586df858dc46c9563aa8b94008c789c64164f7a806644ff715cb01a39e1438; CSS index-m3yvvoDa.css SHA-256 538eb6ce7d86b005df40c246206ca42f4f4b05e5d3d819f61f5a48104799c722. ยังไม่ได้ดึง response live เพื่อเทียบ bytes; ไม่รับรอง physical iPhone/Safari.
+หัวหน้าทีมยืนยันนำ ZIP ล่าสุดขึ้น Cloudflare Workers แล้ว; ZIP ที่ส่งตรวจ CRC และชื่อ asset ได้ ส่วน CI artifact 16667095729 มีหลักฐาน build สำเร็จ; การเปรียบเทียบ bytes ของ CI artifact และ live response ยังไม่ยืนยันซ้ำในรอบนี้. JS index-CW_ebNNP.js SHA-256 de586df858dc46c9563aa8b94008c789c64164f7a806644ff715cb01a39e1438; CSS index-m3yvvoDa.css SHA-256 538eb6ce7d86b005df40c246206ca42f4f4b05e5d3d819f61f5a48104799c722. ยังไม่ได้ดึง response live เพื่อเทียบ bytes; ไม่รับรอง physical iPhone/Safari.
 ผล layout/popup matrix เป็น baseline ก่อน QR follow-up; latest targeted QR + CI ผ่าน ตาม [รายงาน QA](V5_1_Layout_QA.md).
 
 ## ERD / dictionary structural comparison
@@ -35,6 +35,9 @@ News legacy: users.user_id → news_posts.created_by_user_id; news_posts.news_po
 | สิทธิ์/Audit/แจ้งเตือน SR-04/17/19 | users.account_status, role_permissions.permission_id, merchant_staff_permissions.permission_id, audit_logs.performed_by_user_id/action_type/reason/action_result, notifications.event_key | คง schema และ scope เดิม |
 
 ตรวจฟิลด์จริง 54 รายการใน 6 กลุ่มข้างต้น ไม่มีฟิลด์ที่ขาด. สรุปไม่มี schema delta จากขอบเขตล่าสุด; ไม่แก้ ERD/Dictionary/Register/SQL และไม่ลบ news_posts หรือ FK legacy. ข้อกำหนดเช่น lock, idempotency, authorization, refund cap, append-only และ conditional constraint ต้อง enforce เมื่อ Implementation; static comparison ไม่พิสูจน์ว่า PostgreSQL หรือ UI จำลองทุกเงื่อนไขได้. SVG/HTML ไม่ได้ตรวจภาพ render ใหม่; ไม่ถือว่า H03 หรือ CF-22 Done.
+
+## 14 ธ.ค. 2569 — รายงานและ README
+รายงานบทที่ 1–2 แก้ต้นฉบับ Google Docs 13 และ 4 ตำแหน่งตามลำดับ; readback ตรง snapshot ทั้ง 162/80 ย่อหน้า. คงชื่อโครงงานเดิมและงบประมาณสมมติ 16,000 บาท แต่แก้เทคโนโลยีให้เป็น React/TypeScript/Vite เว็บต้นแบบ ไม่ใช่ native หรือ Backend ที่พัฒนาแล้ว; แยก 7 ระบบตาม Functional Design และกฎคิว/คืนเงินตาม Section 19. บท 3–4 และร่างสไลด์อ้าง 9 Sequence, UI Freeze และข้อจำกัดตรงกัน. README รวมลิงก์เอกสารสำหรับสมาชิก ไม่มอบหมายงาน. วันส่ง 23 ธ.ค. 2569; วัน Present แยกยังไม่ยืนยัน. ไม่ได้จัดหน้าเล่ม/ตรวจภาพ native Docs หรือแก้ Canva; ไม่อ้าง rubric ผ่าน.
 
 ## สิ่งที่ต้องยืนยันก่อนส่ง
 - หัวหน้าทีมตรวจ rubric, บทที่ต้องส่งและแบบ UML ที่อาจารย์ต้องการ; ไม่กำหนดชื่อสมาชิก/คะแนนหรือการแบ่งงานเอง.
