@@ -1,8 +1,8 @@
 # Source of Truth
 
-Google Docs remains canonical. The files in requirements/ preserve the text of every extracted paragraph, in original order, with heading markers added. Native formatting, embedded diagrams, comments and hyperlinks whose URLs are not present in visible text are not reproduced by the Markdown conversion. Reports and Note are textual snapshots; consult original Google Docs for original figures and layout. Do not treat historical baseline paragraphs as the latest requirements; use sections 14–19; Section 19 governs the active V5.1 scope.
+Google Docs remains canonical. The files in requirements/ preserve the text of every extracted paragraph, in original order, with heading markers added. Native formatting, embedded diagrams, comments and hyperlinks whose URLs are not present in visible text are not reproduced by the Markdown conversion. Reports and Note are textual snapshots; consult original Google Docs for original figures and layout. Do not treat historical baseline paragraphs as the latest requirements; use sections 14–19; Section 19 governs the final V5.1.1 UI Freeze scope (14 December 2569). All eight requirements snapshots were synchronized from the verified Google Docs revision. 233 FR and 281 BR IDs are preserved; 7 news FR and 3 news-only BR are explicitly legacy. Shared controls SR-01–21 remain applicable to active scope. No schema or runtime changes.
 
-Current design revision: AHj4eMSyavQFDXPWrzmyv2bhkmPKYpNM7CJ5pU8mu5Jn5ilQSBEWT0KBFH2ITDW1RpLe8LcLK6Nm-or8vdTjlX8r86UDM6JKjwUlna2O0g
+Current design revision: AHj4eMR4PukdhCs2W07aH2WNqFc8aoZFP7nK7SYsfAfzNFKbh1Af_75hdwrslTAxBziElF9v17OTbeSh1A263p105AsarEppY6VoPIWIWw
 
 | Repository path | Source | Paragraphs |
 |---|---|---:|
