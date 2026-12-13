@@ -2,7 +2,7 @@
 
 อัปเดตฐานสถานะ: 13 ธันวาคม 2569 · แผนงานกลางสำหรับสมาชิกกลุ่ม
 
-เริ่มจาก [README](README.md), [Overview Website](https://siam-ewallet.pages.dev/) และ [App Prototype V2](https://siam-ewallet.pages.dev/siam-wallet-v2-preview.html) แล้วเลือกเฉพาะงานที่ได้รับมอบหมาย ไม่ต้องอ่านทุกไฟล์ก่อนเริ่ม
+เริ่มจาก [README](README.md), [คู่มือรับงาน UX/UI](docs/handoff/UX_START_HERE.md) และ [Interactive UI V5.1.1](https://siam-ewallet-ui.kraiwin2000.workers.dev/) แล้วเลือกเฉพาะงานที่ได้รับมอบหมาย ไม่ต้องอ่านทุกไฟล์ก่อนเริ่ม
 
 ## วิธีใช้แผนงาน
 
@@ -65,15 +65,15 @@
 
 | ID | งาน / สิ่งที่ต้องส่ง | ต้องทำก่อน / แหล่งอ้างอิง | ผู้รับผิดชอบ | ผู้ตรวจรับ | กำหนดส่ง | สถานะ / หลักฐาน |
 | --- | --- | --- | --- | --- | --- | --- |
-| H01 | คู่มือทีมและแผนงานพร้อมลิงก์ | A04–A06 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | In review — คู่มือ/README/Planning ปรับ V5.1.1 |
+| H01 | คู่มือทีมและแผนงานพร้อมลิงก์ | A04–A06 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | In review — [คู่มือรับงาน UX/UI](docs/handoff/UX_START_HERE.md) และ [worksheet](docs/handoff/V5_1_1_UX_Review_Worksheet.md) พร้อมส่งต่อ; รอหัวหน้าทีมตรวจรับ |
 | H02 | rubric, รายชื่อผู้รับผิดชอบ, กำหนดส่ง | H01 | หัวหน้าทีม | หัวหน้าทีม | รอกำหนด | Ready |
-| H03 | ผลตรวจ ERD และรายการข้อสังเกต | [ERD](docs/erd/), [Dictionary](docs/data-dictionary/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [ตรวจโครงสร้าง ERD](docs/verification/V5_1_1_Academic_Consistency.md); ตรวจภาพ/ชนิด/constraint/cardinality ต่อ |
+| H03 | ผลตรวจ ERD และรายการข้อสังเกต | [ERD](docs/erd/), [Dictionary](docs/data-dictionary/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [ตรวจโครงสร้าง ERD](docs/verification/V5_1_1_Academic_Consistency.md); ตรวจชื่อ node/edge, PK/FK type, nullable และ integrated cardinality แล้ว; ยังต้องตรวจภาพ/constraints |
 | H04 | ผลตรวจข้อมูลเผยแพร่และลิงก์ | A06, Overview | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | In review — Overview source ปรับ; public build/link review และ deploy ยังต้องตรวจรับ |
 | H05 | ทะเบียน findings พร้อม mapping / หลักฐาน | [Verification](docs/verification/Final_UX_Handoff_Readiness_Report.md), ทะเบียนเดิม | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | Blocked: ต้องมีทะเบียนต้นฉบับ |
 | UX01 | User Flow / Navigation | H02; [UX Handoff](docs/handoff/00_READ_ME_FIRST.md) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [Flow](docs/handoff/V5_1_1_Screen_Inventory.md) |
 | UX02 | Screen Inventory / Wireframe | UX01; Requirements/ERD | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [Inventory 34](docs/handoff/V5_1_1_Screen_Inventory.md); wireframe ตาม rubric ยังต้องตรวจ |
 | UX03 | UI และ states | UX02 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — Design ผ่านแล้วโดยหัวหน้าทีม; [layout QA](docs/verification/V5_1_Layout_QA.md); ตรวจอุปกรณ์จริง |
-| UX04 | Final Interactive Prototype / ผลตรวจ FR/BR | UX03 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — PR #7 merged, deploy ZIP verified; [หลักฐาน](docs/verification/V5_1_1_Academic_Consistency.md); FR/BR mapping และ rubric ยังไม่ปิด |
+| UX04 | Final Interactive Prototype / ผลตรวจ FR/BR | UX03 | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — PR #7 merged, deploy ZIP verified; [หลักฐาน](docs/verification/V5_1_1_Academic_Consistency.md); [แบบตรวจรับ UX](docs/handoff/V5_1_1_UX_Review_Worksheet.md); FR/BR mapping และ rubric ยังไม่ปิด |
 | R01 | รายงานฉบับส่งตาม rubric | H02; [Reports](docs/reports/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — บท 1–2 ปรับแล้ว; [บท 3](docs/reports/03-system-design-v5.1.1-draft.md), [บท 4](docs/reports/04-prototype-validation-v5.1.1-draft.md) ร่าง; รอ rubric |
 | R02 | สไลด์ บทพูด และ demo flow | H02, R01; [Presentation](docs/presentation/) | รอมอบหมาย | รอมอบหมาย | รอกำหนด | In review — [ร่างสไลด์/บทสาธิต](docs/presentation/V5_1_1_Demo_and_Slide_Draft.md); ยังไม่ได้ทำ deck/ซ้อมจริง |
 | QA01 | ผลตรวจและรายการแก้ไข | H03–H04, R01–R02, UX ที่อยู่ในขอบเขต | รอมอบหมาย | หัวหน้าทีม | รอกำหนด | In review — [ความสอดคล้อง V5.1.1](docs/verification/V5_1_1_Academic_Consistency.md); final acceptance ยังไม่เสร็จ |
