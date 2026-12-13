@@ -1,6 +1,6 @@
 # 05 Group Expense Management
 Functional & Logical Database Design | Version 1.7
-สถานะ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์และเฉลยโดย AI ตามคำขอผู้จัดทำ; ข้ามแบบทดสอบ Step 5; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย. Logical Design เพิ่ม group_ownership_transfers; ERD และ Physical Schema เดิมรอ Synchronization.
+สถานะปัจจุบัน V5.1.1 (14 ธันวาคม 2569): คง UI 34 หน้าจอและ Logical V2; ใช้ Integrated Design Section 19 และข้อชี้แจงท้ายแท็บนี้. ข้อกำหนดแบบระบบไม่เท่ากับฟังก์ชันที่ต้นแบบจำลองครบ; ไม่แก้ SQL/Backend. ประวัติ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์และเฉลยโดย AI ตามคำขอผู้จัดทำ; ข้ามแบบทดสอบ Step 5; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย. Logical Design เพิ่ม group_ownership_transfers; ERD และ Physical Schema เดิมรอ Synchronization.
 # 1. System Objective
 ช่วยสมาชิกมหาวิทยาลัยจัดการค่าใช้จ่ายร่วมกัน ทั้งภายในและภายนอกมหาวิทยาลัย เช่น ค่าอาหาร อุปกรณ์ทำงานกลุ่ม และการเดินทาง โดยมีผู้สำรองจ่ายหนึ่งคนต่อรายการ ระบบคำนวณส่วนแบ่งและติดตามเงินคืน
 รองรับ Equal Split และ Item-Based Split โดยสินค้าแต่ละรายการเลือกสมาชิกที่รับผิดชอบร่วมกันได้. สมาชิกตรวจสอบและยืนยันชำระเต็มยอดส่วนแบ่งผ่านบัตรที่ผูกไว้แบบจำลอง จากนั้นเพิ่มยอดเข้า Wallet ผู้สำรองจ่ายเมื่อยืนยันผลสำเร็จ
@@ -70,7 +70,7 @@ FR-05-38 | View Receivables: ตรวจสอบยอดที่ต้อง
 FR-05-39 | Notify New Expense: แจ้งรายการค่าใช้จ่ายใหม่หรือรายการที่แก้ไข; ใช้ SR-17 สำหรับผู้รับที่เกี่ยวข้อง เหตุการณ์และ Revision/Attempt ที่ตรงกัน
 FR-05-40 | Notify Outstanding Debt: แจ้งเตือนยอดค้างชำระ; ใช้ SR-17 สำหรับผู้รับที่เกี่ยวข้อง เหตุการณ์และ Revision/Attempt ที่ตรงกัน
 FR-05-41 | Notify Repayment Result: แจ้งผลการชำระคืน; ใช้ SR-17 สำหรับผู้รับที่เกี่ยวข้อง เหตุการณ์และ Revision/Attempt ที่ตรงกัน
-FR-05-42 | Monitor Group Transactions: Admin ตรวจสอบปัญหาและธุรกรรมตามสิทธิ์
+FR-05-42 | Monitor Group Transactions: Admin ตรวจเฉพาะข้อพิพาทและข้อมูลจำเป็นตามสิทธิ์/เหตุผล; ไม่เปิดประวัติกลุ่มทั่วไป.
 FR-05-43 | Transfer Group Ownership: Owner เสนอการโอนสิทธิ์ให้สมาชิก active คนอื่นในกลุ่มเดียวกันผ่าน group_ownership_transfers; ผู้รับโอนตอบรับหรือปฏิเสธภายหลังได้; เปลี่ยน Owner หลังตรวจความยินยอมและคุณสมบัติล่าสุด พร้อมบันทึกประวัติ; ผู้เสนอถอนข้อเสนอ pending ได้ตาม SR-13; ใช้ SR-17 สำหรับผู้รับที่เกี่ยวข้อง เหตุการณ์และ Revision/Attempt ที่ตรงกัน
 # 5. Business Rules
 ## 5.1 Group Management Rules
@@ -253,4 +253,4 @@ Physical Design: ลงรายละเอียด lock order, revision_no, c
 
 ## V5.1 Dispute data scope (13 ธันวาคม 2569)
 
-Admin เปิดเฉพาะข้อมูลของข้อพิพาทที่ตนมีสิทธิ์พิจารณาและหลักฐานจำเป็น; ไม่เปิดประวัติกลุ่มทั่วไป. SR-05/14/15 และเงื่อนไข Waiver เดิมคงเดิม; บันทึกการเข้าถึงข้อมูลสำคัญตาม SR-19 และ Section 19.
+Admin เปิดเฉพาะข้อมูลของข้อพิพาทที่ตนมีสิทธิ์พิจารณาและหลักฐานจำเป็น; ไม่เปิดประวัติกลุ่มทั่วไป. SR-05/14/15 และเงื่อนไข Waiver เดิมคงเดิม; บันทึกการเข้าถึงข้อมูลสำคัญตาม SR-19 และ Section 19. V5.1.1 คง SR-14/15 รวมถอน consent ก่อนอนุมัติและข้อห้ามสร้าง Ledger จาก Waiver; G05/D05 มี consent และ approve จำลอง แต่ถอน consent/เงื่อนไขบางส่วนยังไม่ครบ.
