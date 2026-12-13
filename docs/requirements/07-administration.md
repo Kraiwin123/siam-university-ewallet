@@ -1,13 +1,13 @@
 # 07 Administration
 Functional & Logical Database Design | Version 1.6
-สถานะ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์โดย AI และข้ามแบบทดสอบ Step 5 ตามคำขอผู้จัดทำ; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย.
+สถานะปัจจุบัน V5.1.1 (14 ธันวาคม 2569): คง UI 34 หน้าจอและ Logical V2; ใช้ Integrated Design Section 19 และข้อชี้แจงท้ายแท็บนี้. ข้อกำหนดแบบระบบไม่เท่ากับฟังก์ชันที่ต้นแบบจำลองครบ; ไม่แก้ SQL/Backend. ประวัติ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; คง Version และข้อกำหนดระบบเดิม; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 3 (CF-10–15 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 2 (CF-07–09 และ CF-20 ส่วนการเงินที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก; Step 3 วิเคราะห์โดย AI และข้ามแบบทดสอบ Step 5 ตามคำขอผู้จัดทำ; Logical ERD เป็นฉบับแยกระบบก่อนรวมทั้งโครงงาน (ประวัติเดิม); รอ Correction Phase 4–5 และตรวจความสอดคล้องฉบับสุดท้าย.
 # 1. System Objective
-ให้ผู้ดูแลระบบบริหารบัญชีสมาชิก ร้านค้า บทบาทและสิทธิ์ ข่าวสารและโปรโมชัน ตรวจสอบธุรกรรมและจัดการข้อพิพาท รวมถึงให้ผู้บริหารมหาวิทยาลัยตรวจสอบข้อมูลภาพรวมตามสิทธิ์
+ให้ผู้ดูแลบริหารบัญชีสมาชิก ร้านค้า บทบาทและสิทธิ์ โปรโมชัน ตรวจกรณีผิดปกติและข้อพิพาทตามขอบเขต และให้ผู้บริหารอ่านข้อมูลภาพรวมตามสิทธิ์. ไม่เปิดระบบข่าว.
 ใช้ข้อมูลและกระบวนการทางธุรกิจจากระบบ 01–06 ไม่สร้างข้อมูลหลักหรือธุรกรรมซ้ำ; กำหนดขอบเขตอำนาจและบันทึกการดำเนินการเพื่อให้ตรวจสอบย้อนหลังได้; ธุรกรรมทางการเงินทั้งหมดเป็นการจำลอง
 # 2. Actors
 Administrator: บริหารจัดการและตรวจสอบระบบตาม Permission ที่ได้รับ; ไม่ถือว่าทุก Admin มีอำนาจทั้งหมด
 Executive: อ่านรายงานภาพรวมมหาวิทยาลัยเท่านั้นผ่านบทบาท Executive
-Authorized University Staff: จัดการข่าวสารและข้อมูลที่ได้รับมอบหมายตามระบบ 03
+[พักใช้งาน V5.1.1 / Legacy] Authorized University Staff: จัดการข่าวสารและข้อมูลที่ได้รับมอบหมายตามระบบ 03
 University Member: ผู้ใช้บริการและผู้ได้รับผลจากการบริหารจัดการ สามารถแจ้งข้อพิพาทตามเงื่อนไข
 Merchant Owner: ผู้ยื่นคำขอร้านค้า ผู้ได้รับผลจากการอนุมัติหรือระงับ และคู่กรณีในการพิจารณาคืนเงิน
 # 3. Approved Design Decisions
@@ -29,7 +29,7 @@ FR-07-05 | Reactivate User: เปิดใช้งานบัญชีพร�
 FR-07-06 | View User Roles: ตรวจสอบบทบาทของผู้ใช้
 FR-07-07 | Assign Role: กำหนด Role ที่มีอยู่ภายใน Allowlist และขอบเขตการมอบสิทธิ์ SR-04
 FR-07-08 | Revoke Role: เพิกถอนบทบาทโดยไม่ทำให้สูญเสียผู้ดูแลสิทธิ์คนสุดท้ายหรือข้ามเงื่อนไขการจัดการร้าน
-FR-07-09 | Manage Role Permissions: กำหนด Permission ที่อยู่ใน Allowlist ของ Role และขอบเขตอำนาจผู้ดำเนินการตาม SR-04
+FR-07-09 | Manage Role Permissions: กำหนด Permission ที่อยู่ใน Allowlist ของ Role และขอบเขตอำนาจผู้ดำเนินการตาม SR-04 คงการควบคุม Permission ในแบบระบบ; ไม่เพิ่ม editor ราย Permission ใน UI.
 ## 4.2 Merchant Administration
 FR-07-10 | View Merchant Applications: ตรวจสอบคำขอลงทะเบียนร้านค้า
 FR-07-11 | Review Merchant Application: ตรวจสอบรายละเอียดคำขอ
@@ -39,15 +39,15 @@ FR-07-14 | View Merchant Details: ตรวจสอบข้อมูลร้�
 FR-07-15 | Suspend Merchant: ระงับร้านพร้อมเหตุผลและ Audit Log; ห้ามบริการใหม่และจัดการรายการเดิมตาม SR-06
 FR-07-16 | Reactivate Merchant: เปิดร้านพร้อมเหตุผลและ Audit Log เมื่อมี Owner ที่ปฏิบัติงานได้; ตรวจเงื่อนไขบริการตาม SR-06
 ## 4.3 Content Administration
-FR-07-17 | Manage News: จัดการข่าวสารมหาวิทยาลัย
+FR-07-17 | [พักใช้งาน V5.1.1 / Legacy] Manage News: จัดการข่าวสารมหาวิทยาลัย
 FR-07-18 | Manage Merchant Categories: จัดการหมวดหมู่ร้านค้า
-FR-07-19 | Review Content: ตรวจสอบข่าวสารและโปรโมชัน; ตรวจ moderate_content และขอบเขต SR-11
+FR-07-19 | Review Content: ตรวจสอบโปรโมชันตาม moderate_content และขอบเขต SR-11; ข่าวพักใช้งาน.
 FR-07-20 | Suspend Content: ระงับเนื้อหาพร้อมเหตุผล; ระงับ published และบันทึกเหตุผล/revision/event
 FR-07-21 | Review Revised Content: พิจารณาเนื้อหาที่ส่งแก้ไข; ตรวจ pending_review และ revision_no ตรงก่อนตัดสินตาม SR-11
 FR-07-22 | View Moderation History: ตรวจสอบประวัติการจัดการเนื้อหา; อ่านเหตุการณ์ตามสิทธิ์และ Revision ที่เกี่ยวข้อง
 ## 4.4 Transaction & Dispute Administration
-FR-07-23 | Monitor Transactions: ตรวจสอบธุรกรรมทุกประเภทตามสิทธิ์
-FR-07-24 | Search & Filter Transactions: กรองตามประเภท วันที่ และสถานะ
+FR-07-23 | Monitor Transactions: ตรวจรายการผิดปกติและข้อมูลจำเป็นตามสิทธิ์/เหตุผล; ไม่โหลดทั้งหมดเป็นค่าเริ่มต้น.
+FR-07-24 | Search & Filter Transactions: ค้น reference หรือช่วงเวลา/ประเภท/สถานะที่จำกัดผล พร้อมเหตุผล สิทธิ์ และ pagination ตาม Section 19; ต้นแบบมี reference lookup.
 FR-07-25 | View Transaction Details: ตรวจสอบรายละเอียดและความสัมพันธ์ของธุรกรรม
 FR-07-26 | Investigate Pending Transactions: ตรวจสอบรายการที่ยังไม่ทราบผล; ผู้มี monitor_transactions ตรวจผลรายการเดิมและร้องขอตรวจ reference เดิมซ้ำได้ แต่ไม่กำหนดผลสำเร็จเอง ตาม SR-07
 FR-07-27 | Receive Refund Dispute: รับเรื่องข้อพิพาทและกรณีขอคืนเงินพิเศษ; อ้างคำขอ/Payment เดิมและเส้นทาง merchant_rejection หรือ late_refund_request; ไม่สร้างเรื่องซ้ำตาม SR-08
@@ -56,8 +56,8 @@ FR-07-29 | Resolve Refund Dispute: ตัดสินข้อพิพาท �
 FR-07-30 | Monitor Group Expense Disputes: ตรวจสอบข้อพิพาทค่าใช้จ่ายกลุ่ม; ตรวจข้อพิพาท ค่าใช้จ่าย และหลักฐานที่จำเป็น รวม consent ล่าสุดตาม SR-14/15
 FR-07-31 | Resolve Group Expense Dispute: บันทึกข้อยุติตามเงื่อนไขระบบ 05; ผู้มี resolve_expense_disputes ที่ไม่มีส่วนได้เสียตัดสินข้อพิพาทหรืออนุมัติ/ปฏิเสธ Waiver ตาม SR-15
 ## 4.5 Monitoring & Executive Reports
-FR-07-32 | Monitor Queue Operations: ตรวจสอบการใช้งานระบบคิว; แยก monitor_queues สำหรับอ่าน และ resolve_suspended_queues สำหรับยกเลิกคิวเดิมร้าน suspended ที่ไม่มีผู้มีสิทธิ์ตาม FR-04-30/OI-13
-FR-07-33 | Monitor Merchant Sales: ตรวจสอบยอดขายและรายการขายของร้านค้า
+FR-07-32 | Monitor Queue Operations: ตรวจสอบการใช้งานระบบคิว; แยก monitor_queues สำหรับอ่าน และ resolve_suspended_queues สำหรับยกเลิกคิวเดิมร้าน suspended ที่ไม่มีผู้มีสิทธิ์ตาม FR-04-30/OI-13 ไม่เฝ้าคิวปกติหรือจัดการแทนร้านทั่วไป.
+FR-07-33 | Monitor Merchant Sales: ตรวจยอดขายเฉพาะกรณีจำเป็นตาม monitor_merchant_sales, scope และเหตุผล.
 FR-07-34 | View Administration Dashboard: แสดงสถานะและงานที่ต้องดำเนินการเฉพาะหมวดที่ผู้ดูแลมี Permission เข้าถึงข้อมูลนั้น; ใช้ SR-18; Current Snapshot แยกจาก Period Metrics; Executive เฉพาะรายงานรวมตามเกณฑ์ privacy
 FR-07-35 | View Executive Dashboard: แสดงรายงาน Aggregate เท่านั้นตาม view_executive_reports; ไม่เปิดรายละเอียดธุรกรรมรายบุคคลผ่านบทบาท Executive; ใช้ SR-18; Current Snapshot แยกจาก Period Metrics; Executive เฉพาะรายงานรวมตามเกณฑ์ privacy
 FR-07-36 | Filter Report Period: กรองรายงานตามช่วงเวลา; ใช้ SR-18; Current Snapshot แยกจาก Period Metrics; Executive เฉพาะรายงานรวมตามเกณฑ์ privacy
@@ -88,7 +88,7 @@ BR-07-16 | การระงับไม่ลบยอดเงิน หน�
 BR-07-17 | รายการเดิมจัดการได้เฉพาะผู้มีสิทธิ์และข้อยกเว้น SR-06; ไม่เปิดสิทธิ์ทั่วไปชั่วคราวและไม่แก้ Wallet โดยตรง
 BR-07-18 | เปิดใช้งานอีกครั้งไม่คืนสิทธิ์ที่ถูกถอน ไม่เปิดรายการหมดอายุ/ยกเลิก/สิ้นสุด; QR และโปรโมชันตรวจเงื่อนไขปัจจุบัน, ร้านเปิดรับคิวใหม่ตามระบบ 04 และมี Owner ที่ปฏิบัติงานได้ก่อนเปิดร้าน
 ## 5.3 Content Administration
-BR-07-19 | การจัดการข่าวสารและโปรโมชันต้องเป็นไปตามสิทธิ์ในระบบ 03; ใช้ SR-11 และ permission ตาม SR-04
+BR-07-19 | การจัดการโปรโมชันเป็นไปตามสิทธิ์ในระบบ 03, SR-11 และ SR-04; ข่าวเป็น legacy.
 BR-07-20 | ร้านค้าที่เปิดใช้งานสามารถเผยแพร่โปรโมชันเองได้ตามเงื่อนไขเดิม
 BR-07-21 | การระงับเนื้อหาต้องระบุเหตุผล
 BR-07-22 | เนื้อหาที่ถูกระงับต้องได้รับการพิจารณาก่อนเผยแพร่ใหม่; ตรวจ revision และห้ามข้าม pending_review
@@ -219,4 +219,4 @@ FR-07-23–26: หน้าเริ่มต้นแสดงงานผิ�
 
 FR-07-32–34: ร้านดำเนินคิวปกติ; Admin ตรวจกรณีผิดปกติและ FR-04-30 ตามเงื่อนไขเดิม, ตรวจยอดขายเมื่อมีเหตุจำเป็น; Dashboard แยกงานรอพิจารณาออกจากการจัดการระบบ ไม่แสดงรายการทั้งหมดโดยปริยาย. คง FR-07-27–31 และการอนุมัติร้าน/จัดการบัญชีตามสิทธิ์. FR-07-17 พักจากขอบเขต active; FR-07-19–22 ใช้กับโปรโมชันเท่านั้นใน V5.1
 
-BR-07-08/24–26/40/43 และ SR-04/18/19 ใช้ตาม Section 19; สิทธิ์เข้าถึงข้อมูลส่วนบุคคลไม่ได้มาจากบทบาท Admin โดยอัตโนมัติ. ต้นแบบมี Admin จำลองเพียงบทบาทเดียวและแบ่งหน้าฝั่ง client, ค้นหา reference และบันทึกเหตุผลจำลอง; ไม่ใช่ RBAC/audit จริง. การจัดการ Role/Permission, ค้นตามช่วงเวลา และยกเลิกคิวกรณีพิเศษด้วย history เป็นงาน Backend/flow ที่ยังต้องตรวจรับแยก.
+BR-07-08/24–26/40/43 และ SR-04/18/19 ใช้ตาม Section 19; สิทธิ์เข้าถึงข้อมูลส่วนบุคคลไม่ได้มาจากบทบาท Admin โดยอัตโนมัติ. ต้นแบบมี Admin จำลองเพียงบทบาทเดียวและแบ่งหน้าฝั่ง client, ค้นหา reference และบันทึกเหตุผลจำลอง; ไม่ใช่ RBAC/audit จริง. การจัดการ Role/Permission, ค้นตามช่วงเวลา และยกเลิกคิวกรณีพิเศษด้วย history เป็นงาน Backend/flow ที่ยังต้องตรวจรับแยก. V5.1.1 คง Admin exception-first, refund/dispute รวมไม่ได้รับสินค้า, moderation และ Audit จริงในแบบระบบ. ไม่เพิ่ม UI; moderation, Role/Permission editor, filter ตามเวลา และ special queue cancellation ยังไม่จำลองครบ.
