@@ -716,6 +716,7 @@ note over S,DB: คง waiting ไม่เปลี่ยนสถานะ
 end
 S --> UI: สถานะล่าสุดตามสิทธิ์
 end
+note over S,DB: ทุก transition ตรวจสิทธิ์และสถานะล่าสุดภายใต้ lock / terminal ไม่ย้อนกลับ
 @enduml
 
 @startuml SD-05-group-repayment
@@ -822,7 +823,6 @@ actor "ร้านค้า" as M
 boundary "M06" as MU
 actor "Admin" as A
 boundary "D05" as AU
-participant "Simulator" as P
 U -> UI: ขอคืนจากธุรกรรมเดิมพร้อมเหตุผลและหลักฐานเมื่อมี
 UI -> S: submit(payment, items, amount, reason)
 activate S
@@ -926,10 +926,6 @@ actor "ผู้ซื้อ" as U
 boundary "W07/W09" as UI
 control "Refund service" as S
 entity "Refund / Request / Dispute / Approval / Attempt" as DB
-actor "ร้านค้า" as M
-boundary "M06" as MU
-actor "Admin" as A
-boundary "D05" as AU
 participant "Simulator" as P
 note over S,DB: ต่อจาก SD-06A เมื่อ approval และ refund pending ถูกต้อง
 opt มี refund pending ที่ได้รับอนุมัติและยังไม่เริ่ม attempt
@@ -969,6 +965,7 @@ deactivate S
 end
 end
 S --> UI: แสดง refund / attempt ตามผลจริง
+UI --> U: แสดงสถานะเมื่อเปิดดูธุรกรรม
 note over S,DB: ผลไม่ทราบตรวจ reference เดิม / failed แน่ชัดจึง retry โดยผู้มีสิทธิ์ ใช้ Approval และ Refund เดิม
 note over S,DB: terminate ตาม SR-08 เมื่อไม่มี attempt pending หรือ succeeded
 @enduml
