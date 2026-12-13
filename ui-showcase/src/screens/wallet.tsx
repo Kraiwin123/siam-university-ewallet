@@ -57,6 +57,7 @@ import {
   Panel,
   Denied,
   Confirm,
+  MockQR,
 } from "../ui";
 export function Balance() {
   const { state, user } = useApp();
@@ -242,7 +243,7 @@ function Topup() {
           user: user.id,
           kind: "topup",
           amount: n,
-          status: outcome,
+          status: method === "qr" ? "pending" : outcome,
           source:
             method === "card"
               ? "บัตรจำลอง •••• " + selected!.last4
@@ -322,6 +323,8 @@ function Topup() {
             ตรวจสอบรายการเดิม
           </TextLink>
         </Info>
+      ) : method === "qr" ? (
+        <Info>หลังยืนยันจะแสดง QR พร้อมยอดเติมเงิน ยอด Wallet จะเพิ่มเมื่อได้รับผลชำระสำเร็จเท่านั้น</Info>
       ) : (
         <OutcomeSelect outcome={outcome} onChange={setOutcome} />
       )}
@@ -525,6 +528,8 @@ function Result() {
   const [resolve, setResolve] = useState(false);
   if (!t || t.user !== user.id) return <Denied />;
   const isPay = t.kind === "payment";
+  const awaitingTopupQR =
+    t.kind === "topup" && t.source === "QR เติมเงินจำลอง" && t.status === "pending";
   const title = isPay
     ? paymentLabels[t.status]
     : t.kind === "topup"
@@ -546,9 +551,15 @@ function Result() {
   return (
     <>
       <div className="result-hero">
-        <StatusIcon status={t.status} />
-        <h1>{title}</h1>
+        {!awaitingTopupQR && <StatusIcon status={t.status} />}
+        <h1>{awaitingTopupQR ? "QR สำหรับเติมเงิน" : title}</h1>
         <p className="result-amount">{money(t.amount)}</p>
+        {awaitingTopupQR && (
+          <>
+            <MockQR />
+            <p className="demo-note">QR จำลอง สแกนชำระเงินจริงไม่ได้ ใช้ปุ่มตรวจสอบผลรายการเดิมเพื่อจำลองผลชำระ</p>
+          </>
+        )}
         <p className="muted">
           {unknown
             ? "โปรดตรวจสอบรายการอ้างอิงเดิม ไม่ทำรายการใหม่ระหว่างรอผล"

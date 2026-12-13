@@ -1,15 +1,17 @@
 // Run against `npm run dev`; no screenshots or gallery are produced.
 import assert from "node:assert/strict";
-import { chromium, expect } from "@playwright/test";
+import { chromium, webkit, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { seed } from "../src/model.ts";
 const base = process.env.QA_BASE_URL || "http://127.0.0.1:5173";
-const browser = await chromium.launch({
+const engine = process.env.QA_BROWSER || "chromium";
+assert.ok(["chromium", "webkit"].includes(engine), "QA_BROWSER must be chromium or webkit");
+const browser = await ({ chromium, webkit })[engine].launch({
   headless: true,
-  ...(process.env.QA_CHROMIUM
+  ...(engine === "chromium" && process.env.QA_CHROMIUM
     ? { executablePath: process.env.QA_CHROMIUM }
     : {}),
-  args: ["--no-sandbox"],
+  ...(engine === "chromium" ? { args: ["--no-sandbox"] } : {}),
 });
 const context = await browser.newContext({
   viewport: { width: 390, height: 844 },
@@ -25,7 +27,7 @@ const screen = (id) =>
   expect(page.locator("main")).toHaveAttribute("data-screen", id);
 const click = (name) => page.getByRole("button", { name, exact: true }).click();
 async function reset(s = seed(), route = "H01") {
-  await page.goto(base);
+  await page.goto(base, { waitUntil: "networkidle" });
   await page.evaluate(
     (s) => localStorage.setItem("siam-ewallet-showcase-v1", JSON.stringify(s)),
     s,
@@ -363,8 +365,9 @@ try {
     await expect(page.getByRole("option", { name: /ผู้สมัครเปิดร้านค้า/ })).toHaveCount(1);
     s.user = "owner";
     await reset(s, "M03?mode=static");
-    await expect(page.getByRole("button", { name: "QR ระบุยอดเงิน", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "QR ให้ผู้จ่ายกรอกยอด", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "จากรายการขาย", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "ลูกค้ากรอกยอด", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText(/QR ให้ผู้จ่ายกรอกยอด · ร้านแสดง QR/)).toBeVisible();
   });
   await test("all 34 active primary routes: mobile layout, fonts, touch targets and WCAG automated checks", async () => {
     const ids = [

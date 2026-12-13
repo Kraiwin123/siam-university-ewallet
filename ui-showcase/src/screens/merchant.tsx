@@ -651,7 +651,7 @@ function ReceiveQR() {
       route.mode === "static" ? "static" : "dynamic",
     ),
     [match, setMatch] = useState(false);
-  const sale = state.sales.find((s) => s.id === (route.id || "POS-102"));
+  const sale = state.sales.find((s) => s.id === route.id);
   const direct = state.transactions.find(
     (t) => t.id === route.id && t.kind === "payment",
   );
@@ -660,14 +660,21 @@ function ReceiveQR() {
   const unknown = t && ["pending", "paid", "reversing"].includes(t.status);
   return (
     <>
-      <Tabs
+      {!direct && <Tabs
         current={mode}
         onChange={setMode}
         items={[
-          { id: "dynamic", label: "QR ระบุยอดเงิน" },
-          { id: "static", label: "QR ให้ผู้จ่ายกรอกยอด" },
+          { id: "dynamic", label: "จากรายการขาย" },
+          { id: "static", label: "ลูกค้ากรอกยอด" },
         ]}
-      />
+      />}
+      {!direct && (
+        <Info>
+          {mode === "dynamic"
+            ? "QR ระบุยอดเงิน · ร้านเลือกเมนูและจำนวน ระบบคำนวณยอดสุทธิให้ ลูกค้าสแกนจ่ายตามยอดนี้และแก้ยอดไม่ได้"
+            : "QR ให้ผู้จ่ายกรอกยอด · ร้านแสดง QR นี้ให้ลูกค้าสแกน แล้วลูกค้ากรอกยอดในหน้าชำระเงินของตนเอง ร้านไม่ต้องกรอกยอดในหน้านี้"}
+        </Info>
+      )}
       <div className="result-hero">
         <p className="eyebrow">รับชำระเข้าร้าน</p>
         <h1>Siam Café</h1>
@@ -678,13 +685,13 @@ function ReceiveQR() {
           </>
         ) : mode === "dynamic" && !sale ? (
           <Empty
-            title="ยังไม่มีรายการขาย"
-            action={<Button onClick={() => go("M02")}>สร้างรายการขาย</Button>}
+            title="เลือกรายการขายก่อนสร้าง QR"
+            action={<Button disabled={!state.merchantActive} onClick={() => go("M02")}>เลือกเมนูและคำนวณยอด</Button>}
           />
         ) : (
           <>
-            <p className="result-amount">
-              {current ? money(current.amount) : "ผู้จ่ายระบุยอดเอง"}
+            <p className={current ? "result-amount" : "muted"}>
+              {current ? money(current.amount) : "ลูกค้ากรอกยอดหลังสแกน"}
             </p>
             {(!current || current.qr === "active") && state.merchantActive ? (
               <MockQR />
@@ -705,6 +712,16 @@ function ReceiveQR() {
           </>
         )}
       </div>
+      {current && !direct && (
+        <Section title="รายการขายที่ใช้สร้าง QR">
+          <div className="list">
+            {current.items.map((item) => (
+              <Row key={item.id} title={item.name} detail={`${item.quantity} × ${money(item.price)}`} end={money(item.quantity * item.price)} />
+            ))}
+          </div>
+          <Details rows={[["ส่วนลด", money(current.discount)], ["ยอดรับชำระ", money(current.amount)]]} />
+        </Section>
+      )}
       {(direct || current) && (
         <Details
           rows={[
