@@ -248,3 +248,7 @@ details[open] > summary .detail-toggle::before { content: '−'; }
   .service-map li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .hero h1 { font-size: 2.55rem; }
 }
+
+/* Current portrait prototype capture */
+.hero-figure { max-width: 340px; width: 100%; margin-inline: auto; }
+.screen-frame img { width: 100%; height: auto; display: block; }
