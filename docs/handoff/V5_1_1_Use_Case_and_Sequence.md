@@ -38,7 +38,8 @@ rectangle "Siam University E-Wallet (V5.1.1)" {
   usecase "จัดการสินค้าและโปรโมชันร้าน" as Store
   usecase "จัดการพนักงานและสิทธิ์รายร้าน" as StaffAccess
   usecase "ตรวจโปรโมชันตามเหตุ" as Moderate
-  usecase "พิจารณาข้อพิพาทและ Waiver" as Dispute
+  usecase "พิจารณาข้อพิพาทคืนเงิน" as RefundDispute
+  usecase "พิจารณาข้อพิพาทกลุ่มและ Waiver" as Dispute
   usecase "ตรวจธุรกรรมผิดปกติ" as Exception
   usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
   usecase "ยกเลิกคิวกรณีพิเศษ FR-04-30" as SpecialQueue
@@ -75,6 +76,7 @@ Owner -- Verify
 Staff -- Verify
 Admin -- Verify
 Admin -- Moderate
+Admin -- RefundDispute
 Admin -- Dispute
 Admin -- Exception
 Admin -- SpecialQueue
@@ -85,6 +87,7 @@ Pay ..> Validate : <<include>>
 Exception ..> Audit : <<include>>
 SpecialQueue ..> Audit : <<include>>
 Moderate ..> Audit : <<include>>
+RefundDispute ..> Audit : <<include>>
 Dispute ..> Audit : <<include>>
 Approve ..> Audit : <<include>>
 Manage ..> Audit : <<include>>
@@ -94,7 +97,7 @@ Sim -- Pay
 Sim -- Verify
 Sim -- Repay
 Sim -- ReviewRefund
-Sim -- Dispute
+Sim -- RefundDispute
 @enduml
 ```
 หมายเหตุ: Actor เป็นบทบาทขณะทำกิจกรรม บัญชีเดียวเล่นหลายบทบาทได้; ผู้สมัครร้านไม่ใช่ System Role ใหม่. เจ้าของบัญชีรวมผู้ใช้ที่มีสิทธิ์พื้นฐาน ไม่ได้ให้บริการสมาชิกก่อน verified. Owner/Staff ใช้สิทธิ์และ scope ของร้านเป้าหมาย; Staff ไม่ได้ทุกสิทธิ์จากเส้น association. Admin และ Executive ใช้รายงานรวมเมื่อมี view_executive_reports เท่านั้น. ตรวจผลเดิมเป็น Use Case ที่ผู้มีสิทธิ์เรียกภายหลังได้ ไม่บังคับเป็นส่วนขยายของการชำระครั้งแรก. การแจ้งข้อพิพาทและการพิจารณาเป็นคนละเป้าหมาย/ผู้กระทำ. การระงับโปรโมชัน, ถอน consent, ยกเลิกคิวพิเศษ และ editor สิทธิ์เต็มรูปแบบเป็น design controls ที่ต้นแบบยังจำลองไม่ครบ. Actor Simulator แสดงขอบเขตแบบออกแบบ ไม่ใช่บริการธนาคารจริง.
@@ -150,17 +153,19 @@ sequenceDiagram
    S->>P: เริ่มคำสั่งจำลอง
    S-->>UI: QR จำลองและ reference เมื่อพร้อม
  end
- U->>UI: ตรวจผลรายการเดิม
- UI->>S: verify(reference)
- S->>P: ตรวจผลเดิม
- alt สำเร็จ
-   S->>DB: ตรวจผลซ้ำภายใต้ lock และ credit + ledger + succeeded ครั้งเดียว
-   S-->>UI: สำเร็จและยอดใหม่
- else ล้มเหลวแน่ชัด
-   S->>DB: failed โดยไม่เพิ่มยอด
-   S-->>UI: เริ่มใหม่ได้ตามเงื่อนไข
- else ไม่ทราบผล
-   S-->>UI: pending ไม่สร้างรายการซ้ำ
+ opt มี reference ของคำขอที่รับแล้ว
+  U->>UI: ตรวจผลรายการเดิม
+  UI->>S: verify(reference)
+  S->>P: ตรวจผลเดิม
+  alt สำเร็จ
+    S->>DB: ตรวจผลซ้ำภายใต้ lock และ credit + ledger + succeeded ครั้งเดียว
+    S-->>UI: สำเร็จและยอดใหม่
+  else ล้มเหลวแน่ชัด
+    S->>DB: failed โดยไม่เพิ่มยอด
+    S-->>UI: เริ่มใหม่ได้ตามเงื่อนไข
+  else ไม่ทราบผล
+    S-->>UI: pending ไม่สร้างรายการซ้ำ
+  end
  end
 ```
 ช่วงเตรียม QR และตรวจผลเป็นแบบจำลองของคำสั่งเติมเงิน ไม่เก็บรหัสรับสินค้าหรือเชื่อมคิว.
@@ -237,6 +242,11 @@ sequenceDiagram
    opt ใกล้ถึงคิว (waiting ก่อนหน้าไม่เกิน 1)
      S->>DB: notification ครั้งเดียวต่อ ticket
    end
+   alt ยกเลิกขณะ waiting ก่อนเรียก
+     U->>UI: ยกเลิกคิวของตน
+     UI->>S: cancel
+     S->>DB: ตรวจสิทธิ์และ waiting แล้วบันทึก cancelled + history
+   else คิวยังรอและมีช่องบริการ
    M->>MU: เรียกคิวตามลำดับ
    MU->>S: call
    S->>DB: ตรวจ FIFO / capacity / scope และบันทึก called + called_at + history
@@ -260,8 +270,15 @@ sequenceDiagram
      S->>DB: called → no_show + history
      Note over S,DB: ไม่หัก Wallet ไม่ปรับเงิน ไม่ระงับบัญชีอัตโนมัติ
    else ลูกค้าหรือร้านยกเลิกก่อนเริ่ม
-     Note over U,MU: เจ้าของคิวหรือร้านยกเลิก waiting/called ตามสิทธิ์
+     alt เจ้าของคิวยกเลิกขณะ called
+       U->>UI: ยกเลิกคิวของตน
+       UI->>S: cancel
+     else ร้านยกเลิกขณะ called
+       M->>MU: ยกเลิกพร้อมเหตุผล
+       MU->>S: cancel
+     end
      S->>DB: ตรวจสิทธิ์ สถานะ และเหตุผลร้าน แล้วบันทึก cancelled + history
+   end
    end
    S-->>UI: สถานะล่าสุดตามสิทธิ์
  end
@@ -478,7 +495,7 @@ sequenceDiagram
      UI->>S: consent(debtor)
      S->>DB: lock ตรวจชุดเดียวกันและบันทึก debtor_consented_at + audit
      opt ฝ่ายใดฝ่ายหนึ่งถอนก่อนอนุมัติ
-       U->>UI: ถอน consent
+       Note over P,D: ฝ่ายที่ให้ consent ถอนจากบัญชีตนเท่านั้น
        UI->>S: revokeConsent
        S->>DB: ยกเลิกชุด consent และบันทึก audit; คง unpaid
      end
