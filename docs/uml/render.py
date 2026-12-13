@@ -18,7 +18,8 @@ assert len(names) == len(set(names)) == 18, names
 for name, body in blocks:
     puml = OUT / (name + ".puml")
     puml.write_text("@startuml\n" + body + "@enduml\n", encoding="utf-8")
-    subprocess.run(["plantuml", "-charset", "UTF-8", "-checkonly", str(puml)], check=True)
+    print(f"Checking {name}", flush=True)
+    subprocess.run(["plantuml", "-charset", "UTF-8", "-stdrpt:1", "-checkonly", str(puml)], check=True)
     for fmt in ("svg", "png"):
         subprocess.run(["plantuml", "-charset", "UTF-8", "-t" + fmt, str(puml)], check=True)
     svg = OUT / (name + ".svg")
@@ -30,5 +31,5 @@ for name, body in blocks:
     assert data[:8] == b"\x89PNG\r\n\x1a\n", name
     w, h = struct.unpack(">II", data[16:24])
     assert w > 0 and h > 0, name
-    print(f"{name}: {w} x {h}; SVG and PNG generated")
+    print(f"{name}: {w} x {h}; SVG and PNG generated", flush=True)
 print(f"Rendered {len(names)} diagrams; visual review still required.")
