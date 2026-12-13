@@ -1,0 +1,1212 @@
+' Academic view derived from approved V5.1.1 handoff; Section 19 controls.
+' Conceptual design, not runtime behavior. No scope changes.
+
+@startuml UC-00-overview
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 00: ภาพรวม V5.1.1
+left to right direction
+actor "เจ้าของบัญชี" as AccountUser
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "บัญชีผู้สมัครร้านค้า" as Applicant
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "ผู้บริหาร" as Executive
+actor "Payment Service Simulator" as Sim
+rectangle "Siam University E-Wallet (V5.1.1)" {
+  usecase "จัดการบัญชีตนเองและแจ้งเตือน" as Account
+  usecase "ยืนยันสมาชิก" as VerifyMember
+  usecase "ยื่นคำขอเปิดร้าน" as Apply
+  usecase "พิจารณาคำขอร้าน" as Approve
+  usecase "เติมเงิน" as Topup
+  usecase "ชำระด้วย QR" as Pay
+  usecase "ตรวจ QR ยอดและสิทธิ์" as Validate
+  usecase "ตรวจผลรายการเดิม" as Verify
+  usecase "ดูยอดและประวัติของตน" as History
+  usecase "ขอคืนเงิน" as Refund
+  usecase "พิจารณาคืนเงินตามสิทธิ์ร้าน" as ReviewRefund
+  usecase "แจ้งข้อพิพาทคืนเงิน" as RaiseRefundDispute
+  usecase "ค้นหาร้านและโปรโมชัน" as Discover
+  usecase "รับและติดตามคิวของตน" as Queue
+  usecase "ยกเลิกคิวของตน" as CancelOwnQueue
+  usecase "จัดการคิวของร้าน" as Operate
+  usecase "จัดการกลุ่มและรายจ่าย" as Group
+  usecase "ชำระคืนส่วนแบ่ง" as Repay
+  usecase "แจ้งปัญหารายจ่าย" as RaiseExpenseDispute
+  usecase "ให้หรือถอน consent ยกหนี้" as Consent
+  usecase "บันทึกการขาย / ออก QR" as POS
+  usecase "จัดการสินค้าและโปรโมชันร้าน" as Store
+  usecase "จัดการพนักงานและสิทธิ์รายร้าน" as StaffAccess
+  usecase "ตรวจโปรโมชันตามเหตุ" as Moderate
+  usecase "พิจารณาข้อพิพาทคืนเงิน" as RefundDispute
+  usecase "พิจารณาข้อพิพาทกลุ่มและ Waiver" as Dispute
+  usecase "ตรวจธุรกรรมผิดปกติ" as Exception
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+  usecase "ยกเลิกคิวกรณีพิเศษ FR-04-30" as SpecialQueue
+  usecase "จัดการบัญชี ร้าน และสิทธิ์" as Manage
+  usecase "อ่านรายงานรวม" as Aggregate
+}
+AccountUser -- Account
+AccountUser -- VerifyMember
+Applicant -- Apply
+Member -- Topup
+Member -- Pay
+Member -- History
+Member -- Verify
+Member -- Refund
+Member -- RaiseRefundDispute
+Member -- Discover
+Member -- Queue
+Member -- CancelOwnQueue
+Member -- Group
+Member -- Repay
+Member -- RaiseExpenseDispute
+Member -- Consent
+Admin -- Approve
+Owner -- POS
+Staff -- POS
+Owner -- Operate
+Staff -- Operate
+Owner -- Store
+Staff -- Store
+Owner -- StaffAccess
+Owner -- ReviewRefund
+Staff -- ReviewRefund
+Owner -- Verify
+Staff -- Verify
+Admin -- Verify
+Admin -- Moderate
+Admin -- RefundDispute
+Admin -- Dispute
+Admin -- Exception
+Admin -- SpecialQueue
+Admin -- Manage
+Executive -- Aggregate
+Admin -- Aggregate
+Pay ..> Validate : <<include>>
+Exception ..> Audit : <<include>>
+SpecialQueue ..> Audit : <<include>>
+Moderate ..> Audit : <<include>>
+RefundDispute ..> Audit : <<include>>
+Dispute ..> Audit : <<include>>
+Approve ..> Audit : <<include>>
+Manage ..> Audit : <<include>>
+StaffAccess ..> Audit : <<include>>
+Sim -- Topup
+Sim -- Pay
+Sim -- Verify
+Sim -- Repay
+Sim -- ReviewRefund
+Sim -- RefundDispute
+@enduml
+
+@startuml UC-01-account
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 01: บัญชีและสิทธิ์
+left to right direction
+actor "เจ้าของบัญชี" as AccountUser
+actor "บัญชีผู้สมัครร้านค้า" as Applicant
+actor "เจ้าของร้าน" as Owner
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+rectangle "Siam University E-Wallet: บัญชีและสิทธิ์" {
+  usecase "จัดการบัญชีตนเองและแจ้งเตือน" as Account
+  usecase "ยืนยันสมาชิก" as VerifyMember
+  usecase "ยื่นคำขอเปิดร้าน" as Apply
+  usecase "พิจารณาคำขอร้าน" as Approve
+  usecase "จัดการพนักงานและสิทธิ์รายร้าน" as StaffAccess
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+}
+AccountUser -- Account
+AccountUser -- VerifyMember
+Applicant -- Apply
+Admin -- Approve
+Owner -- StaffAccess
+Approve ..> Audit : <<include>>
+StaffAccess ..> Audit : <<include>>
+@enduml
+
+@startuml UC-02-wallet
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 02: Wallet และชำระเงิน
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "Payment Service Simulator" as Sim
+rectangle "Siam University E-Wallet: Wallet และชำระเงิน" {
+  usecase "เติมเงิน" as Topup
+  usecase "ชำระด้วย QR" as Pay
+  usecase "ตรวจ QR ยอดและสิทธิ์" as Validate
+  usecase "ตรวจผลรายการเดิม" as Verify
+  usecase "ดูยอดและประวัติของตน" as History
+  usecase "ขอคืนเงิน" as Refund
+  usecase "พิจารณาคืนเงินตามสิทธิ์ร้าน" as ReviewRefund
+  usecase "แจ้งข้อพิพาทคืนเงิน" as RaiseRefundDispute
+  usecase "พิจารณาข้อพิพาทคืนเงิน" as RefundDispute
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+}
+Member -- Topup
+Member -- Pay
+Member -- History
+Member -- Verify
+Member -- Refund
+Member -- RaiseRefundDispute
+Owner -- ReviewRefund
+Staff -- ReviewRefund
+Owner -- Verify
+Staff -- Verify
+Admin -- Verify
+Admin -- RefundDispute
+Pay ..> Validate : <<include>>
+RefundDispute ..> Audit : <<include>>
+Sim -- Topup
+Sim -- Pay
+Sim -- Verify
+Sim -- ReviewRefund
+Sim -- RefundDispute
+@enduml
+
+@startuml UC-03-discovery
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 03: ร้านค้าและโปรโมชัน
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+rectangle "Siam University E-Wallet: ร้านค้าและโปรโมชัน" {
+  usecase "ค้นหาร้านและโปรโมชัน" as Discover
+  usecase "จัดการสินค้าและโปรโมชันร้าน" as Store
+  usecase "ตรวจโปรโมชันตามเหตุ" as Moderate
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+}
+Member -- Discover
+Owner -- Store
+Staff -- Store
+Admin -- Moderate
+Moderate ..> Audit : <<include>>
+@enduml
+
+@startuml UC-04-queue
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 04: ระบบคิว
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+rectangle "Siam University E-Wallet: ระบบคิว" {
+  usecase "รับและติดตามคิวของตน" as Queue
+  usecase "ยกเลิกคิวของตน" as CancelOwnQueue
+  usecase "จัดการคิวของร้าน" as Operate
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+  usecase "ยกเลิกคิวกรณีพิเศษ FR-04-30" as SpecialQueue
+}
+Member -- Queue
+Member -- CancelOwnQueue
+Owner -- Operate
+Staff -- Operate
+Admin -- SpecialQueue
+SpecialQueue ..> Audit : <<include>>
+@enduml
+
+@startuml UC-05-group
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 05: ค่าใช้จ่ายกลุ่ม
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "Payment Service Simulator" as Sim
+rectangle "Siam University E-Wallet: ค่าใช้จ่ายกลุ่ม" {
+  usecase "จัดการกลุ่มและรายจ่าย" as Group
+  usecase "ชำระคืนส่วนแบ่ง" as Repay
+  usecase "แจ้งปัญหารายจ่าย" as RaiseExpenseDispute
+  usecase "ให้หรือถอน consent ยกหนี้" as Consent
+  usecase "พิจารณาข้อพิพาทกลุ่มและ Waiver" as Dispute
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+}
+Member -- Group
+Member -- Repay
+Member -- RaiseExpenseDispute
+Member -- Consent
+Admin -- Dispute
+Dispute ..> Audit : <<include>>
+Sim -- Repay
+@enduml
+
+@startuml UC-06-merchant
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 06: ร้านค้า
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "Payment Service Simulator" as Sim
+rectangle "Siam University E-Wallet: ร้านค้า" {
+  usecase "ตรวจผลรายการเดิม" as Verify
+  usecase "พิจารณาคืนเงินตามสิทธิ์ร้าน" as ReviewRefund
+  usecase "จัดการคิวของร้าน" as Operate
+  usecase "บันทึกการขาย / ออก QR" as POS
+  usecase "จัดการสินค้าและโปรโมชันร้าน" as Store
+  usecase "จัดการพนักงานและสิทธิ์รายร้าน" as StaffAccess
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+}
+Member -- Verify
+Owner -- POS
+Staff -- POS
+Owner -- Operate
+Staff -- Operate
+Owner -- Store
+Staff -- Store
+Owner -- StaffAccess
+Owner -- ReviewRefund
+Staff -- ReviewRefund
+Owner -- Verify
+Staff -- Verify
+Admin -- Verify
+StaffAccess ..> Audit : <<include>>
+Sim -- Verify
+Sim -- ReviewRefund
+@enduml
+
+@startuml UC-07-admin
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Use Case 07: ผู้ดูแลและผู้บริหาร
+left to right direction
+actor "สมาชิกมหาวิทยาลัย" as Member
+actor "เจ้าของร้าน" as Owner
+actor "พนักงานร้าน" as Staff
+actor "ผู้ดูแลที่ได้รับสิทธิ์" as Admin
+actor "ผู้บริหาร" as Executive
+actor "Payment Service Simulator" as Sim
+rectangle "Siam University E-Wallet: ผู้ดูแลและผู้บริหาร" {
+  usecase "พิจารณาคำขอร้าน" as Approve
+  usecase "ตรวจผลรายการเดิม" as Verify
+  usecase "ตรวจโปรโมชันตามเหตุ" as Moderate
+  usecase "พิจารณาข้อพิพาทคืนเงิน" as RefundDispute
+  usecase "พิจารณาข้อพิพาทกลุ่มและ Waiver" as Dispute
+  usecase "ตรวจธุรกรรมผิดปกติ" as Exception
+  usecase "ตรวจสิทธิ์และบันทึก Audit" as Audit
+  usecase "ยกเลิกคิวกรณีพิเศษ FR-04-30" as SpecialQueue
+  usecase "จัดการบัญชี ร้าน และสิทธิ์" as Manage
+  usecase "อ่านรายงานรวม" as Aggregate
+}
+Member -- Verify
+Admin -- Approve
+Owner -- Verify
+Staff -- Verify
+Admin -- Verify
+Admin -- Moderate
+Admin -- RefundDispute
+Admin -- Dispute
+Admin -- Exception
+Admin -- SpecialQueue
+Admin -- Manage
+Executive -- Aggregate
+Admin -- Aggregate
+Exception ..> Audit : <<include>>
+SpecialQueue ..> Audit : <<include>>
+Moderate ..> Audit : <<include>>
+RefundDispute ..> Audit : <<include>>
+Dispute ..> Audit : <<include>>
+Approve ..> Audit : <<include>>
+Manage ..> Audit : <<include>>
+Sim -- Verify
+Sim -- RefundDispute
+@enduml
+
+@startuml SD-01-merchant-application
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 01: สมัครและอนุมัติร้าน
+hide footbox
+autonumber
+actor "ผู้สมัคร" as U
+boundary "A06" as UI
+control "Account / Merchant service" as S
+entity "คำขอ / ร้าน / สิทธิ์" as DB
+actor "Admin" as A
+boundary "D03" as AU
+U -> UI: ยื่นข้อมูลร้าน
+UI -> S: submitApplication
+activate S
+S -> DB: ตรวจ eligibility และคำขอซ้ำ
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ผ่านเงื่อนไข
+activate S
+S -> DB: บันทึก pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+S --> UI: รับคำขอแล้ว
+A -> AU: เปิดคำขอและพิจารณา
+AU -> S: decision + reason
+activate S
+S -> DB: ตรวจสิทธิ์ ไม่มีส่วนได้เสีย และสถานะล่าสุด
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt อนุมัติถูกต้อง
+activate S
+S -> DB: approved + สร้างร้าน + Owner และสังกัดใน transaction เดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ปฏิเสธถูกต้อง
+activate S
+S -> DB: rejected พร้อมเหตุผล
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ไม่มีสิทธิ์หรือสถานะเปลี่ยน
+S --> AU: ไม่เปลี่ยนสถานะ
+end
+note over S,DB: เมื่อ commit ผลจริง บันทึก audit และแจ้งผู้สมัครตาม SR-17
+else ไม่ผ่าน
+S --> UI: ไม่สร้างคำขอ
+end
+@enduml
+
+@startuml SD-02-topup
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 02: เติมเงินด้วย QR
+hide footbox
+autonumber
+actor "สมาชิก" as U
+boundary "W02/W05" as UI
+control "Wallet service" as S
+entity "เติมเงิน / Wallet / Ledger" as DB
+participant "Simulator" as P
+U -> UI: เลือก QR และยอด ยืนยัน
+UI -> S: initiate(amount, key)
+activate S
+S -> DB: ตรวจ eligibility ยอด และ key
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt key เดิมและข้อมูลเดิม
+S --> UI: คืนผลรายการเดิม
+else ข้อมูลไม่ถูกต้องหรือ key ขัดกัน
+S --> UI: ปฏิเสธ
+else คำขอใหม่ที่ถูกต้อง
+activate S
+S -> DB: commit pending ก่อนเรียก Simulator
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+activate S
+S -> P: เริ่มคำสั่งจำลอง
+activate P
+P --> S: ผลการจำลอง / reference
+deactivate P
+deactivate S
+S --> UI: QR จำลองและ reference เมื่อพร้อม
+end
+opt มี reference ของคำขอที่รับแล้ว
+U -> UI: ตรวจผลรายการเดิม
+UI -> S: verify(reference)
+activate S
+S -> P: ตรวจผลเดิม
+activate P
+P --> S: ผลการจำลอง / reference
+deactivate P
+deactivate S
+alt สำเร็จ
+activate S
+S -> DB: ตรวจผลซ้ำภายใต้ lock และ credit + ledger + succeeded ครั้งเดียว
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+S --> UI: สำเร็จและยอดใหม่
+else ล้มเหลวแน่ชัด
+activate S
+S -> DB: failed โดยไม่เพิ่มยอด
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+S --> UI: เริ่มใหม่ได้ตามเงื่อนไข
+else ไม่ทราบผล
+S --> UI: pending ไม่สร้างรายการซ้ำ
+end
+end
+@enduml
+
+@startuml SD-03-qr-payment
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 03: ร้านออก QR และสมาชิกชำระ
+hide footbox
+autonumber
+actor "ร้านค้า" as M
+boundary "M02/M03" as POS
+actor "สมาชิก" as U
+boundary "W03/W04/W05" as UI
+control "Payment service" as S
+entity "Sale / QR / Payment / Settlement / Wallet" as DB
+participant "Simulator" as P
+alt จากรายการขาย (Dynamic)
+M -> POS: ยืนยันสินค้า จำนวน ราคา ส่วนลด
+POS -> S: สร้าง QR จากยอดสุทธิและ sale revision ล่าสุด
+activate S
+S -> DB: ตรวจสิทธิ์และบันทึก QR ระบุยอด
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+S --> POS: ผลสร้าง QR (แสดง QR เมื่อสำเร็จ)
+else ลูกค้ากรอกยอด (Static)
+M -> POS: แสดง QR ไม่ระบุยอดของร้าน
+end
+U -> UI: เลือก QR จำลอง
+UI -> S: ตรวจ QR ร้าน ยอด และ revision
+S --> UI: แสดงร้านและยอด (แก้ยอดได้เฉพาะ Static)
+U -> UI: ยืนยัน
+UI -> S: pay + idempotency
+activate S
+S -> DB: ตรวจ key และสถานะเดิม
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt key เดิมและข้อมูลเดิม
+S --> UI: แสดงผลเดิม
+else ตรวจไม่ผ่านหรือ key ขัดกัน
+S --> UI: ปฏิเสธ ไม่หักยอด
+else คำขอใหม่ถูกต้อง
+activate S
+S -> DB: บันทึก payment pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+activate S
+S -> DB: lock ตาม SR-07 ตรวจยอด/ร้าน/QR และเลือกบัญชีรับเงินล่าสุด
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt หักไม่สำเร็จแน่ชัด
+activate S
+S -> DB: payment failed ไม่สร้าง debit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else หักสำเร็จ
+activate S
+S -> DB: payment paid + debit ledger + settlement pending และ consume Dynamic ใน transaction เดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+activate S
+S -> P: จำลอง settlement ด้วย bank_account_id เดิมหลัง commit
+activate P
+P --> S: ผลการจำลอง / reference
+deactivate P
+deactivate S
+alt settlement succeeded
+activate S
+S -> DB: payment completed และ sale completed หากมี Sale ใน transaction เดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else settlement failed แน่ชัด
+activate S
+S -> DB: settlement failed และ payment ยัง paid
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: คืน Wallet เดิมและ ledger ครั้งเดียวเมื่อ Reversal สำเร็จ จึง payment reversed
+else ไม่ทราบผล
+note over S,DB: คง payment paid / settlement pending ตรวจ reference เดิม
+end
+end
+S --> UI: แสดงสถานะตามผลที่บันทึก
+end
+note over M,POS: ร้านตรวจผลจากระบบ ไม่ใช้ภาพสลิปเพียงอย่างเดียว
+note over U,DB: completed เป็นผลการเงิน ไม่ใช่หลักฐานส่งมอบอาหาร
+@enduml
+
+@startuml SD-04-queue
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 04: รับคิว เริ่มบริการ No Show และยกเลิก
+hide footbox
+autonumber
+actor "สมาชิก" as U
+boundary "Q02/Q03/Q01" as UI
+control "Queue service" as S
+entity "คิว / ประวัติสถานะ" as DB
+actor "ร้านค้า" as M
+boundary "M04" as MU
+U -> UI: รับคิว (รายละเอียดบริการไม่บังคับ)
+UI -> S: requestTicket
+activate S
+S -> DB: lock ตรวจสิทธิ์ ร้าน active เปิดรับ วันปัจจุบัน และไม่มีคิวเดิมข้ามวัน
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt รับไม่ได้
+S --> UI: แสดงเหตุผล ไม่สร้างคิว
+else รับได้
+activate S
+S -> DB: หมายเลขถัดไป + waiting + history
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+S --> UI: หมายเลขคิวของตน
+note over UI,DB: รับคิวฟรี ไม่ใช่คำสั่งซื้อและไม่หัก Wallet
+opt ใกล้ถึงคิว (waiting ก่อนหน้าไม่เกิน 1)
+activate S
+S -> DB: notification ครั้งเดียวต่อ ticket
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+alt ยกเลิกขณะ waiting ก่อนเรียก
+U -> UI: ยกเลิกคิวของตน
+UI -> S: cancel
+activate S
+S -> DB: ตรวจสิทธิ์และ waiting แล้วบันทึก cancelled + history
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+else คิวยังรอและมีช่องบริการ
+M -> MU: เรียกคิวตามลำดับ
+MU -> S: call
+activate S
+S -> DB: ตรวจ FIFO / capacity / scope และบันทึก called + called_at + history
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+S --> UI: แสดงผลและแจ้งเมื่อเรียกสำเร็จ
+alt ลูกค้ามาถึงและเริ่มบริการจริง
+M -> MU: เริ่มบริการ
+MU -> S: start
+activate S
+S -> DB: called → serving + history
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+alt ให้บริการเสร็จจริง
+M -> MU: จบคิว
+MU -> S: complete
+activate S
+S -> DB: serving → completed + completed_at + history
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else กรณีพิเศษขณะ serving
+M -> MU: ยกเลิกพร้อมเหตุผล
+MU -> S: cancel
+activate S
+S -> DB: serving → cancelled + history
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+else ลูกค้าไม่มาตามคิวที่เรียกแล้ว
+M -> MU: ตรวจว่าไม่มาและเลือก No Show
+MU -> S: markNoShow
+activate S
+S -> DB: called → no_show + history
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: ไม่หัก Wallet ไม่ปรับเงิน ไม่ระงับบัญชีอัตโนมัติ
+else ลูกค้าหรือร้านยกเลิกก่อนเริ่ม
+alt เจ้าของคิวยกเลิกขณะ called
+U -> UI: ยกเลิกคิวของตน
+UI -> S: cancel
+else ร้านยกเลิกขณะ called
+M -> MU: ยกเลิกพร้อมเหตุผล
+MU -> S: cancel
+end
+activate S
+S -> DB: ตรวจสิทธิ์ สถานะ และเหตุผลร้าน แล้วบันทึก cancelled + history
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+end
+else ยังไม่ถึงลำดับหรือไม่มีช่องบริการ
+note over S,DB: คง waiting ไม่เปลี่ยนสถานะ
+end
+S --> UI: สถานะล่าสุดตามสิทธิ์
+end
+@enduml
+
+@startuml SD-05-group-repayment
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 05: แบ่งค่าใช้จ่ายและชำระคืน
+hide footbox
+autonumber
+actor "ผู้สำรองจ่าย" as P
+boundary "G03/G04" as PU
+control "Expense service" as S
+entity "รายจ่าย / ส่วนแบ่ง / Repayment / Wallet" as DB
+actor "ผู้มีส่วนแบ่ง" as M
+boundary "G05/G06/W05" as MU
+participant "Simulator" as Sim
+P -> PU: บันทึกรายการและผู้ร่วมจ่าย
+PU -> S: คำนวณเท่ากันหรือตามรายการ
+activate S
+S -> DB: ตรวจสมาชิกและผลรวม
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+P -> PU: ยืนยันส่วนแบ่ง
+PU -> S: confirm
+activate S
+S -> DB: confirmed และ revision ล่าสุด
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+M -> MU: เลือกบัตรและยืนยันชำระคืน
+MU -> S: repay(share, revision, key)
+activate S
+S -> DB: lock expense/share ตรวจ revision บัตร สิทธิ์ share unpaid และไม่มี dispute open
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt key เดิม / ผลเดิมยังไม่ทราบ
+S --> MU: คืนหรือตรวจผลรายการเดิม ไม่สร้าง attempt ใหม่
+else ไม่ผ่าน
+S --> MU: ปฏิเสธ
+else ผ่าน
+activate S
+S -> DB: expense locked (ครั้งแรก) + share pending + repayment pending
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+activate S
+S -> Sim: จำลองตัดบัตรหลัง commit
+activate Sim
+Sim --> S: ผลการจำลอง / reference
+deactivate Sim
+deactivate S
+alt succeeded
+activate S
+S -> DB: credit Wallet ผู้สำรองจ่าย + ledger + share paid ครั้งเดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else failed แน่ชัด
+activate S
+S -> DB: repayment failed + share unpaid (expense ยัง locked)
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+else ไม่ทราบผล
+activate S
+S -> DB: คง pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+S --> MU: แสดงสถานะ
+end
+note over S,DB: dispute open ห้ามเริ่ม repayment ใหม่ทั้ง expense /  pending เดิมตรวจผลจริง
+note over S,DB: completed เมื่อ share ทั้งหมดสิ้นสุดและไม่มี pending/open
+@enduml
+
+@startuml SD-06A-refund-review
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 06A: ขอคืนเงินและพิจารณาข้อพิพาท
+hide footbox
+autonumber
+actor "ผู้ซื้อ" as U
+boundary "W07/W09" as UI
+control "Refund service" as S
+entity "Refund / Request / Dispute / Approval / Attempt" as DB
+actor "ร้านค้า" as M
+boundary "M06" as MU
+actor "Admin" as A
+boundary "D05" as AU
+participant "Simulator" as P
+U -> UI: ขอคืนจากธุรกรรมเดิมพร้อมเหตุผลและหลักฐานเมื่อมี
+UI -> S: submit(payment, items, amount, reason)
+activate S
+S -> DB: ตรวจเจ้าของ Payment completed, Settlement succeeded และคำขอที่ถูกต้อง
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ผลเงินยังไม่ทราบหรือไม่เข้าเงื่อนไข
+S --> UI: ตรวจผลเดิมหรือแจ้งเหตุ ไม่เปิด refund
+else คำขอถูกต้อง
+alt requested_at ภายใน 10 นาทีจาก completed_at (รวมจุดครบ)
+activate S
+S -> DB: request pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+S --> MU: งานรอพิจารณาของร้าน
+M -> MU: ตรวจเหตุผลและหลักฐาน ตัดสินพร้อมเหตุผล
+MU -> S: merchantDecision
+alt อนุมัติและผ่านเพดาน/สิทธิ์ใต้ lock
+activate S
+S -> DB: request approved + approval + refund pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ปฏิเสธโดยถูกต้อง
+activate S
+S -> DB: request rejected
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+opt ผู้ซื้อแจ้งข้อพิพาท
+U -> UI: แจ้ง merchant_rejection
+UI -> S: dispute(request)
+activate S
+S -> DB: dispute open ของคำขอเดิม
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+else ไม่ผ่านการตรวจสิทธิ์/สถานะ/เพดาน
+S --> MU: ไม่เปลี่ยนผล
+end
+else เกิน 10 นาที
+activate S
+S -> DB: request pending_exception + late_refund_request dispute open
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+opt มีข้อพิพาท open
+A -> AU: ตรวจ Payment / Sale / หลักฐานของคู่กรณี
+AU -> S: reviewAndDecide(reason)
+activate S
+S -> DB: ตรวจ scope ไม่มีส่วนได้เสีย และผลเดิม ภายใต้ lock
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt อนุมัติและผ่าน SR-09
+activate S
+S -> DB: dispute approved + approval + refund pending + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ปฏิเสธโดยถูกต้อง
+activate S
+S -> DB: dispute rejected + reason + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ไม่ผ่านการตรวจสิทธิ์/สถานะ/เพดาน
+S --> AU: ไม่เปลี่ยนผล
+end
+note over S,DB: คงผล request/ร้านเดิม และคำตัดสิน Admin เป็นที่สุดของข้อพิพาทนั้น
+end
+S --> UI: แสดงสถานะ request / dispute / approval ตามจริง
+end
+note over S,DB: การอนุมัติไม่ใช่การคืนเงินสำเร็จ / ดู SD-06B
+@enduml
+
+@startuml SD-06B-refund-execution
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 06B: ดำเนินการคืนเงินและตรวจผล
+hide footbox
+autonumber
+actor "ผู้ซื้อ" as U
+boundary "W07/W09" as UI
+control "Refund service" as S
+entity "Refund / Request / Dispute / Approval / Attempt" as DB
+actor "ร้านค้า" as M
+boundary "M06" as MU
+actor "Admin" as A
+boundary "D05" as AU
+participant "Simulator" as P
+note over S,DB: ต่อจาก SD-06A เมื่อ approval และ refund pending ถูกต้อง
+opt มี refund pending ที่ได้รับอนุมัติและยังไม่เริ่ม attempt
+activate S
+S -> DB: commit refund attempt pending
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+activate S
+S -> P: จำลองเรียกคืนเงินหลัง commit
+activate P
+P --> S: ผลการจำลอง / reference
+deactivate P
+deactivate S
+alt succeeded
+activate S
+S -> DB: attempt + refund succeeded + credit Wallet เดิมและ ledger ครั้งเดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else failed แน่ชัด
+activate S
+S -> DB: attempt/refund failed คงยอดสำรอง
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ไม่ทราบผล
+activate S
+S -> DB: คง pending ตรวจ reference เดิม
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+end
+end
+S --> UI: แสดง refund / attempt ตามผลจริง
+note over S,DB: ผลไม่ทราบตรวจ reference เดิม / failed แน่ชัดจึง retry โดยผู้มีสิทธิ์ ใช้ Approval และ Refund เดิม
+note over S,DB: terminate ตาม SR-08 เมื่อไม่มี attempt pending หรือ succeeded
+@enduml
+
+@startuml SD-07-admin-exception
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 07: Admin ตรวจกรณีผิดปกติและคิวพิเศษ
+hide footbox
+autonumber
+actor "Admin" as A
+boundary "D01" as UI
+control "Authorization / Operations service" as S
+entity "Transaction / Queue / Audit" as DB
+A -> UI: เปิดงานที่ต้องพิจารณา
+UI -> S: ขอรายการผิดปกติแบบจำกัด
+activate S
+S -> DB: ตรวจ permission/scope
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ได้รับสิทธิ์
+S --> UI: แสดงรายการและข้อมูลขั้นต่ำ
+else ไม่ได้รับสิทธิ์
+S --> UI: ไม่เปิดข้อมูล
+end
+A -> UI: กรอก reference + เหตุผล
+UI -> S: lookup(reference, reason)
+alt ไม่มีสิทธิ์หรือเหตุผล
+activate S
+S -> DB: denied audit ตาม SR-19
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+S --> UI: ไม่แสดงข้อมูล
+else ได้รับสิทธิ์
+activate S
+S -> DB: อ่านข้อมูลขั้นต่ำและบันทึก sensitive access
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+S --> UI: reference ประเภท ยอดรายการ สถานะ เวลา
+end
+opt แบบระบบ FR-04-30 (ต้นแบบยังมีเฉพาะการอ่าน)
+A -> UI: ขอจัดการคิวกรณีพิเศษพร้อมเหตุผล
+UI -> S: resolveSuspendedQueue
+activate S
+S -> DB: lock ตรวจ resolve_suspended_queues ร้าน suspended และไม่มีผู้ปฏิบัติงานได้รับอนุญาต
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt เข้าเงื่อนไขและคิวยังไม่สิ้นสุด
+activate S
+S -> DB: cancelled + queue_status_history + audit ใน transaction เดียว
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: แจ้งเจ้าของคิวตาม SR-17 ห้าม completed เท็จ
+else ไม่เข้าเงื่อนไข
+S --> UI: ปฏิเสธ ไม่เปลี่ยนสถานะ
+end
+end
+note over A,DB: ไม่แก้ยอดหรือกำหนดผลธุรกรรมเอง /  คิวปกติร้านดูแล
+@enduml
+
+@startuml SD-08-promotion
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 08: ตรวจและระงับโปรโมชัน
+hide footbox
+autonumber
+actor "Admin" as A
+boundary "Administration" as AU
+control "Content service" as S
+entity "Promotion / Moderation / Audit" as DB
+actor "ร้านค้า" as M
+boundary "Merchant" as MU
+A -> AU: ตรวจโปรโมชันที่มีเหตุ
+AU -> S: suspend(reason)
+activate S
+S -> DB: ตรวจ moderate_content และ published ล่าสุด
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ผ่านเงื่อนไข
+activate S
+S -> DB: suspended + event + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: ซ่อนโปรโมชันและแจ้งผู้เกี่ยวข้อง
+M -> MU: แก้รายละเอียด
+MU -> S: saveRevision
+activate S
+S -> DB: ตรวจสิทธิ์ร้าน คง suspended/rejected และเพิ่ม revision_no
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+M -> MU: ส่งฉบับแก้ไข
+MU -> S: submitReview
+activate S
+S -> DB: pending_review ล็อกการแก้
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+A -> AU: ตรวจ revision ล่าสุดและเหตุผล
+AU -> S: decision
+alt ผ่านการตรวจล่าสุดและอนุมัติ
+activate S
+S -> DB: published + event + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else ผ่านการตรวจล่าสุดและปฏิเสธ
+activate S
+S -> DB: rejected + reason + event + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else สิทธิ์หรือ revision ไม่ตรง
+S --> AU: ไม่เปลี่ยนสถานะ
+end
+else ไม่ผ่าน
+S --> AU: ไม่เปลี่ยนสถานะ
+end
+@enduml
+
+@startuml SD-09-waiver
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Noto Sans Thai
+skinparam defaultFontSize 14
+skinparam maxMessageSize 45
+title Sequence 09: ข้อพิพาทกลุ่มและ Debt Waiver
+hide footbox
+autonumber
+actor "ผู้เกี่ยวข้อง" as U
+boundary "G05" as UI
+control "Expense dispute service" as S
+entity "Dispute / Share / Expense / Audit" as DB
+actor "ผู้สำรองจ่าย" as P
+actor "ลูกหนี้" as D
+actor "Admin" as A
+boundary "D05" as AU
+U -> UI: แจ้งปัญหารายจ่าย
+UI -> S: openDispute
+activate S
+S -> DB: ตรวจ confirmed/locked และผู้เกี่ยวข้อง
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ถูกต้อง
+activate S
+S -> DB: dispute open
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: หยุดเริ่ม repayment ใหม่ทั้ง expense ตรวจ pending เดิมตามจริง
+opt เสนอ waiver ของ share unpaid ใน locked expense
+note over P,D: ผู้สำรองจ่ายหรือลูกหนี้เริ่มข้อเสนอได้ ไม่บังคับลำดับ
+P -> UI: ให้ consent จากบัญชีตน
+UI -> S: consent(payer)
+activate S
+S -> DB: lock ตรวจ share/dispute/amount และบันทึก payer_consented_at + audit
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+D -> UI: ให้ consent จากบัญชีตน
+UI -> S: consent(debtor)
+activate S
+S -> DB: lock ตรวจชุดเดียวกันและบันทึก debtor_consented_at + audit
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+opt ฝ่ายใดฝ่ายหนึ่งถอนก่อนอนุมัติ
+note over P,D: ฝ่ายที่ให้ consent ถอนจากบัญชีตนเท่านั้น
+UI -> S: revokeConsent
+activate S
+S -> DB: ยกเลิกชุด consent และบันทึก audit /  คง unpaid
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+end
+A -> AU: พิจารณาหลักฐานและ consent ล่าสุด
+AU -> S: decideWaiver
+activate S
+S -> DB: lock expense/share ตรวจสิทธิ์ ไม่มีส่วนได้เสีย consent ทั้งสองและไม่มี pending/succeeded
+activate DB
+DB --> S: ผลตรวจสอบ / ข้อมูล
+deactivate DB
+deactivate S
+alt ครบเงื่อนไขและอนุมัติ
+activate S
+S -> DB: share waived + waived_at + approver + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+note over S,DB: ไม่แก้ allocated_amount ไม่สร้าง Wallet หรือ Ledger
+else ปฏิเสธโดยถูกต้อง
+activate S
+S -> DB: ยกเลิกชุด consent คง unpaid + audit
+activate DB
+DB --> S: ผลการดำเนินการ
+deactivate DB
+deactivate S
+else เงื่อนไขไม่ครบ
+S --> AU: ไม่อนุมัติ
+end
+end
+note over U,DB: ผู้แจ้งยืนยันข้อยุติหรือ Admin ตัดสินตาม SR-14 /  ไม่ปิดอัตโนมัติจาก waiver
+note over S,DB: ไม่มี dispute open ค้างจึงกลับมาชำระได้เมื่อผ่านเงื่อนไขล่าสุด
+else ไม่ถูกต้อง
+S --> UI: ไม่เปิดข้อพิพาท
+end
+@enduml
