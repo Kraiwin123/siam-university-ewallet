@@ -27,7 +27,7 @@ jobs:
           "$RUNNER_TEMP/uml-bin/plantuml" -version
           fc-match "Noto Sans Thai"
           fc-match sans-serif
-      - name: Render and validate 18 diagrams
+      - name: Render and validate 19 diagrams
         env:
           PLANTUML_LIMIT_SIZE: '16384'
         run: python3 docs/uml/render.py
