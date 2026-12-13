@@ -1,6 +1,6 @@
 # 01 User & Access Management
 Functional Design Specification | Version 1.5
-สถานะ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; ปรับ Version ตามข้อกำหนดที่เกี่ยวข้อง; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก 24 พฤศจิกายน 2569 (ประวัติเดิม); รอ Correction Phase 2–5 และตรวจความสอดคล้องฉบับสุดท้าย.
+สถานะปัจจุบัน V5.1.1 (14 ธันวาคม 2569): คง UI 34 หน้าจอและ Logical V2; ใช้ Integrated Design Section 19 และข้อชี้แจงท้ายแท็บนี้. ข้อกำหนดแบบระบบไม่เท่ากับฟังก์ชันที่ต้นแบบจำลองครบ; ไม่แก้ SQL/Backend. ประวัติ: Correction Phase 5 อนุมัติ P5-01–05; ใช้ Logical Design V2 และข้อชี้แจง Section 18 สำหรับ UX Handoff แบบมีเงื่อนไข; ปรับ Version ตามข้อกำหนดที่เกี่ยวข้อง; ยังไม่ปิด Findings ต้นฉบับราย ID ครบ ไม่ปรับ SQL/Backend และไม่ทดสอบ Runtime. ประวัติ: Correction Phase 4 (CF-16–21 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; Logical Design V2; รอ Final Verification & UX Handoff (Phase 5); Physical SQL/Runtime/Implementation ยังไม่ปรับหรือทดสอบ. ประวัติ: Correction Phase 1 (CF-01–06 ส่วนที่เกี่ยวข้อง) อนุมัติ 26 พฤศจิกายน 2569; อนุมัติให้บันทึก 24 พฤศจิกายน 2569 (ประวัติเดิม); รอ Correction Phase 2–5 และตรวจความสอดคล้องฉบับสุดท้าย.
 # 1. System Objective
 จัดการบัญชีผู้ใช้ การยืนยันตัวตน บทบาท สิทธิ์ และการลงทะเบียนร้านค้า เพื่อให้ผู้ใช้เข้าถึงระบบตามหน้าที่ และสร้างกระเป๋าเงินส่วนตัวโดยอัตโนมัติเมื่อสมาชิกได้รับการยืนยัน
 # 2. Actors
@@ -27,7 +27,7 @@ FR-01-07 | Change Password: เปลี่ยนรหัสผ่านหล�
 FR-01-08 | Reset Password: กู้คืนรหัสผ่านผ่านช่องทางยืนยันตัวตน; ไม่เปลี่ยนสถานะการระงับหรือคืนสิทธิ์ทั่วไป
 FR-01-09 | Register Merchant: บัญชี active ยื่นคำขอลงทะเบียนร้านค้าได้โดยไม่ต้องเป็นสมาชิกมหาวิทยาลัย; ตรวจคำขอซ้ำตาม SR-03; ใช้ submit_merchant_application ตาม eligibility แม้บัญชี active ยังไม่มี System Role (P5-01)
 FR-01-10 | Review Merchant: Admin ที่ได้รับสิทธิ์และไม่มีส่วนได้เสียตรวจสอบ อนุมัติหรือปฏิเสธคำขอผ่านระบบ 07; อนุมัติและสร้างร้านพร้อม Owner ใน Transaction เดียว; แจ้งผลผู้สมัครร้านตาม SR-17 และ Audit ตาม SR-19
-FR-01-11 | Manage Role: เพิ่มหรือยกเลิกบทบาทโดย Admin ที่มีสิทธิ์ภายใน Allowlist และขอบเขตการมอบอำนาจตาม SR-04
+FR-01-11 | Manage Role: เพิ่มหรือยกเลิกบทบาทโดย Admin ที่มีสิทธิ์ภายใน Allowlist และขอบเขตการมอบอำนาจตาม SR-04 คง Role/Permission และ guard ผู้ดูแลสิทธิ์คนสุดท้าย; ไม่เพิ่มหน้าจอแก้ Permission catalog.
 FR-01-12 | Manage Account Status: ระงับหรือเปิดใช้งานบัญชีโดยผู้มีสิทธิ์พร้อมเหตุผลและ Audit Log; เปลี่ยน Wallet Status ตามบัญชีใน Transaction เดียวตาม SR-06; แจ้งผลสถานะบัญชีและบันทึก Audit ตาม SR-17/19
 FR-01-13 | Manage Merchant Staff: Owner ของร้านเป้าหมายเพิ่มหรือยกเลิกการสังกัดพนักงาน Active ของร้านตาม SR-04; รักษาประวัติและสิทธิ์ร้านอื่น
 FR-01-14 | Manage Staff Access: Owner ของร้านเป้าหมายกำหนดสิทธิ์พนักงานจาก Allowlist รายร้าน ไม่มอบสิทธิ์ Owner-only หรือสิทธิ์ Admin; แจ้งการเปลี่ยนสิทธิ์รายร้านและ Audit ตาม SR-17/19
@@ -103,4 +103,4 @@ Phase 2 Resolution (OI-04–06,12): ใช้สมาชิกจำลอง; 
 
 ## V5.1 Access clarification (13 ธันวาคม 2569)
 
-ใช้ Section 19 ของ Integrated Design: คง FR-01-01/09/10 และ eligibility SR-03/P5-01; ผู้สมัครเปิดร้านค้าไม่มีสิทธิ์ Owner ก่อนอนุมัติและไม่เพิ่ม System Role. ไม่เปิดบัญชีทีมข่าวหรือสิทธิ์เผยแพร่ข่าวใน V5.1; catalog เดิมเก็บเพื่ออ้างอิง legacy. การจัดการบัญชี/บทบาทยังต้องตรวจ permission, scope และสถานะล่าสุดตาม SR-04/06.
+ใช้ Section 19 ของ Integrated Design: คง FR-01-01/09/10 และ eligibility SR-03/P5-01; ผู้สมัครเปิดร้านค้าไม่มีสิทธิ์ Owner ก่อนอนุมัติและไม่เพิ่ม System Role. ไม่เปิดบัญชีทีมข่าวหรือสิทธิ์เผยแพร่ข่าวใน V5.1; catalog เดิมเก็บเพื่ออ้างอิง legacy. การจัดการบัญชี/บทบาทยังต้องตรวจ permission, scope และสถานะล่าสุดตาม SR-04/06. V5.1.1 คงการตรวจตัวตน, scope, สถานะ, Owner/Staff และ Audit; การมอบ/ถอน Role และ RBAC จริงยังไม่จำลองครบ.
