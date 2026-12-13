@@ -1,5 +1,5 @@
 # V5.1.1 — ข้อเสนอขอบเขตและมาตรการควบคุมความเสี่ยง
-14 ธันวาคม 2569 | ร่างสำหรับหัวหน้าทีมอนุมัติรายละเอียดก่อนแก้ Functional Design และ Data Model
+14 ธันวาคม 2569 | ร่างวิเคราะห์ย้อนหลัง ไม่ใช่ขอบเขตที่นำไปพัฒนา. ข้อเสนอ UI, Sale–Ticket link, handover, timer และ refund timing ใหม่ถูกพักแล้ว; ใช้ [Final Scope & Business Rules](V5_1_1_Final_Scope_and_Business_Rules.md) และ canonical Section 19 แทน.
 
 ## เป้าหมาย
 คง UI V5.1.1 จำนวน 34 หน้าหลักและ 4 เมนูสมาชิก ไม่เพิ่มระบบ Pre-order, delivery, inventory หรือระบบชำระเงินจริง. ใช้ sheet / route mode เดิมเมื่อจำเป็น. ข้อกำหนดที่อยู่เบื้องหลัง เช่น lock, idempotency, audit, verification ต้องคงไว้แม้ไม่มีหน้าจอเฉพาะ. [RTM ราย FR](V5_1_1_FR_Traceability_Review.md) แบ่ง 233 ข้อเป็นคง 178, ปรับ 48, พัก 7; เป็นข้อเสนอ ไม่ใช่การตัดสินใจลบข้อกำหนดเพิ่มเติมแล้ว. BR/SR ตรวจตามกลุ่มผลกระทบ ไม่ใช่รายข้อ 281/21.
